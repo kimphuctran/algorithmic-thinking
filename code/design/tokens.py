@@ -84,17 +84,18 @@ def two_heads(rows):
 
 
 if __name__ == "__main__":
-    counts = {"in": 6, "pin": 2, "pit": 3, "pig": 2}
+    # Synthetic labels from a chip verification index.
+    counts = {"ip": 6, "sip": 2, "sim": 3, "sil": 2}
     rules = train(counts, 2)
-    assert rules == [("i", "n"), ("p", "i")]
+    assert rules == [("i", "p"), ("s", "i")]
     assert merge(list("aaa"), ("a", "a")) == ["aa", "a"]
-    assert encode("pin", rules) == ["p", "in"]
-    assert encode("pint", rules) == ["p", "in", "t"]
-    vocab = {"p", "pi", "##in", "##n"}
-    assert wordpiece("pin", vocab) == ["pi", "##n"]
-    assert wordpiece("pin", vocab - {"##n"}) == ["[UNK]"]
-    print("BPE", rules, encode("pin", rules))
-    print("WordPiece", wordpiece("pin", vocab))
+    assert encode("sip", rules) == ["s", "ip"]
+    assert encode("slip", rules) == ["s", "l", "ip"]
+    vocab = {"s", "si", "##ip", "##p"}
+    assert wordpiece("sip", vocab) == ["si", "##p"]
+    assert wordpiece("sip", vocab - {"##p"}) == ["[UNK]"]
+    print("BPE", rules, encode("sip", rules))
+    print("WordPiece", wordpiece("sip", vocab))
     rows = [(1, 0), (0, 1)]
     result = two_heads(rows)
     assert result[0] == (4, 4)

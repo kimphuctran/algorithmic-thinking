@@ -3,7 +3,7 @@
 (() => {
   "use strict";
   const entries = [
-    ["First_Steps", [1, 12], "First steps in Python", "Two queues have the same minimum length. Which comparison keeps the first counter?", "loops cafeteria conditions"],
+    ["First_Steps", [1, 12], "First steps in Python", "Two queues have the same minimum length. Which comparison keeps the first counter?", "loops cafeteria conditions chips semiconductor automotive avionics test stations"],
     ["Lab_01", [2], "Counting damaged units", "Two inspectors read the same orders. Why do their damage rates differ?", "denominator ratios coverage"],
     ["Design_1_Routes", [2, 4], "Routes and tickets", "You reach the same stop twice. What changes if you still hold a ticket?", "state shortest paths critical path graph network"],
     ["Lab_02", [3], "Approval under pressure", "Can an urgent request slip past an approval check if one bracket moves?", "boolean logic contract"],
@@ -14,7 +14,7 @@
     ["Lab_04", [5], "What does a search cost?", "Can a faster lookup preserve repeated requests and their original order?", "index scan complexity comparisons"],
     ["Design_4_Scale", [5], "Selection at scale", "Each block keeps its 64 smallest entries. Can you recover the smallest 64 overall?", "top k streaming heap memory cache parallel"],
     ["Lab_05", [6], "Learning with late labels", "Which labels could you have used to fit a threshold at minute eight?", "data leakage statistical learning cutoff"],
-    ["GenAI_1_Tokens", [6], "Tokens and attention", "Where would you split a sewing term after learning which letters occur together?", "BPE WordPiece transformer generative AI"],
+    ["GenAI_1_Tokens", [6], "Tokens and attention", "How would a tokenizer trained on chip verification labels split a new query for a timing slip?", "BPE WordPiece transformer generative AI tokenization search index"],
     ["Lab_06", [7], "From flags to reviews", "How many errors will the team catch if it can review only the first few flags?", "capacity Brier score recall calibration evaluation"],
     ["Lab_07", [8], "An explanation you can act on", "Which of the changes suggested by the score can a person actually make?", "explainable AI recourse permissions human control"],
     ["Lab_08", [9], "Dispatch at minute 60", "Which parcel gets the only review slot if a report arrives after the decision?", "late data receipt replay"],
@@ -26,7 +26,7 @@
     ["Gemini_Colab", [9], "A queue with Gemini", "Does the code stop the clock when service starts or when it ends?", "waiting times Colab generative AI assistant"],
     ["Lab_09", [10], "From orders to invoices", "Which mandatory request must go first even when an optional one is due sooner?", "transfer priority decisions validity"],
     ["Transfer", [10], "Moving a rule between sectors", "What happens when the same field means something different in a new setting?", "transfer assumptions"],
-    ["Transfer_2", [10], "The lamp and the playlist", "Can a song receive a fair score if very few listeners ever hear it?", "exposure recommendations measurement stripe"],
+    ["Transfer_2", [10], "Wafer images and engineering training", "Did the wafer image lose contrast, or did the camera shift by one pixel?", "chips optical inspection engineering invitations training calibration semiconductor automotive avionics"],
     ["Lab_10", [11], "Pausing a service", "After a bad run, how much evidence would you need before restarting?", "deployment monitoring rollback"],
     ["Streams", [11], "Two museum doors", "Can you tell whether twelve visitors entered before both counters have reported?", "streaming late events bounds"]
   ];

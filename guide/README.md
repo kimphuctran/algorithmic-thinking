@@ -1,10 +1,16 @@
 # A reader’s map
 
-[Semester plans and capstone](semester.md) · [TRACE worksheet](trace.md) · [Student notes](../README_STUDENT.txt)
+[Semester plans](semester.md) · [Chip testing project](semester.md#chip-testing-capstone) · [TRACE worksheet](trace.md) · [Student notes](../README_STUDENT.txt)
 
 Three counters have **4, 2 and 2** people waiting. The rule says to take the first shortest queue. Write down the counter you expect. Now imagine six people reading the same display at the same instant. Keep both guesses for Chapter 12.
 
 Open [First Steps](../labs/First_Steps.ipynb) to try the loop. GitHub displays the cells. To run them, open a copy in Jupyter or upload it to Google Colab. Choose a fresh Python 3.10+ kernel and work from the top. The examples use synthetic data and the Python standard library. If you have only a terminal, run `python3 code/first_queue.py` from the repository root.
+
+### From a campus queue to a chip test lab
+
+Two factories supply chips for automotive sensors and aircraft displays. At a shared lab, three test stations replace the cafeteria counters. [Assign six incoming samples](https://kimphuctran.github.io/algorithmic-thinking/?lab=queue#experiments). How does updating the queue after each assignment affect the wait? When would a count of chips be a poor estimate of workload?
+
+Follow the same production context into [design verification search](../labs/GenAI_1_Tokens.ipynb), [optical inspection](../labs/Transfer_2.ipynb) and [shift handover](semester.md#chip-testing-capstone). All production examples are fictional.
 
 ## Read by chapter
 
@@ -43,13 +49,13 @@ You can start any design notebook independently. The final column points to the 
 | Chapter | Notebook | First move |
 | --- | --- | --- |
 | 4 | [Scheduling](../labs/Scheduling.ipynb) | Draw the intervals and mark where jobs can touch. |
-| 6 | [Tokens and attention](../labs/GenAI_1_Tokens.ipynb) | Choose a pair of pieces to merge in the sewing vocabulary. |
+| 6 | [Tokens and attention](../labs/GenAI_1_Tokens.ipynb) | Predict the first merge in a chip verification index. How would the tokenizer split `slip`? |
 | 9 | [Retrieval and sampling](../labs/GenAI_2_Retrieval.ipynb) | Choose the manual you expect the search to find. |
 | 9 | [Vision agent](../labs/Vision_Agent.ipynb) | Spend the first of two readings on a missing pixel. |
 | 9 | [Library desk](../labs/Library_Desk.ipynb) | Identify which document covers the camera loan. |
 | 9 | [Gemini in Colab](../labs/Gemini_Colab.ipynb) | Mark the instant service starts for each person. You can use the supplied suggestions offline. |
 | 10 | [Transfer](../labs/Transfer.ipynb) | Identify a field whose meaning depends on its setting. |
-| 10 | [The lamp and the playlist](../labs/Transfer_2.ipynb) | Ask who had a chance to hear each song. |
+| 10 | [Wafer images and engineering training](../labs/Transfer_2.ipynb) | Shift the calibration image one pixel. Then ask which engineers had a chance to complete an exercise. |
 | 11 | [Streams](../labs/Streams.ipynb) | Decide what you can say before the second door reports. |
 
 For a second opinion, pick the matching [replay card](../labs/replay_cards.json) after writing your prediction. The proposals contain deliberate mistakes. Use the [TRACE worksheet](trace.md) to show a classmate the first point of disagreement.

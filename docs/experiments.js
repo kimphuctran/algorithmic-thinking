@@ -5,8 +5,11 @@
   const panel = $('#play');
   const notebook = 'https://colab.research.google.com/github/kimphuctran/algorithmic-thinking/blob/master/labs/';
   const letters = 'ABCD';
-  const student = fresh => `<svg class="person${fresh?' new':''}" viewBox="0 0 28 32" aria-hidden="true">
-    <circle cx="14" cy="8" r="6.1" fill="currentColor"/><path d="M2 28c0-7.9 4.5-12 12-12s12 4.1 12 12q0 2-2 2H4q-2 0-2-2Z" fill="currentColor"/></svg>`;
+  const chip = fresh => `<svg class="person${fresh?' new':''}" viewBox="0 0 32 32" aria-hidden="true">
+    <g stroke="currentColor" stroke-width="2.1" stroke-linecap="round" fill="none">
+      <path d="M9 2v5m7-5v5m7-5v5M9 25v5m7-5v5m7-5v5M2 9h5m-5 7h5m-5 7h5M25 9h5m-5 7h5m-5 7h5"/>
+      <rect x="6" y="6" width="20" height="20" rx="3"/></g>
+    <rect x="10" y="10" width="12" height="12" rx="1" fill="currentColor"/><circle cx="12.8" cy="12.8" r="1.25" fill="#103d34"/></svg>`;
   const base = (chapter,file) => `<div class="base"><span>${chapter}</span><button class="reset" data-action="reset">Reset</button><a href="${notebook+file}.ipynb" target="_blank" rel="noopener">Open in Colab <i class="out" aria-hidden="true"></i></a></div>`;
   const mode = (labels,selected) => `<div class="mode">${labels.map((label,i)=>`<button data-action="mode-${i}" aria-pressed="${selected===i}">${label}</button>`).join('')}</div>`;
   const start = [4,2,2];
@@ -24,13 +27,13 @@
   function queue() {
     const {counts,wait,order} = state.mode===null ? {counts:start} : sendSix(state.mode===1);
     const answered = state.guess!==null;
-    const prompt = answered ? `Six students arrive before service starts. Each person ahead adds one minute to a student’s wait.` : `Choose the <b>first shortest</b> queue, reading from A to C. What happens when six students follow the same advice?`;
+    const prompt = answered ? `All six chips arrive before testing starts. Each sample ahead adds one minute of waiting at that station.` : `Six chips arrive from <b>automotive and avionics</b> plants. Pick the shortest test queue. Break ties from A to C.`;
     const rows = counts.map((n,i)=>`<button class="choice" data-action="queue-${i}" aria-label="Queue ${letters[i]}, ${n} waiting" aria-pressed="${state.mode===null && state.guess===i}" ${state.mode!==null?'disabled':''}>
-      <span class="tag">${letters[i]}</span><span class="people">${Array.from({length:n},(_,j)=>student(j>=start[i])).join('')}</span><span class="qty">${n}</span></button>`).join('');
-    let note = 'Select A, B or C to test your prediction.';
-    if(answered) note = `${state.guess===1?'Exactly. ':`You chose ${letters[state.guess]}. `}<strong>B</strong> wins the tie with C. Now send all six students using either display.`;
-    if(order) note = `<strong>${order.join(' · ')}</strong> &nbsp; ${wait} minutes of total waiting for the six new students. ${state.mode===0?'Try updating the display after each arrival.':'Compare this with a single snapshot.'}`;
-    return `<h3>Which queue would you join?</h3><p>${prompt}</p>
+      <span class="tag">${letters[i]}</span><span class="people">${Array.from({length:n},(_,j)=>chip(j>=start[i])).join('')}</span><span class="qty">${n}</span></button>`).join('');
+    let note = 'Select a station for the first chip.';
+    if(answered) note = `${state.guess===1?'Exactly. ':`You chose ${letters[state.guess]}. `}<strong>B</strong> wins the tie with C. Now assign all six chips using either policy.`;
+    if(order) note = `<strong>${order.join(' · ')}</strong> &nbsp; ${wait} minutes of total waiting across six chips. ${state.mode===0?'Update the counts after each assignment.':'Compare this with a single snapshot.'}`;
+    return `<h3>Which station tests the chip?</h3><p>${prompt}</p>
       ${answered?mode(['One snapshot','Update each time'],state.mode):''}
       <div class="diagram">${rows}</div><p class="feedback" aria-live="polite">${note}</p>${base('Ch. 1 & 12','First_Steps')}`;
   }

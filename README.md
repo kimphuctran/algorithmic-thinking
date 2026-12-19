@@ -1,8 +1,9 @@
-[![Algorithmic Thinking in the Age of Generative AI by Kim Phuc Tran. The interactive lab asks which of three queues you would join. Click to try it.](docs/interface.png)](https://kimphuctran.github.io/algorithmic-thinking/)
+[![Algorithmic Thinking in the Age of Generative AI by Kim Phuc Tran. Assign a chip to one of three test stations in the interactive lab. Click to try it.](docs/interface.png)](https://kimphuctran.github.io/algorithmic-thinking/)
 
 <p align="center">
   <strong><a href="https://kimphuctran.github.io/algorithmic-thinking/">Open the interactive lab</a></strong> &nbsp; · &nbsp;
-  <a href="https://kimphuctran.github.io/algorithmic-thinking/#notebooks">Browse 26 notebooks</a> &nbsp; · &nbsp;
+  <a href="https://kimphuctran.github.io/algorithmic-thinking/#chip-testing">Schedule chip tests</a> &nbsp; · &nbsp;
+  <a href="https://kimphuctran.github.io/algorithmic-thinking/#notebooks">26 notebooks</a> &nbsp; · &nbsp;
   <a href="https://colab.research.google.com/github/kimphuctran/algorithmic-thinking/blob/master/labs/First_Steps.ipynb">Start in Colab</a> &nbsp; · &nbsp;
   <a href="https://github.com/kimphuctran/algorithmic-thinking/archive/refs/heads/master.zip">Download ZIP</a>
 </p>
@@ -12,17 +13,27 @@
 *From Real-World Problems to Responsible Computational Solutions*  
 [Kim Phuc Tran](https://sites.google.com/view/kim-phuc-tran) · ENSAIT, Université de Lille · Student companion
 
-Six students leave a lecture. Their phones show four people at counter A, two at B and two at C. Each phone recommends the first shortest queue. **What will the seventh student see?**
+Six chips reach a shared test lab together. Three stations have four, two and two samples waiting. The routing software sends each chip to the first shortest queue. **What happens when all six assignments use the same snapshot?**
 
-[Choose a counter](https://kimphuctran.github.io/algorithmic-thinking/?lab=queue#experiments), then switch between a single snapshot and a display that updates after each arrival. The comparison in the program stays the same. What changes is the information available to the next student.
+[Choose a station](https://kimphuctran.github.io/algorithmic-thinking/?lab=queue#experiments), then switch to an update after every assignment. This experiment takes the cafeteria problem from Chapters 1 and 12 into a semiconductor plant. The loop stays the same. What changes is the information available to the next decision.
 
-The book opens and closes with this problem. In between, you will design algorithms, look for cases that break them and decide when a result is strong enough to act on.
+## Two plants, one chip tester
+
+An automotive sensor plant and an aircraft display plant need the same tester before shift handover. One lot has an incomplete record. A late request may arrive in a minute. Would you keep the machine idle while you wait?
+
+[![A shared test lab with five sample lots, two test programs and twelve minutes before handover. Select lots to build a schedule.](docs/chip-testing.png)](https://kimphuctran.github.io/algorithmic-thinking/#chip-testing)
+
+[Try the scheduler](https://kimphuctran.github.io/algorithmic-thinking/#chip-testing) · [Read the project brief](guide/semester.md#chip-testing-capstone) · [Compare two algorithms in Python](code/chip_test.py)
+
+The case uses invented production records and times. Priority points help decide which lots to test before handover. Only a separate quality review can determine whether a tested lot is ready for release in this exercise.
+
+Follow the two lines into the [chip verification search index](labs/GenAI_1_Tokens.ipynb), [optical inspection and training](labs/Transfer_2.ipynb) and a [TRACE exercise on sample traceability](guide/trace.md).
 
 ## Four experiments to try in a browser
 
 | Experiment | Make a prediction | Continue in Python |
 | --- | --- | --- |
-| [Queues](https://kimphuctran.github.io/algorithmic-thinking/?lab=queue#experiments) · Ch. 1 & 12 | Who waits longer when everyone sees the same counts? | [First steps](labs/First_Steps.ipynb) |
+| [Queues](https://kimphuctran.github.io/algorithmic-thinking/?lab=queue#experiments) · Ch. 1 & 12 | Which chip waits longest if all assignments use the same counts? | [First steps](labs/First_Steps.ipynb) |
 | [Packing](https://kimphuctran.github.io/algorithmic-thinking/?lab=packing#experiments) · Ch. 4 | Should the item with the most points per kilogram go in first? | [Knapsack and dynamic programming](labs/Design_3_Packing.ipynb) |
 | [Retrieval](https://kimphuctran.github.io/algorithmic-thinking/?lab=retrieval#experiments) · Ch. 9 | Which two passages give a model the most distinct facts? | [Search and coverage](labs/Design_5_Retrieval.ipynb) |
 | [Decoding](https://kimphuctran.github.io/algorithmic-thinking/?lab=decoding#experiments) · Ch. 6 & 9 | Can the most probable first token lead away from the most probable pair? | [Beam and tree search](labs/Design_6_Decoding.ipynb) |
@@ -64,16 +75,18 @@ Download your notes as Markdown before leaving the page. Notes stay in the curre
 
 ## Teach a semester
 
-The [two 14-week routes](guide/semester.md) cover algorithm design and applied engineering. Both lead to a [textile studio capstone](guide/semester.md#studio-capstone). With twelve minutes of press time, a team must choose which jobs to run, allow for ink changes and account for an order that arrived too late.
+The [two 14-week routes](guide/semester.md) cover algorithm design and applied engineering. In the [chip testing capstone](guide/semester.md#chip-testing-capstone), one team defends its algorithm and another tests the recommendation against late and incomplete records. They exchange roles for the shift review.
 
 ## Run locally
 
-[Download and unzip the companion](https://github.com/kimphuctran/algorithmic-thinking/archive/refs/heads/master.zip). Open `docs/index.html` in a browser to work offline. The four experiments and all audit cases work without a server. Online links to Colab and GitHub require a connection.
+[Download and unzip the companion](https://github.com/kimphuctran/algorithmic-thinking/archive/refs/heads/master.zip). Open `docs/index.html` in a browser to work offline. The four experiments, chip scheduler and all audit cases work without a server. Online links to Colab and GitHub require a connection.
 
 For the code, use Python 3.10 or later. Run these commands from the repository root.
 
 ```bash
 python3 code/first_queue.py
+python3 code/chip_test.py --at 6 --pick A E
+python3 code/chip_test.py --at 7 --compare
 python3 code/design/packing.py
 python3 code/design/decoding.py
 python3 tools/check.py

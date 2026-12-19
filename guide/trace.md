@@ -28,25 +28,27 @@ Claim to suspend and person responsible for the next check
 
 If a claim fails a check, use **STOP**. *Suspend* the disputed claim. *Test* a small case that exposes the difference. *Open* the original record or rule. *Prove*, correct or reject the claim, then repeat the test.
 
-## Example · How many sample cards?
+## Example · How many sample trays?
 
-A textile studio mounts up to eight fabric swatches per card. Each swatch must be mounted whole. The studio wants the fewest cards it needs to prepare.
+A shared laboratory receives chips from an automotive sensor line and an aircraft display line. In this exercise a tray has eight slots. Each sample occupies one slot. First assume any two samples can share a tray. How many trays should the technician prepare?
 
 | Step | A student’s record |
 | --- | --- |
-| Think | I can put eight swatches on the first card. For nine swatches I predict two cards. |
-| Request | A classmate suggests `n // 8` to count the cards for any non-negative integer `n`. |
-| Analyse | The formula counts full cards. I drew a ninth swatch and found it had nowhere to go. |
-| Check | For one swatch I need one card. The proposal returns zero. I would hold the estimate until the studio checks how partial cards count. |
-| Explain | A partly filled card still counts. I added one whenever the remainder was positive and checked both sides of a full card. |
+| Think | Eight samples fill one tray. For nine samples I predict two trays. |
+| Request | A teammate suggests `n // 8` for any non-negative integer number of samples. |
+| Analyse | The formula counts full trays. There is no slot left for the ninth chip. |
+| Check | One chip already exposes the problem. I need one tray and the formula returns zero. I would hold the packing estimate. |
+| Explain | A partly filled tray still counts. I added a tray whenever the remainder was positive and checked both sides of each capacity boundary. |
 
 ```python
-def cards_needed(n):
+def trays_needed(n):
     full, leftover = divmod(n, 8)
     return full + int(leftover > 0)
 
-for count, expected in [(0, 0), (1, 1), (7, 1), (8, 1), (9, 2)]:
-    assert cards_needed(count) == expected
+for chips, expected in [(0, 0), (1, 1), (7, 1), (8, 1), (9, 2), (16, 2), (17, 3)]:
+    assert trays_needed(chips) == expected
 ```
 
-The studio manager now adds a rule that two different collections cannot share a card. Give two orders with the same total number of swatches that need different numbers of cards. Which input is missing from the function?
+The lab adds a traceability rule for this exercise. Each tray can hold only one lot. Compare eight chips from one lot with four chips from each of two lots. Which input is missing from the function?
+
+In the [chip testing capstone](semester.md#chip-testing-capstone), lots using the same test program share the setup time. What would the scheduler miss if it remembered only the minutes remaining?

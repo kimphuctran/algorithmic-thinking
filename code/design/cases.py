@@ -1,4 +1,4 @@
-"""Two transfer problems from Chapter 10. Standard library only."""
+"""Chip inspection. Optical calibration and training examples."""
 from functools import lru_cache
 from math import fsum, isclose
 from itertools import product, combinations
@@ -23,16 +23,16 @@ def fit_stripe(pattern, light, rate, steps):
     return offset, cross/energy, trace
 
 
-def best_playlist(fresh, weeks, penalty=2):
-    """Break ties in favour of band A."""
+def best_schedule(fresh, weeks, penalty=2):
+    """Break ties in favour of exercise A."""
     @lru_cache(None)
     def value(t, last, run):
         if t == 0:
             return 0
-        def offer(band):
-            repeat = run if band == last else 0
-            reward = max(0, fresh[band] - penalty*repeat)
-            return reward + value(t-1, band, repeat+1)
+        def offer(exercise):
+            repeat = run if exercise == last else 0
+            reward = max(0, fresh[exercise] - penalty*repeat)
+            return reward + value(t-1, exercise, repeat+1)
         a, b = offer("A"), offer("B")
         choice[t, last, run] = "A" if a >= b else "B"
         return max(a, b)
@@ -41,27 +41,27 @@ def best_playlist(fresh, weeks, penalty=2):
     total = value(weeks, None, 0)
     last, run, path = None, 0, []
     for t in range(weeks, 0, -1):
-        band = choice[t, last, run]
-        path.append(band)
-        run = run+1 if band == last else 1
-        last = band
+        exercise = choice[t, last, run]
+        path.append(exercise)
+        run = run+1 if exercise == last else 1
+        last = exercise
     return total, "".join(path)
 
 
-def play_path(path, fresh, penalty=2):
+def score_schedule(path, fresh, penalty=2):
     """Score by looking backwards along the actual path."""
     result = []
-    for i, band in enumerate(path):
+    for i, exercise in enumerate(path):
         start = i
-        while start and path[start-1] == band:
+        while start and path[start-1] == exercise:
             start -= 1
-        result.append(max(0, fresh[band] - penalty*(i-start)))
+        result.append(max(0, fresh[exercise] - penalty*(i-start)))
     return result
 
 
-def estimate(plays, probability, audience):
-    """Equal assignment probability per listener for the named song."""
-    return plays / (audience * probability)
+def estimate(completions, probability, team_size):
+    """Estimate the completion fraction under equal invitation probabilities."""
+    return completions / (team_size * probability)
 
 
 def check_cases():
@@ -76,14 +76,14 @@ def check_cases():
     for c in (-3, 0, 6):
         assert isclose(fit_stripe(pattern, [v+c for v in y], 1, 2)[1], a)
     assert isclose(fit_stripe(pattern, y, 4, 6)[2][-1], 0, abs_tol=1e-12)
-    assert best_playlist(dict(A=4, B=8), 3) == (20, "BAB")
+    assert best_schedule(dict(A=4, B=8), 3) == (20, "BAB")
     checked = 0
     for weeks in range(8):
         for a, b, cost in product(range(5), range(5), range(4)):
             fresh = dict(A=a, B=b)
             candidates = ("".join(path) for path in product("AB", repeat=weeks))
-            plan = max(candidates, key=lambda p: sum(play_path(p, fresh, cost)))
-            assert best_playlist(fresh, weeks, cost) == (sum(play_path(plan, fresh, cost)), plan)
+            plan = max(candidates, key=lambda p: sum(score_schedule(p, fresh, cost)))
+            assert best_schedule(fresh, weeks, cost) == (sum(score_schedule(plan, fresh, cost)), plan)
             checked += 1
     for willing in range(11):
         estimates = [estimate(sum(i < willing for i in pair), .2, 10)
@@ -93,4 +93,4 @@ def check_cases():
 
 
 if __name__ == "__main__":
-    print(check_cases(), "playlist comparisons passed")
+    print(check_cases(), "training schedule comparisons passed")
