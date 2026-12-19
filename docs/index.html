@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#113e33">
+  <title>Algorithmic Thinking in the Age of Generative AI · Kim Phuc Tran</title>
+  <meta name="description" content="Kim Phuc Tran’s interactive textbook companion. Run four experiments, explore 26 Python notebooks and test your reasoning against 11 offline cases.">
+  <meta property="og:title" content="Algorithmic Thinking in the Age of Generative AI">
+  <meta property="og:image" content="https://kimphuctran.github.io/algorithmic-thinking/interface.png">
+  <link rel="icon" href="mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="site.css">
+  <link rel="stylesheet" href="replay.css">
+</head>
+<body id="top">
+<a class="skip" href="#experiments">Skip to experiments</a>
+<header class="wrap mast">
+  <a class="brand" href="#top"><img src="mark.svg" width="38" height="38" alt="">Student companion</a>
+  <nav aria-label="Main"><a href="#experiments">Experiments</a><a href="#notebooks">Notebooks</a><a href="#audit">Audit cases</a><a href="#study">Study guide</a></nav>
+  <a class="repo" href="https://github.com/kimphuctran/algorithmic-thinking">GitHub <i class="out" aria-hidden="true"></i></a>
+</header>
+<main>
+  <div class="wrap intro">
+    <article class="cover">
+      <div class="eyebrow"><span class="rule"></span> University textbook</div>
+      <h1>Algorithmic<br>Thinking <em>in the Age of Generative AI</em></h1>
+      <p class="subtitle">From Real-World Problems to Responsible Computational Solutions</p>
+      <p class="author">Kim Phuc Tran</p>
+      <div class="buttons"><a class="primary" href="#notebooks">Explore 26 notebooks <span aria-hidden="true">↓</span></a>
+      <a class="plain" href="https://github.com/kimphuctran/algorithmic-thinking/archive/refs/heads/master.zip" aria-label="Download the student companion as a ZIP file"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M10 1v12m-5-5 5 5 5-5M2 13v4h16v-4"/></svg>Download ZIP</a></div>
+    </article>
+    <section id="experiments" aria-label="Four interactive experiments">
+      <div class="ex-head">
+        <span class="eyebrow"><span class="beacon"></span>Interactive lab</span>
+        <div class="pager"><button id="prev" aria-label="Previous experiment">←</button><span id="counter"></span><button id="next" aria-label="Next experiment">→</button></div>
+      </div>
+      <div id="play"><noscript>Enable JavaScript for the experiments or <a href="https://github.com/kimphuctran/algorithmic-thinking/tree/master/guide">browse the reader’s map</a>.</noscript></div>
+      <div class="tabs" role="group" aria-label="Choose experiment">
+        <button data-demo="queue">Queues</button><button data-demo="packing">Packing</button><button data-demo="retrieval">Retrieval</button><button data-demo="decoding">Decoding</button>
+      </div>
+    </section>
+  </div>
+  <section class="library" id="notebooks">
+    <div class="wrap">
+      <div class="eyebrow"><span class="rule"></span> Python 3.10+ &nbsp; / &nbsp; 12 chapters</div>
+      <div class="row heading"><h2>Notebook library</h2>
+      <label class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10" cy="10" r="6.8"/><path d="m15 15 6 6"/></svg><input id="query" type="search" placeholder="Search notebooks" aria-label="Search notebooks"></label></div>
+      <div class="row filters"><div role="group" aria-label="Filter by notebook type" id="kinds"></div><label>Chapter <select id="chapter" aria-label="Filter by chapter"><option value="">All chapters</option></select></label></div>
+      <div class="row results"><span id="count" role="status"></span><span id="progress"></span></div>
+      <div id="catalog"></div>
+      <div class="more"><button id="expand" class="outline">Show all notebooks</button></div>
+      <p class="footnote" id="saveNote">Ticks are saved in this browser. Each notebook runs on synthetic data with the Python standard library. The chat prompts are optional.</p>
+    </div>
+  </section>
+  <section id="audit" class="wrap"></section>
+  <section id="study"><div class="wrap resources">
+    <div><div class="eyebrow"><span class="rule"></span> For classes &amp; independent study</div><h2>Study guide</h2>
+      <p>Keep the first prediction you made. When a result surprises you, change just one input and ask a classmate to explain the difference.</p>
+    </div>
+    <div class="links">
+      <a href="https://github.com/kimphuctran/algorithmic-thinking/tree/master/guide">Chapter map &amp; source code <i class="out" aria-hidden="true"></i></a>
+      <a href="https://github.com/kimphuctran/algorithmic-thinking/blob/master/guide/semester.md">Two 14-week courses &amp; a textile capstone <i class="out" aria-hidden="true"></i></a>
+      <a href="https://github.com/kimphuctran/algorithmic-thinking/blob/master/guide/trace.md">TRACE worksheet &amp; worked example <i class="out" aria-hidden="true"></i></a>
+      <a href="https://github.com/kimphuctran/algorithmic-thinking/blob/master/CITATION.cff">Cite the companion <i class="out" aria-hidden="true"></i></a>
+    </div>
+  </div></section>
+</main>
+<footer class="wrap row"><span>© 2026 Kim Phuc Tran</span><a href="https://github.com/kimphuctran/algorithmic-thinking/issues">Report an error <i class="out" aria-hidden="true"></i></a><a href="#top">Back to top ↑</a></footer>
+<script src="experiments.js"></script><script src="library.js"></script>
+<script src="cases.js"></script><script src="replay.js"></script>
+</body></html>

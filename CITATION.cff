@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "Please cite the student companion when using these notebooks or experiments. The README gives the textbook citation."
+title: "Algorithmic Thinking in the Age of Generative AI: Student Companion"
+type: software
+authors:
+  - family-names: Tran
+    given-names: Kim Phuc
+    affiliation: ENSAIT, Université de Lille
+    orcid: "https://orcid.org/0000-0002-6005-1497"
+repository-code: "https://github.com/kimphuctran/algorithmic-thinking"
+url: "https://kimphuctran.github.io/algorithmic-thinking/"
+date-released: 2026-12-19
+keywords:
+  - algorithms
+  - computer science education
+  - generative AI
+  - responsible AI
+  - Python
