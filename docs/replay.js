@@ -167,18 +167,19 @@
   function download() {
     const card = cards[index];
     const draft = drafts[index];
+    const t = window.labTranslate || (value => value);
     const parts = [
-      "# " + card.id + " · " + card.title,
-      "Algorithmic Thinking in the Age of Generative AI · Appendix D · Kim Phuc Tran",
-      card.role_cutoff, "## Rule", card.contract, "## Sample records",
+      "# " + card.id + " · " + t(card.title),
+      t("Algorithmic Thinking in the Age of Generative AI · Appendix D · Kim Phuc Tran"),
+      t(card.role_cutoff), "## " + t("Rule"), t(card.contract), "## " + t("Sample records"),
       "```json\n" + JSON.stringify(card.fixture, null, 2) + "\n```"
     ];
     steps.forEach(([name, prompt], i) => {
       if (i === 1 && draft.revealed) {
-        parts.push("## Proposal under review", card.proposal,
-          "## Independent test", card.independent_test, "## What to submit", card.deliverable);
+        parts.push("## " + t("Proposal under review"), t(card.proposal),
+          "## " + t("Independent test"), t(card.independent_test), "## " + t("What to submit"), t(card.deliverable));
       }
-      parts.push("## " + name, prompt, draft.notes[i].trim() || "_Pending_");
+      parts.push("## " + t(name), t(prompt), draft.notes[i].trim() || "_" + t("Pending") + "_");
     });
     const file = new Blob([parts.join("\n\n") + "\n"], { type: "text/markdown;charset=utf-8" });
     const link = document.createElement("a");

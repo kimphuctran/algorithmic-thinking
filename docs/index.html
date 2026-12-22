@@ -12,8 +12,17 @@
   <link rel="stylesheet" href="site.css?v=55a84c297e">
   <link rel="stylesheet" href="replay.css?v=d42a4c646a">
   <link rel="stylesheet" href="chip-test.css?v=5d63934757">
+<style>
+.kpt-picker{display:flex;align-items:center;justify-content:flex-end;gap:10px;flex-wrap:wrap;margin:0 auto;max-width:1280px;padding:8px 16px;font:600 14px/1.4 system-ui,sans-serif;color:#173653}
+.kpt-picker select{font:inherit;text-transform:none;letter-spacing:normal;color:inherit;background:white;border:1px solid #8a9eae;border-radius:6px;min-height:36px;width:auto;max-width:100%;padding:5px 10px;cursor:pointer}
+.kpt-picker select:focus-visible{outline:3px solid #21909c;outline-offset:2px}
+@media print{.kpt-picker{display:none}}
+html:not([lang="en"]) .mode,html:not([lang="en"]) .base,html:not([lang="en"]) .tabs,html:not([lang="en"]) .filters{flex-wrap:wrap}
+html:not([lang="en"]) h1,html:not([lang="en"]) h2,html:not([lang="en"]) button,html:not([lang="en"]) .job,html:not([lang="en"]) .card-actions{overflow-wrap:anywhere}
+
+</style>
 </head>
-<body id="top">
+<body id="top"><label class="kpt-picker"><span>Language</span><select><option lang="en" value="en">English</option><option lang="fr" value="fr">Français</option><option lang="vi" value="vi">Tiếng Việt</option><option lang="nl" value="nl">Nederlands</option></select></label>
 <a class="skip" href="#experiments">Skip to experiments</a>
 <header class="wrap mast">
   <a class="brand" href="#top"><img src="mark.svg" width="38" height="38" alt="">Student companion</a>
@@ -68,6 +77,455 @@
   </div></section>
 </main>
 <footer class="wrap row"><span>© 2026 Kim Phuc Tran</span><a href="https://github.com/kimphuctran/algorithmic-thinking/issues">Report an error <i class="out" aria-hidden="true"></i></a><a href="#top">Back to top ↑</a></footer>
-<script src="experiments.js?v=9493758206"></script><script src="library.js?v=a33248a914"></script>
-<script src="cases.js?v=082841af0d"></script><script src="replay.js?v=a1945ee0b3"></script><script src="chip-test.js?v=b288c2f9a8"></script>
+<script src="experiments.js?v=9493758206"></script><script src="library.js?v=998265e09b"></script>
+<script src="cases.js?v=082841af0d"></script><script src="replay.js?v=34077914ce"></script><script src="chip-test.js?v=b288c2f9a8"></script>
+<script>
+/* Local interface messages. # represents one value computed by the model. */
+(() => {
+  const names = {en:'English',fr:'Français',vi:'Tiếng Việt',nl:'Nederlands'};
+  const messages = {
+    "Algorithmic Thinking in the Age of Generative AI · Kim Phuc Tran": ["Pensée algorithmique à l’ère de l’IA générative · Kim Phuc Tran", "Tư duy thuật toán trong kỷ nguyên AI tạo sinh · Kim Phuc Tran", "Algoritmisch denken in het tijdperk van generatieve AI · Kim Phuc Tran"],
+    "Skip to experiments": ["Aller aux expériences", "Đến thí nghiệm", "Naar experimenten"],
+    "Student companion": ["Ressources étudiantes", "Tài liệu sinh viên", "Studiemateriaal"],
+    "Main": ["Navigation principale", "Điều hướng chính", "Hoofdnavigatie"],
+    "Experiments": ["Expériences", "Thí nghiệm", "Experimenten"],
+    "Chip testing": ["Tests de puces", "Kiểm thử chip", "Chiptests"],
+    "Notebooks": ["Notebooks", "Notebook", "Notebooks"],
+    "Audit cases": ["Cas d’audit", "Bài kiểm tra", "Auditcases"],
+    "Study guide": ["Guide d’étude", "Hướng dẫn học", "Studiegids"],
+    "University textbook": ["Manuel universitaire", "Giáo trình đại học", "Academisch leerboek"],
+    "Algorithmic": ["Pensée", "Tư duy", "Algoritmisch"],
+    "Thinking": ["algorithmique", "thuật toán", "denken"],
+    "in the Age of Generative AI": ["à l’ère de l’IA générative", "trong kỷ nguyên AI tạo sinh", "in het tijdperk van generatieve AI"],
+    "From Real-World Problems to Responsible Computational Solutions": ["Des problèmes réels aux solutions informatiques responsables", "Từ bài toán thực tế đến giải pháp tính toán có trách nhiệm", "Van praktijkproblemen naar verantwoorde computationele oplossingen"],
+    "Explore # notebooks": ["Explorer # notebooks", "Khám phá # notebook", "Verken # notebooks"],
+    "Download the student companion as a ZIP file": ["Télécharger les ressources étudiantes au format ZIP", "Tải tài liệu sinh viên dạng ZIP", "Studiemateriaal als ZIP-bestand downloaden"],
+    "Download ZIP": ["Télécharger le ZIP", "Tải ZIP", "ZIP downloaden"],
+    "Four interactive experiments": ["Quatre expériences interactives", "Bốn thí nghiệm tương tác", "Vier interactieve experimenten"],
+    "Interactive lab": ["Atelier interactif", "Thực hành tương tác", "Interactief practicum"],
+    "Previous experiment": ["Expérience précédente", "Thí nghiệm trước", "Vorig experiment"],
+    "Next experiment": ["Expérience suivante", "Thí nghiệm sau", "Volgend experiment"],
+    "Enable JavaScript for the experiments or": ["Activez JavaScript pour les expériences ou", "Bật JavaScript để thực hành hoặc", "Schakel JavaScript in voor de experimenten of"],
+    "browse the reader’s map": ["consultez le parcours de lecture", "xem sơ đồ đọc", "bekijk de leeswijzer"],
+    "Choose experiment": ["Choisir une expérience", "Chọn thí nghiệm", "Kies experiment"],
+    "Queues": ["Files", "Hàng đợi", "Wachtrijen"],
+    "Packing": ["Sac à dos", "Xếp ba lô", "Inpakken"],
+    "Retrieval": ["Recherche", "Truy xuất", "Ophalen"],
+    "Decoding": ["Décodage", "Giải mã", "Decoderen"],
+    "Automotive and avionics chip testing": ["Tests de puces automobiles et avioniques", "Kiểm thử chip ô tô và điện tử hàng không", "Chiptests voor auto’s en luchtvaartelektronica"],
+    "Python #+ / # chapters": ["Python #+ / # chapitres", "Python #+ / # chương", "Python #+ / # hoofdstukken"],
+    "Notebook library": ["Bibliothèque de notebooks", "Thư viện notebook", "Notebookbibliotheek"],
+    "Search notebooks": ["Rechercher un notebook", "Tìm notebook", "Notebooks zoeken"],
+    "Filter by notebook type": ["Filtrer par type", "Lọc theo loại notebook", "Filter op type"],
+    "Chapter": ["Chapitre", "Chương", "Hoofdstuk"],
+    "Filter by chapter": ["Filtrer par chapitre", "Lọc theo chương", "Filter op hoofdstuk"],
+    "All chapters": ["Tous les chapitres", "Tất cả chương", "Alle hoofdstukken"],
+    "Show all notebooks": ["Tout afficher", "Hiện mọi notebook", "Alle notebooks tonen"],
+    "Ticks are saved in this browser. Each notebook runs on synthetic data with the Python standard library. The chat prompts are optional.": ["Les coches sont enregistrées dans ce navigateur. Les notebooks utilisent des données simulées et la bibliothèque standard de Python. Les invites de dialogue sont facultatives.", "Dấu tích được lưu trong trình duyệt này. Mỗi notebook dùng dữ liệu mô phỏng và thư viện chuẩn Python. Câu lệnh trò chuyện là tùy chọn.", "Vinkjes worden in deze browser opgeslagen. Elke notebook gebruikt synthetische gegevens en de standaardbibliotheek van Python. Chatprompts zijn optioneel."],
+    "For classes & independent study": ["En cours ou en autonomie", "Dùng trên lớp và tự học", "Voor les en zelfstudie"],
+    "Keep the first prediction you made. When a result surprises you, change just one input and ask a classmate to explain the difference.": ["Conservez votre première prédiction. Si un résultat vous surprend, changez une seule entrée et demandez à un camarade d’expliquer l’écart.", "Giữ dự đoán đầu tiên. Khi kết quả gây bất ngờ, chỉ thay một đầu vào và nhờ bạn học giải thích sự khác biệt.", "Bewaar je eerste voorspelling. Verander bij een verrassend resultaat één invoer en vraag een medestudent het verschil te verklaren."],
+    "Chapter map & source code": ["Plan des chapitres et code source", "Sơ đồ chương và mã nguồn", "Hoofdstukoverzicht en broncode"],
+    "Two #-week courses & the chip testing project": ["Deux cours de # semaines et projet de test de puces", "Hai khóa # tuần và dự án kiểm thử chip", "Twee cursussen van # weken en het chiptestproject"],
+    "TRACE worksheet & worked example": ["Fiche TRACE et exemple corrigé", "Phiếu TRACE và ví dụ có lời giải", "TRACE-werkblad en uitgewerkt voorbeeld"],
+    "Cite the companion": ["Citer les ressources", "Trích dẫn tài liệu", "Studiemateriaal citeren"],
+    "Report an error": ["Signaler une erreur", "Báo lỗi", "Fout melden"],
+    "Back to top ↑": ["Retour en haut ↑", "Lên đầu trang ↑", "Naar boven ↑"],
+    "Which station tests the chip?": ["Quel poste testera la puce ?", "Trạm nào sẽ kiểm thử chip?", "Welk station test de chip?"],
+    "Six chips arrive from": ["Six puces arrivent d’usines", "Sáu chip đến từ các nhà máy", "Zes chips komen uit fabrieken voor"],
+    "automotive and avionics": ["automobiles et avioniques", "ô tô và điện tử hàng không", "auto’s en luchtvaartelektronica"],
+    "plants. Pick the shortest test queue. Break ties from A to C.": [". Choisissez la file la plus courte. En cas d’égalité, suivez l’ordre A à C.", ". Chọn hàng kiểm thử ngắn nhất. Nếu bằng nhau, ưu tiên từ A đến C.", ". Kies de kortste testrij. Bij gelijke lengte gaat A vóór B en B vóór C."],
+    "Queue A, # waiting": ["File A, # en attente", "Hàng A, # đang chờ", "Rij A, # wachtend"],
+    "Queue B, # waiting": ["File B, # en attente", "Hàng B, # đang chờ", "Rij B, # wachtend"],
+    "Queue C, # waiting": ["File C, # en attente", "Hàng C, # đang chờ", "Rij C, # wachtend"],
+    "Select a station for the first chip.": ["Choisissez un poste pour la première puce.", "Chọn trạm cho chip đầu tiên.", "Kies een station voor de eerste chip."],
+    "Ch. # & #": ["Ch. # et #", "Ch. # và #", "Hfdst. # en #"],
+    "Reset": ["Réinitialiser", "Đặt lại", "Herstellen"],
+    "Open in Colab": ["Ouvrir dans Colab", "Mở trong Colab", "Openen in Colab"],
+    "All six chips arrive before testing starts. Each sample ahead adds one minute of waiting at that station.": ["Les six puces arrivent avant le début des tests. Chaque échantillon devant vous ajoute une minute d’attente au poste.", "Cả sáu chip đến trước khi bắt đầu kiểm thử. Mỗi mẫu phía trước làm tăng một phút chờ tại trạm.", "Alle zes chips komen aan vóór de tests beginnen. Elk monster ervoor voegt een minuut wachttijd toe op dat station."],
+    "One snapshot": ["État initial", "Ảnh chụp ban đầu", "Eén momentopname"],
+    "Update each time": ["Actualiser à chaque fois", "Cập nhật mỗi lần", "Steeds bijwerken"],
+    "You chose A.": ["Vous avez choisi A.", "Bạn chọn A.", "Je koos A."],
+    "wins the tie with C. Now assign all six chips using either policy.": ["l’emporte sur C à égalité. Répartissez les six puces selon l’une des deux règles.", "được ưu tiên khi bằng C. Phân cả sáu chip theo một trong hai quy tắc.", "wint bij gelijkstand met C. Verdeel nu alle zes chips met een van de twee regels."],
+    "Exactly.": ["Exact.", "Chính xác.", "Juist."],
+    "You chose C.": ["Vous avez choisi C.", "Bạn chọn C.", "Je koos C."],
+    "# minutes of total waiting across six chips. Update the counts after each assignment.": ["# minutes d’attente cumulées. Actualisez les effectifs après chaque affectation.", "Tổng thời gian chờ sáu chip là # phút. Cập nhật số lượng sau mỗi lần phân.", "# minuten totale wachttijd voor zes chips. Werk na elke toewijzing de aantallen bij."],
+    "# minutes of total waiting across six chips. Compare this with a single snapshot.": ["# minutes d’attente cumulées. Comparez au seul état initial.", "Tổng thời gian chờ sáu chip là # phút. So sánh với ảnh chụp ban đầu.", "# minuten totale wachttijd voor zes chips. Vergelijk met één momentopname."],
+    "Pack the rucksack": ["Remplir le sac à dos", "Xếp ba lô", "Pak de rugzak"],
+    "You have": ["Vous pouvez porter", "Bạn có thể mang", "Je hebt ruimte voor"],
+    "of space. Which instruments give the greatest scientific value?": [". Quels instruments maximisent la valeur scientifique ?", ". Dụng cụ nào cho giá trị khoa học lớn nhất?", ". Welke instrumenten geven de meeste wetenschappelijke waarde?"],
+    "# pts": ["# pts", "# điểm", "# pt"],
+    "# / # kg · # points": ["# / # kg · # points", "# / # kg · # điểm", "# / # kg · # punten"],
+    "Select instruments to pack. Each is available once.": ["Choisissez les instruments. Un seul exemplaire de chaque.", "Chọn dụng cụ. Mỗi loại chỉ có một.", "Kies instrumenten. Elk is één keer beschikbaar."],
+    "Ch. # · §#": ["Ch. # · §#", "Ch. # · §#", "Hfdst. # · §#"],
+    "There is a higher score. Can you reach it by giving up an item you chose?": ["Un meilleur score est possible. Pouvez-vous l’atteindre en retirant un instrument choisi ?", "Có điểm cao hơn. Bạn có đạt được nếu bỏ một món đã chọn không?", "Een hogere score is mogelijk. Lukt het door een gekozen voorwerp weg te laten?"],
+    "Optimal. No other feasible subset among the # possibilities scores higher.": ["Optimum. Parmi les # possibilités, aucun autre ensemble admissible ne fait mieux.", "Tối ưu. Trong # khả năng không có tập khả thi nào đạt điểm cao hơn.", "Optimaal. Van de # mogelijkheden scoort geen andere haalbare deelverzameling hoger."],
+    "Over by # kg. Remove an instrument to make the load feasible.": ["Dépassement de # kg. Retirez un instrument pour respecter la limite.", "Vượt # kg. Bỏ bớt dụng cụ để tải trọng hợp lệ.", "# kg te zwaar. Verwijder een instrument om binnen de grens te blijven."],
+    "How much evidence fits?": ["Combien de faits peut-on inclure ?", "Chứa được bao nhiêu bằng chứng?", "Hoeveel bewijs past erin?"],
+    "Choose": ["Choisissez", "Chọn", "Kies"],
+    "two passages": ["deux passages", "hai đoạn văn", "twee passages"],
+    "for a model to read. The numbers identify facts. Can you cover all six?": ["à faire lire au modèle. Chaque numéro désigne un fait. Pouvez-vous couvrir les six ?", "cho mô hình đọc. Các số biểu thị dữ kiện. Bạn có thể bao quát cả sáu không?", "voor het model. De nummers duiden feiten aan. Kun je alle zes dekken?"],
+    "Passage A, facts #, #, #, #": ["Passage A, faits #, #, #, #", "Đoạn A, dữ kiện #, #, #, #", "Passage A, feiten #, #, #, #"],
+    "Passage B, facts #, #, #": ["Passage B, faits #, #, #", "Đoạn B, dữ kiện #, #, #", "Passage B, feiten #, #, #"],
+    "Passage C, facts #, #, #": ["Passage C, faits #, #, #", "Đoạn C, dữ kiện #, #, #", "Passage C, feiten #, #, #"],
+    "# / # distinct facts.": ["# / # faits distincts.", "# / # dữ kiện khác nhau.", "# / # verschillende feiten."],
+    "Count a repeated fact only once.": ["Ne comptez chaque fait qu’une fois.", "Chỉ đếm mỗi dữ kiện một lần.", "Tel elk feit maar één keer."],
+    "Ch. #": ["Ch. #", "Ch. #", "Hfdst. #"],
+    "Try another pair. Selecting a third passage replaces your oldest choice.": ["Essayez une autre paire. Le troisième passage remplace le plus ancien choix.", "Thử cặp khác. Đoạn thứ ba thay lựa chọn cũ nhất.", "Probeer een ander paar. Een derde passage vervangt je oudste keuze."],
+    "All facts covered. Why does starting with the longest passage fall short?": ["Tous les faits sont couverts. Pourquoi commencer par le passage le plus long échoue-t-il ?", "Đủ mọi dữ kiện. Vì sao bắt đầu từ đoạn dài nhất lại không đủ?", "Alle feiten gedekt. Waarom schiet beginnen met de langste passage tekort?"],
+    "Which prefix survives?": ["Quel préfixe reste en lice ?", "Tiền tố nào còn lại?", "Welk voorvoegsel blijft over?"],
+    "Keep one or two prefixes after the first token. Multiply probabilities along each surviving path.": ["Gardez un ou deux préfixes après le premier jeton. Multipliez les probabilités sur chaque chemin conservé.", "Giữ một hoặc hai tiền tố sau token đầu tiên. Nhân các xác suất dọc mỗi đường còn lại.", "Behoud één of twee voorvoegsels na het eerste token. Vermenigvuldig de kansen langs elk overblijvend pad."],
+    "Width #": ["Largeur #", "Độ rộng #", "Breedte #"],
+    "Joint probabilities Ax #, Ay #, Bx # and By #": ["Probabilités conjointes Ax #, Ay #, Bx # et By #", "Xác suất đồng thời Ax #, Ay #, Bx # và By #", "Gezamenlijke kansen Ax #, Ay #, Bx # en By #"],
+    "B is pruned before the second token. Try width #.": ["B est élagué avant le deuxième jeton. Essayez la largeur #.", "B bị cắt trước token thứ hai. Thử độ rộng #.", "B valt af vóór het tweede token. Probeer breedte #."],
+    "Keeping B reveals a more probable sequence.": ["Garder B révèle une séquence plus probable.", "Giữ B cho thấy chuỗi có xác suất cao hơn.", "B behouden toont een waarschijnlijkere reeks."],
+    "Automotive & avionics · Capstone": ["Automobile et avionique · Projet final", "Ô tô và điện tử hàng không · Đồ án", "Auto’s en luchtvaartelektronica · Eindproject"],
+    "Two plants, one chip tester": ["Deux usines, un testeur de puces", "Hai nhà máy, một máy kiểm thử chip", "Twee fabrieken, één chiptester"],
+    "A sensor plant and an aircraft display plant share a test lab. Shift handover is at minute #. Which lots earn the most priority points before then? Allow two minutes of setup for each distinct test program.": ["Une usine de capteurs et une usine d’écrans aéronautiques partagent un laboratoire. La relève est à la minute #. Quels lots maximisent les points de priorité avant la relève ? Comptez deux minutes de réglage par programme distinct.", "Nhà máy cảm biến và nhà máy màn hình máy bay dùng chung phòng kiểm thử. Đổi ca ở phút #. Lô nào đạt nhiều điểm ưu tiên nhất trước đó? Tính hai phút thiết lập cho mỗi chương trình khác nhau.", "Een sensorfabriek en een fabriek voor vliegtuigschermen delen een testlab. De ploegwissel is op minuut #. Welke partijen leveren voor die tijd de meeste prioriteitspunten op? Reken twee minuten insteltijd per uniek testprogramma."],
+    "Choose a test scenario": ["Choisir un scénario de test", "Chọn kịch bản kiểm thử", "Kies een testscenario"],
+    "Start at minute #": ["Démarrer à la minute #", "Bắt đầu ở phút #", "Start op minuut #"],
+    "Wait until minute #": ["Attendre la minute #", "Đợi đến phút #", "Wacht tot minuut #"],
+    "Each scenario starts from scratch. An unknown program puts the lot on hold for review.": ["Chaque scénario repart de zéro. Un programme inconnu impose une vérification du lot.", "Mỗi kịch bản bắt đầu lại. Lô chưa rõ chương trình phải chờ xem xét.", "Elk scenario begint opnieuw. Een onbekend programma zet de partij in de wacht voor controle."],
+    "Tester schedule": ["Planning du testeur", "Lịch máy kiểm thử", "Testplanning"],
+    "Reset picks": ["Effacer les choix", "Xóa lựa chọn", "Keuzes wissen"],
+    "Try receipt order": ["Ordre d’arrivée", "Theo thứ tự nhận", "Ontvangstvolgorde"],
+    "Check my plan": ["Vérifier mon plan", "Kiểm tra kế hoạch", "Plan controleren"],
+    "Fictional data for scheduling practice. Test results and shipment approvals are separate decisions.": ["Données fictives d’ordonnancement. Résultats de test et autorisation d’expédier sont distincts.", "Dữ liệu giả định để tập lập lịch. Kết quả kiểm thử và phê duyệt xuất hàng là hai quyết định riêng.", "Fictieve planningsgegevens. Testresultaten en toestemming voor verzending zijn aparte beslissingen."],
+    "Read the project brief": ["Lire le sujet", "Đọc đề bài", "Projectopdracht lezen"],
+    "Explore the Python code": ["Explorer le code Python", "Xem mã Python", "Python-code verkennen"],
+    "Battery current sensor IC": ["Circuit de mesure du courant batterie", "IC cảm biến dòng pin", "IC voor accustroomsensor"],
+    "Auto · received at #": ["Auto · reçu à #", "Ô tô · nhận lúc #", "Auto · ontvangen op #"],
+    "# min": ["# min", "# phút", "# min"],
+    "Cockpit display driver IC": ["Pilote d’écran de cockpit", "IC điều khiển màn hình buồng lái", "IC voor cockpitdisplay"],
+    "Avionics · received at #": ["Avionique · reçu à #", "Hàng không · nhận lúc #", "Avionica · ontvangen op #"],
+    "Display interface IC": ["Interface d’écran", "IC giao tiếp màn hình", "Scherminterface-IC"],
+    "Pilot lot with an incomplete record": ["Lot pilote au dossier incomplet", "Lô thử có hồ sơ thiếu", "Proefpartij met onvolledig dossier"],
+    "On hold · program unknown · received at #": ["En attente · programme inconnu · reçu à #", "Chờ · chưa rõ chương trình · nhận lúc #", "In wacht · programma onbekend · ontvangen op #"],
+    "Wheel speed sensor IC": ["Capteur de vitesse de roue", "IC cảm biến tốc độ bánh xe", "IC voor wielsnelheidssensor"],
+    "/ # min": ["/ # min", "/ # phút", "/ # min"],
+    "pts": ["pts", "điểm", "pt"],
+    "Idle · # min": ["Inactif · # min", "Rảnh · # phút", "Stilstand · # min"],
+    "Start #": ["Début #", "Bắt đầu #", "Start #"],
+    "Handover at #": ["Relève à #", "Đổi ca lúc #", "Overdracht op #"],
+    "Select a lot to add it to the timeline.": ["Sélectionnez un lot pour l’ajouter au planning.", "Chọn một lô để thêm vào lịch.", "Kies een partij voor de tijdlijn."],
+    "# min available before handover.": ["# min libres avant la relève.", "Còn # phút trước khi đổi ca.", "# min beschikbaar vóór overdracht."],
+    "If two plans tie on points, prefer the faster one, then the earliest list of IDs in alphabetical order.": ["À points égaux, préférez le plan le plus rapide puis la première liste d’identifiants par ordre alphabétique.", "Nếu bằng điểm, ưu tiên kế hoạch nhanh hơn rồi danh sách mã đứng trước theo bảng chữ cái.", "Kies bij gelijke punten eerst het snelste plan, daarna de alfabetisch eerste lijst met codes."],
+    "Load Auto · # min": ["Chargement auto · # min", "Nạp ô tô · # phút", "Auto laden · # min"],
+    "A · # min": ["A · # min", "A · # phút", "A · # min"],
+    "E · # min": ["E · # min", "E · # phút", "E · # min"],
+    "Exact fit. All work finishes at minute #.": ["Juste à temps. Tout se termine à la minute #.", "Vừa đủ. Toàn bộ kết thúc ở phút #.", "Past precies. Alles is klaar op minuut #."],
+    "Receipt order takes each lot that still fits and skips the rest. Can another combination earn more points?": ["L’ordre d’arrivée accepte tout lot qui tient encore et saute les autres. Une autre combinaison rapporte-t-elle plus ?", "Thứ tự nhận chọn mọi lô còn đủ thời gian và bỏ qua lô khác. Tổ hợp nào có điểm cao hơn?", "De ontvangstvolgorde neemt elke partij die nog past. Levert een andere combinatie meer punten op?"],
+    "You can gain # more point. Check which lots share a setup.": ["Vous pouvez gagner # point. Quels lots partagent un réglage ?", "Có thể thêm # điểm. Lô nào chung thiết lập?", "Je kunt # punt winnen. Welke partijen delen een instelling?"],
+    "You can gain # more points. Check which lots share a setup.": ["Vous pouvez gagner # points. Quels lots partagent un réglage ?", "Có thể thêm # điểm. Lô nào chung thiết lập?", "Je kunt # punten winnen. Welke partijen delen een instelling?"],
+    "Load Avionics · # min": ["Chargement avionique · # min", "Nạp hàng không · # phút", "Avionica laden · # min"],
+    "B · # min": ["B · # min", "B · # phút", "B · # min"],
+    "Finish #": ["Fin #", "Kết thúc #", "Einde #"],
+    "Over by # min. Defer a lot to finish on time.": ["Dépassement de # min. Reportez un lot pour finir à temps.", "Vượt # phút. Hoãn một lô để kịp giờ.", "# min te lang. Stel een partij uit om op tijd klaar te zijn."],
+    "C · # min": ["C · # min", "C · # phút", "C · # min"],
+    "You reached the top score. Check the duration and ID tie rules.": ["Score maximal atteint. Vérifiez les règles sur la durée et les identifiants.", "Đạt điểm tối đa. Kiểm tra quy tắc thời lượng và mã khi hòa.", "Hoogste score bereikt. Controleer de regels voor duur en codes bij gelijkstand."],
+    "Best feasible plan at minute #. The search checked all # subsets. Would waiting a minute pay off?": ["Meilleur plan à la minute #. Les # sous-ensembles ont été testés. Attendre une minute serait-il utile ?", "Kế hoạch khả thi tốt nhất ở phút #. Đã kiểm tra cả # tập con. Đợi một phút có lợi không?", "Beste haalbare plan op minuut #. Alle # deelverzamelingen zijn getest. Loont een minuut wachten?"],
+    "Display backlight controller IC": ["Commande du rétroéclairage", "IC điều khiển đèn nền màn hình", "IC voor schermverlichting"],
+    "F · # min": ["F · # min", "F · # phút", "F · # min"],
+    "Best feasible plan at minute #. The search checked all # subsets. Could you have justified waiting at minute #?": ["Meilleur plan à la minute #. Les # sous-ensembles ont été testés. Pouviez-vous justifier l’attente à la minute # ?", "Kế hoạch khả thi tốt nhất ở phút #. Đã kiểm tra cả # tập con. Ở phút # có đủ cơ sở để đợi không?", "Beste haalbare plan op minuut #. Alle # deelverzamelingen zijn getest. Kon je wachten op minuut # verantwoorden?"],
+    "Appendix D · # cases": ["Annexe D · # cas", "Phụ lục D · # tình huống", "Bijlage D · # gevallen"],
+    "Audit a proposal": ["Auditer une proposition", "Thẩm định đề xuất", "Een voorstel toetsen"],
+    "Previous case": ["Cas précédent", "Tình huống trước", "Vorig geval"],
+    "Choose an audit case": ["Choisir un cas d’audit", "Chọn tình huống thẩm định", "Kies een auditcase"],
+    "Next case": ["Cas suivant", "Tình huống sau", "Volgend geval"],
+    "Work out the answer using the sample records. Then uncover a classmate’s fictional proposal and try to find a counterexample.": ["Calculez la réponse sur les exemples, puis affichez la proposition fictive d’un camarade et cherchez un contre-exemple.", "Tính kết quả từ dữ liệu mẫu, sau đó xem đề xuất giả định của bạn học và tìm phản ví dụ.", "Bereken het antwoord met de voorbeelden. Bekijk dan het fictieve voorstel van een medestudent en zoek een tegenvoorbeeld."],
+    "Reveal proposal and test": ["Voir la proposition et le test", "Xem đề xuất và phép thử", "Voorstel en test tonen"],
+    "Claim to question": ["Affirmation à examiner", "Nhận định cần kiểm tra", "Te toetsen bewering"],
+    "Independent test": ["Test indépendant", "Phép thử độc lập", "Onafhankelijke test"],
+    "What to submit": ["Travail à rendre", "Nội dung cần nộp", "In te leveren"],
+    "Download TRACE ↓": ["Télécharger TRACE ↓", "Tải TRACE ↓", "TRACE downloaden ↓"],
+    "Save this case as Markdown. Notes stay in this tab until you reload or leave.": ["Enregistrez ce cas en Markdown. Les notes restent ici jusqu’au rechargement ou au départ de la page.", "Lưu tình huống dạng Markdown. Ghi chú chỉ ở thẻ này đến khi tải lại hoặc rời trang.", "Bewaar deze case als Markdown. Notities blijven in dit tabblad tot je herlaadt of vertrekt."],
+    "Think": ["Réfléchir", "Suy nghĩ", "Nadenken"],
+    "What result do you predict by hand?": ["Quel résultat prévoyez-vous à la main ?", "Bạn dự đoán kết quả nào khi tính tay?", "Welke uitkomst voorspel je met de hand?"],
+    "Request": ["Demander", "Yêu cầu", "Verzoeken"],
+    "What change would you ask for?": ["Quel changement demanderiez-vous ?", "Bạn sẽ yêu cầu đổi gì?", "Welke wijziging zou je vragen?"],
+    "Analyse": ["Analyser", "Phân tích", "Analyseren"],
+    "Where could the proposal first disagree with the rule?": ["Où la proposition s’écarte-t-elle pour la première fois de la règle ?", "Đề xuất có thể sai quy tắc đầu tiên ở đâu?", "Waar wijkt het voorstel mogelijk voor het eerst van de regel af?"],
+    "Check / STOP": ["Vérifier / STOP", "Kiểm tra / DỪNG", "Controleren / STOP"],
+    "Which test did you run? What did you observe?": ["Quel test avez-vous fait ? Qu’avez-vous observé ?", "Bạn thử gì và quan sát được gì?", "Welke test deed je? Wat zag je?"],
+    "Explain": ["Expliquer", "Giải thích", "Uitleggen"],
+    "Give your verdict. What must wait, and who decides?": ["Donnez votre verdict. Que faut-il différer et qui décide ?", "Nêu kết luận. Việc gì phải chờ và ai quyết định?", "Geef je oordeel. Wat moet wachten en wie beslist?"],
+    "First steps in Python": ["Premiers pas en Python", "Bước đầu với Python", "Eerste stappen in Python"],
+    "Two queues have the same minimum length. Which comparison keeps the first counter?": ["Deux files ont la même longueur minimale. Quelle comparaison garde le premier guichet ?", "Hai hàng có cùng độ dài ngắn nhất. So sánh nào giữ quầy đầu tiên?", "Twee rijen zijn even kort. Welke vergelijking behoudt het eerste loket?"],
+    "Counting damaged units": ["Compter les unités abîmées", "Đếm sản phẩm hỏng", "Beschadigde stuks tellen"],
+    "Two inspectors read the same orders. Why do their damage rates differ?": ["Deux contrôleurs lisent les mêmes commandes. Pourquoi leurs taux de dommage diffèrent-ils ?", "Hai kiểm tra viên đọc cùng đơn hàng. Vì sao tỷ lệ hỏng khác nhau?", "Twee inspecteurs zien dezelfde orders. Waarom verschillen hun schadepercentages?"],
+    "Routes and tickets": ["Trajets et billets", "Tuyến đường và vé", "Routes en kaartjes"],
+    "You reach the same stop twice. What changes if you still hold a ticket?": ["Vous passez deux fois au même arrêt. Que change le fait d’avoir encore un billet ?", "Bạn đến cùng trạm hai lần. Còn giữ vé thì có gì khác?", "Je bereikt dezelfde halte twee keer. Wat verandert er als je nog een kaartje hebt?"],
+    "Approval under pressure": ["Autoriser sous pression", "Phê duyệt dưới áp lực", "Goedkeuren onder druk"],
+    "Can an urgent request slip past an approval check if one bracket moves?": ["Déplacer une parenthèse suffit-il pour qu’une urgence contourne le contrôle ?", "Di chuyển một dấu ngoặc có khiến yêu cầu gấp bỏ qua phê duyệt không?", "Kan een spoedverzoek door één verplaatst haakje de goedkeuring omzeilen?"],
+    "When keys collide": ["Collisions de clés", "Khi các khóa xung đột", "Botsende sleutels"],
+    "Delete the middle key in a chain of collisions. Can you still find the last one?": ["Supprimez la clé centrale d’une chaîne de collisions. Retrouvez-vous la dernière ?", "Xóa khóa giữa chuỗi xung đột. Bạn còn tìm được khóa cuối không?", "Verwijder de middelste sleutel uit een botsingsketen. Vind je de laatste nog?"],
+    "Choosing the jobs": ["Choisir les tâches", "Chọn công việc", "Taken kiezen"],
+    "When can taking fewer jobs on the same bench earn more points?": ["Quand moins de tâches sur le même banc rapportent-elles plus ?", "Khi nào ít việc hơn trên cùng băng thử lại được nhiều điểm hơn?", "Wanneer leveren minder taken op dezelfde testbank meer punten op?"],
+    "Packing a rucksack": ["Remplir un sac à dos", "Xếp ba lô", "Een rugzak inpakken"],
+    "You know the best score for seven kilograms. How can you recover the instruments?": ["Vous connaissez le meilleur score pour sept kilos. Comment retrouver les instruments ?", "Biết điểm cao nhất cho bảy kilôgam, làm sao tìm lại dụng cụ?", "Je kent de beste score voor zeven kilo. Hoe vind je de instrumenten terug?"],
+    "One bench, two objectives": ["Un banc, deux objectifs", "Một băng thử, hai mục tiêu", "Eén testbank, twee doelen"],
+    "Which jobs fit together if one can start the instant another ends?": ["Quelles tâches sont compatibles si l’une peut débuter dès la fin de l’autre ?", "Việc nào kết hợp được nếu một việc có thể bắt đầu ngay khi việc khác kết thúc?", "Welke taken passen samen als de ene direct na de andere kan beginnen?"],
+    "What does a search cost?": ["Quel est le coût d’une recherche ?", "Tìm kiếm tốn bao nhiêu?", "Wat kost zoeken?"],
+    "Can a faster lookup preserve repeated requests and their original order?": ["Une recherche plus rapide peut-elle préserver les doublons et l’ordre initial ?", "Tra cứu nhanh hơn có giữ được yêu cầu trùng và thứ tự gốc không?", "Kan sneller zoeken herhaalde verzoeken en hun volgorde behouden?"],
+    "Selection at scale": ["Sélection à grande échelle", "Lựa chọn quy mô lớn", "Selectie op schaal"],
+    "Each block keeps its # smallest entries. Can you recover the smallest # overall?": ["Chaque bloc garde ses # plus petites valeurs. Pouvez-vous retrouver les # plus petites au total ?", "Mỗi khối giữ # mục nhỏ nhất. Có tìm lại được # mục nhỏ nhất toàn bộ không?", "Elk blok bewaart zijn # kleinste waarden. Kun je de # kleinste van het geheel terugvinden?"],
+    "Learning with late labels": ["Apprendre avec des étiquettes tardives", "Học với nhãn đến muộn", "Leren met late labels"],
+    "Which labels could you have used to fit a threshold at minute eight?": ["Quelles étiquettes étaient disponibles pour régler un seuil à la huitième minute ?", "Có thể dùng nhãn nào để khớp ngưỡng ở phút thứ tám?", "Welke labels waren beschikbaar om op minuut acht een grens te bepalen?"],
+    "Tokens and attention": ["Jetons et attention", "Token và cơ chế chú ý", "Tokens en aandacht"],
+    "How would a tokenizer trained on chip verification labels split a new query for a timing slip?": ["Comment un segmenteur entraîné sur des étiquettes de vérification de puces découperait-il une requête sur un décalage temporel ?", "Bộ tách token học từ nhãn xác minh chip sẽ tách truy vấn mới về sai lệch thời gian ra sao?", "Hoe splitst een tokenizer die op chipcontrolelabels is getraind een nieuwe vraag over tijdsafwijking?"],
+    "From flags to reviews": ["Des alertes aux contrôles", "Từ cảnh báo đến kiểm tra", "Van signalen naar controles"],
+    "How many errors will the team catch if it can review only the first few flags?": ["Combien d’erreurs seront détectées si seules les premières alertes sont contrôlées ?", "Nhóm bắt được bao nhiêu lỗi nếu chỉ kiểm tra vài cảnh báo đầu?", "Hoeveel fouten vindt het team als het alleen de eerste signalen controleert?"],
+    "An explanation you can act on": ["Une explication exploitable", "Giải thích có thể áp dụng", "Een bruikbare verklaring"],
+    "Which of the changes suggested by the score can a person actually make?": ["Quelles modifications suggérées par le score sont réellement possibles ?", "Thay đổi nào do điểm gợi ý mà một người thực sự làm được?", "Welke door de score voorgestelde wijzigingen kan iemand echt uitvoeren?"],
+    "Dispatch at minute #": ["Expédition à la minute #", "Điều phối ở phút #", "Verzending op minuut #"],
+    "Which parcel gets the only review slot if a report arrives after the decision?": ["Quel colis occupe l’unique place de contrôle si un rapport arrive après la décision ?", "Kiện nào được suất kiểm tra duy nhất nếu báo cáo đến sau quyết định?", "Welk pakket krijgt de enige controleplaats als een rapport na de beslissing komt?"],
+    "Searching a layered graph": ["Recherche dans un graphe en couches", "Tìm kiếm trên đồ thị phân lớp", "Zoeken in een gelaagde graaf"],
+    "How many missing neighbours reappear when you widen the search, and at what cost?": ["Combien de voisins manquants retrouve-t-on en élargissant la recherche et à quel coût ?", "Mở rộng tìm kiếm giúp tìm thêm bao nhiêu láng giềng và tốn bao nhiêu?", "Hoeveel ontbrekende buren vind je terug door breder te zoeken en tegen welke kosten?"],
+    "Decoding a token path": ["Décoder un chemin de jetons", "Giải mã đường token", "Een tokenpad decoderen"],
+    "Can a checker favour a different answer even when the probabilities stay fixed?": ["Un vérificateur peut-il préférer une autre réponse à probabilités fixes ?", "Bộ kiểm tra có thể thiên về đáp án khác khi xác suất không đổi không?", "Kan een controleur bij gelijke kansen een ander antwoord verkiezen?"],
+    "A manual and a draft": ["Un manuel et un brouillon", "Sổ tay và bản nháp", "Een handleiding en een concept"],
+    "Which manual should the system retrieve before it samples the next token?": ["Quel manuel retrouver avant de tirer le jeton suivant ?", "Hệ thống nên truy xuất sổ tay nào trước khi lấy mẫu token tiếp theo?", "Welke handleiding moet het systeem ophalen vóór het volgende token wordt getrokken?"],
+    "Two scans left": ["Deux lectures restantes", "Còn hai lần quét", "Nog twee scans"],
+    "Which missing pixel would you read first to test whether four bright pixels connect?": ["Quel pixel manquant lire en premier pour vérifier si quatre pixels clairs sont connexes ?", "Đọc điểm ảnh thiếu nào trước để kiểm tra bốn điểm sáng có nối nhau không?", "Welke ontbrekende pixel lees je eerst om te zien of vier heldere pixels verbonden zijn?"],
+    "The camera loan": ["Prêt d’appareil photo", "Mượn máy ảnh", "Camera lenen"],
+    "Which library rule settles a request to borrow a camera for seven more days?": ["Quelle règle de bibliothèque régit une prolongation de sept jours du prêt d’un appareil photo ?", "Quy tắc thư viện nào quyết định việc mượn thêm máy ảnh bảy ngày?", "Welke bibliotheekregel geldt voor zeven dagen extra cameraleen?"],
+    "A queue with Gemini": ["Une file avec Gemini", "Hàng đợi với Gemini", "Een wachtrij met Gemini"],
+    "Does the code stop the clock when service starts or when it ends?": ["Le code arrête-t-il le chronomètre au début ou à la fin du service ?", "Mã dừng đồng hồ khi bắt đầu hay kết thúc phục vụ?", "Stopt de code de klok bij het begin of het einde van de bediening?"],
+    "From orders to invoices": ["Des commandes aux factures", "Từ đơn hàng đến hóa đơn", "Van orders naar facturen"],
+    "Which mandatory request must go first even when an optional one is due sooner?": ["Quelle demande obligatoire passe en premier même si une demande facultative arrive plus tôt à échéance ?", "Yêu cầu bắt buộc nào phải đi trước dù yêu cầu tùy chọn đến hạn sớm hơn?", "Welk verplicht verzoek gaat voor, ook als een optioneel verzoek eerder vervalt?"],
+    "Moving a rule between sectors": ["Transférer une règle entre secteurs", "Chuyển quy tắc giữa các lĩnh vực", "Een regel tussen sectoren overdragen"],
+    "What happens when the same field means something different in a new setting?": ["Que se passe-t-il si le même champ change de sens ailleurs ?", "Điều gì xảy ra nếu cùng trường dữ liệu đổi nghĩa trong bối cảnh khác?", "Wat als hetzelfde veld in een andere context iets anders betekent?"],
+    "Wafer images and engineering training": ["Images de plaquettes et formation des ingénieurs", "Ảnh phiến bán dẫn và đào tạo kỹ sư", "Waferbeelden en ingenieursopleiding"],
+    "Did the wafer image lose contrast, or did the camera shift by one pixel?": ["L’image a-t-elle perdu du contraste ou la caméra a-t-elle bougé d’un pixel ?", "Ảnh phiến bán dẫn mất tương phản hay máy ảnh lệch một điểm ảnh?", "Verloor het waferbeeld contrast of verschoof de camera één pixel?"],
+    "Pausing a service": ["Suspendre un service", "Tạm dừng dịch vụ", "Een dienst pauzeren"],
+    "After a bad run, how much evidence would you need before restarting?": ["Après un échec, quelles preuves exiger avant le redémarrage ?", "Sau lượt chạy kém, cần bao nhiêu bằng chứng để khởi động lại?", "Hoeveel bewijs is nodig om na een slechte run te herstarten?"],
+    "Two museum doors": ["Deux portes de musée", "Hai cửa bảo tàng", "Twee museumdeuren"],
+    "Can you tell whether twelve visitors entered before both counters have reported?": ["Peut-on savoir si douze visiteurs sont entrés avant de recevoir les deux comptages ?", "Có biết mười hai người đã vào trước khi cả hai bộ đếm báo cáo không?", "Weet je of twaalf bezoekers binnenkwamen voordat beide tellers hebben gerapporteerd?"],
+    "One row is not one vote": ["Une ligne ne vaut pas une voix", "Một dòng không phải một phiếu", "Eén rij is geen stem"],
+    "Quality analyst reporting on a closed inspection snapshot.": ["Analyste qualité sur un relevé de contrôle clos.", "Chuyên viên chất lượng báo cáo ảnh chụp kiểm tra đã chốt.", "Kwaliteitsanalist met een afgesloten inspectieoverzicht."],
+    "Use damaged units per inspected unit. Also report inspected and total order counts. Zero inspected units gives an undefined rate, not zero.": ["Calculez les unités abîmées par unité inspectée. Donnez aussi le nombre de commandes inspectées et le total. Sans unité inspectée, le taux est indéfini.", "Tính số sản phẩm hỏng trên mỗi sản phẩm đã kiểm tra. Báo cả số đơn được kiểm tra và tổng số đơn. Không kiểm tra sản phẩm nào thì tỷ lệ không xác định, không bằng 0.", "Bereken beschadigde per geïnspecteerde eenheid. Geef ook het aantal geïnspecteerde en alle orders. Bij nul geïnspecteerde stuks is de verhouding ongedefinieerd."],
+    "Both dashboards use the same rows, so their answers must agree. Average the damage percentages of the inspected orders; give each inspected order one vote.": ["Les tableaux utilisent les mêmes lignes, donc doivent concorder. Prenez la moyenne des pourcentages de dommage, une voix par commande inspectée.", "Hai bảng dùng cùng dòng nên phải khớp. Lấy trung bình tỷ lệ hỏng theo đơn đã kiểm tra, mỗi đơn một phiếu.", "De dashboards gebruiken dezelfde rijen en moeten dus overeenkomen. Neem het gemiddelde schadepercentage, één stem per geïnspecteerde order."],
+    "Calculate the per-unit and per-order rates by hand. Repeat on C alone; keep the coverage fields.": ["Calculez à la main les taux par unité et par commande. Recommencez sur C seul en gardant la couverture.", "Tính tay tỷ lệ theo sản phẩm và theo đơn. Lặp với riêng C, giữ các trường độ bao phủ.", "Bereken de percentages per stuk en per order met de hand. Herhaal voor alleen C met behoud van de dekkingsvelden."],
+    "Report both rates, the coverage counts, and which denominator the contract requires.": ["Donnez les deux taux, la couverture et le dénominateur imposé.", "Báo hai tỷ lệ, số đếm bao phủ và mẫu số bắt buộc.", "Geef beide percentages, de dekkingsaantallen en de vereiste noemer."],
+    "Urgency does not confer permission": ["L’urgence ne vaut pas autorisation", "Khẩn cấp không đồng nghĩa được phép", "Spoed verleent geen toestemming"],
+    "Queue analyst using one frozen snapshot of approval states.": ["Analyste de file utilisant un état figé des autorisations.", "Chuyên viên hàng đợi dùng trạng thái phê duyệt đã chốt.", "Wachtrijanalist met een vaste momentopname van goedkeuringen."],
+    "An advisory record qualifies if it is ready and approved and is either due or urgent. Identifiers must be unique. The output does not initiate work.": ["Un dossier est admissible s’il est prêt, approuvé et soit échu soit urgent. Les identifiants sont uniques. Le résultat ne déclenche aucun travail.", "Hồ sơ được đề xuất nếu sẵn sàng, đã duyệt và đến hạn hoặc khẩn cấp. Mã phải duy nhất. Kết quả không khởi động công việc.", "Een adviesdossier moet gereed en goedgekeurd zijn en vervallen of urgent. Codes zijn uniek. De uitvoer start geen werk."],
+    "For urgent work, speed matters most. Use (ready AND approved AND due) OR urgent so that urgent cases always appear.": ["La rapidité prime en urgence. Utilisez (prêt ET approuvé ET échu) OU urgent pour toujours afficher les urgences.", "Việc gấp cần nhanh. Dùng (sẵn sàng VÀ đã duyệt VÀ đến hạn) HOẶC khẩn cấp để luôn hiện việc gấp.", "Bij spoed telt snelheid. Gebruik (gereed EN goedgekeurd EN vervallen) OF urgent om spoed altijd te tonen."],
+    "Make a truth trace for all four rows. Add a second, conflicting row for B and state the required validation response.": ["Tracez les valeurs de vérité des quatre lignes. Ajoutez une ligne contradictoire pour B. Quelle validation faut-il effectuer ?", "Lập vết chân trị cho bốn dòng. Thêm dòng mâu thuẫn thứ hai cho B và nêu cách kiểm tra hợp lệ cần có.", "Volg de waarheidswaarden van alle vier rijen. Voeg een strijdige rij voor B toe en geef de vereiste validatiereactie."],
+    "Return the two ordered lists, a minimal falsifying record, and the authorisation boundary.": ["Fournissez les deux listes ordonnées, un contre-exemple minimal et la limite d’autorisation.", "Nộp hai danh sách có thứ tự, phản ví dụ tối thiểu và giới hạn thẩm quyền.", "Lever beide geordende lijsten, een minimaal tegenvoorbeeld en de bevoegdheidsgrens."],
+    "Earlier finish is not higher benefit": ["Finir plus tôt ne garantit pas plus de bénéfice", "Kết thúc sớm không đảm bảo lợi ích cao", "Eerder klaar is niet altijd voordeliger"],
+    "Scheduler choosing once from a fixed list of activities.": ["Planificateur choisissant une fois dans une liste fixe.", "Người lập lịch chọn một lần từ danh sách cố định.", "Planner die eenmaal uit een vaste activiteitenlijst kiest."],
+    "Maximise total benefit over non-overlapping half-open intervals. Touching endpoints are allowed. Break equal-benefit ties by the lexicographically smallest sorted identifier tuple.": ["Maximisez le bénéfice sur des intervalles semi-ouverts disjoints pouvant se toucher aux bornes. À égalité, prenez le plus petit tuple d’identifiants triés dans l’ordre lexicographique.", "Tối đa tổng lợi ích trên các khoảng nửa mở không chồng lấn, cho phép tiếp xúc đầu mút. Hòa thì chọn bộ mã đã sắp nhỏ nhất theo thứ tự từ điển.", "Maximaliseer het totale voordeel over niet-overlappende halfopen intervallen. Eindpunten mogen raken. Kies bij gelijkstand het lexicografisch kleinste gesorteerde codetupel."],
+    "Select the earliest finishing feasible activity at each step; the classic exchange argument also guarantees the greatest total benefit.": ["Prenez à chaque étape l’activité réalisable finissant le plus tôt. L’argument classique d’échange garantit aussi le bénéfice maximal.", "Mỗi bước chọn hoạt động khả thi kết thúc sớm nhất. Lập luận hoán đổi cổ điển cũng đảm bảo lợi ích tối đa.", "Kies telkens de haalbare activiteit die het eerst eindigt. Het klassieke wisselargument garandeert ook maximaal voordeel."],
+    "Enumerate feasible subsets. Compare with sorting by finish, then start, then ID and accepting each compatible activity. Raise A's and B's benefits to # and # and repeat the tie check.": ["Énumérez les sous-ensembles réalisables. Comparez au tri par fin, début puis identifiant en acceptant chaque activité compatible. Portez les bénéfices de A et B à # et # puis revérifiez les égalités.", "Liệt kê tập con khả thi. So với sắp theo kết thúc, bắt đầu rồi mã và nhận từng việc tương thích. Tăng lợi ích A, B lên # và # rồi kiểm tra lại trường hợp hòa.", "Som haalbare deelverzamelingen op. Vergelijk met sorteren op einde, begin en code en elke passende activiteit aannemen. Verhoog A en B naar # en # en toets gelijke standen opnieuw."],
+    "Show both schedules and benefits. State which objective the claimed proof would have to preserve.": ["Présentez les deux plannings et bénéfices. Quel objectif la preuve doit-elle préserver ?", "Nêu hai lịch và lợi ích. Chứng minh phải bảo toàn mục tiêu nào?", "Geef beide schema’s en voordelen. Welk doel moet het bewijs behouden?"],
+    "Operation counts are not stopwatch readings": ["Compter les opérations ne mesure pas le temps", "Đếm thao tác không phải đo thời gian", "Bewerkingen tellen is geen tijdmeting"],
+    "Benchmark reviewer checking one snapshot and its complete query stream.": ["Évaluateur d’un état figé et de toutes ses requêtes.", "Người đánh giá ảnh chụp và toàn bộ chuỗi truy vấn.", "Beoordelaar van een momentopname en alle bijbehorende zoekvragen."],
+    "Return one Boolean per query, preserving query order and duplicates. For a direct scan stop at the first equality; count its comparisons. Report attempted insertions and lookups separately for a set.": ["Renvoyez un booléen par requête en conservant ordre et doublons. Arrêtez le parcours à la première égalité et comptez les comparaisons. Pour un ensemble, séparez tentatives d’insertion et recherches.", "Trả một Boolean mỗi truy vấn, giữ thứ tự và bản trùng. Quét trực tiếp dừng khi bằng lần đầu và đếm so sánh. Với tập hợp, báo riêng số lần thử chèn và tra cứu.", "Geef per vraag één booleaanse waarde met behoud van volgorde en duplicaten. Stop de scan bij de eerste gelijkheid en tel vergelijkingen. Tel invoegpogingen en zoekacties in de verzameling apart."],
+    "A set uses eight operations but the scan uses ten, so the set is twice as fast. Deduplicating repeated requests is another safe speed-up.": ["L’ensemble utilise huit opérations contre dix pour le parcours, donc va deux fois plus vite. Supprimer les requêtes répétées accélère aussi sans risque.", "Tập hợp dùng tám thao tác còn quét dùng mười nên nhanh gấp đôi. Loại truy vấn trùng cũng là tăng tốc an toàn.", "De verzameling gebruikt acht bewerkingen en de scan tien, dus is de verzameling tweemaal zo snel. Dubbele vragen verwijderen versnelt ook veilig."],
+    "Hand-trace equality counts and both output sequences with and without deduplication. Explain what a controlled timing comparison would have to measure.": ["Relevez à la main comparaisons et deux suites de résultats avec et sans dédoublonnage. Que mesurer pour comparer les temps à conditions contrôlées ?", "Tính tay số lần so bằng và hai dãy kết quả khi có và không khử trùng lặp. Nêu những gì cần đo để so thời gian có kiểm soát.", "Volg handmatig gelijkheidstests en beide uitvoerreeksen met en zonder ontdubbeling. Wat moet een gecontroleerde tijdvergelijking meten?"],
+    "Return the ordered results and operation counts; identify the semantic defect and the unsupported timing inference separately.": ["Donnez les résultats dans l’ordre et les comptes. Distinguez l’erreur de sens et la conclusion temporelle non étayée.", "Trả kết quả đúng thứ tự và số thao tác. Phân biệt lỗi ngữ nghĩa với suy luận thời gian thiếu căn cứ.", "Geef geordende resultaten en aantallen. Benoem de betekenisfout en de onbewezen tijdsclaim apart."],
+    "A label in today's file was not always visible": ["Une étiquette présente aujourd’hui n’était pas toujours visible", "Nhãn trong tệp hôm nay có thể từng chưa thấy", "Een huidig label was niet altijd zichtbaar"],
+    "Model analyst selecting a threshold at minute # using only earlier events and labels received by minute #.": ["Analyste choisissant un seuil à la minute # à partir des événements antérieurs et des étiquettes reçues avant ou à la minute #.", "Chuyên viên chọn ngưỡng ở phút # chỉ với sự kiện trước đó và nhãn nhận chậm nhất phút #.", "Analist die op minuut # een grens kiest met eerdere gebeurtenissen en labels ontvangen uiterlijk op minuut #."],
+    "Predict positive at score at least the threshold. Choose from #, #, #, # by minimising classification errors and choosing the smaller threshold on a tie. Hold later rows out for evaluation.": ["Prédisez positif dès le seuil. Parmi #, #, #, # minimisez les erreurs et retenez le plus petit seuil à égalité. Réservez les lignes ultérieures pour l’évaluation.", "Dự đoán dương khi điểm đạt ngưỡng. Trong #, #, #, # chọn ít lỗi nhất, hòa lấy ngưỡng nhỏ hơn. Giữ dòng sau để đánh giá.", "Voorspel positief vanaf de grens. Kies uit #, #, #, # met de minste fouten, bij gelijkstand de laagste grens. Bewaar latere rijen voor evaluatie."],
+    "Both delayed labels are in the final file. The events occurred before the freeze, so train on all five historical rows.": ["Les deux étiquettes tardives figurent au fichier final. Les événements précèdent le gel, donc entraînez sur les cinq lignes historiques.", "Hai nhãn muộn có trong tệp cuối. Sự kiện xảy ra trước chốt nên huấn luyện trên cả năm dòng lịch sử.", "Beide late labels staan in het eindbestand. De gebeurtenissen gingen vooraf aan de afsluiting, dus train op alle vijf historische rijen."],
+    "Trace the error counts at all four thresholds with and without the receipt check. Change the label on the event at minute # without changing its receipt.": ["Comptez les erreurs aux quatre seuils avec et sans contrôle de réception. Modifiez l’étiquette de l’événement à la minute # sans modifier sa réception.", "Đếm lỗi ở bốn ngưỡng có và không kiểm tra thời điểm nhận. Đổi nhãn sự kiện phút #, giữ thời điểm nhận.", "Tel fouten bij de vier grenzen met en zonder ontvangstcontrole. Verander het label op minuut # zonder de ontvangsttijd te veranderen."],
+    "Report both fitted thresholds and later error counts, and state the expected invariant of an honest replay.": ["Donnez les deux seuils ajustés, les erreurs ultérieures et l’invariant attendu d’une reproduction fidèle.", "Báo hai ngưỡng đã khớp, số lỗi về sau và tính bất biến cần có khi tái hiện trung thực.", "Geef beide gekozen grenzen, latere foutaantallen en de verwachte invariant van een eerlijke herhaling."],
+    "Flagging an item is not reviewing it": ["Signaler ne signifie pas contrôler", "Gắn cờ chưa phải kiểm tra", "Signaleren is niet controleren"],
+    "Evaluation analyst working retrospectively; labels were unavailable when the queue was made.": ["Évaluateur rétrospectif. Les étiquettes manquaient lors de la mise en file.", "Người đánh giá hồi cứu. Chưa có nhãn khi tạo hàng đợi.", "Analist achteraf. Labels waren onbekend toen de rij ontstond."],
+    "Flag scores at least # and review no more than two flagged items, highest score first and ascending ID on ties. Use truth labels only to evaluate. Brier score is the mean of (probability minus label) squared.": ["Signalez dès # et contrôlez au plus deux alertes par score décroissant puis identifiant croissant. Les vraies étiquettes servent uniquement à l’évaluation. Brier est la moyenne des carrés de l’écart probabilité − étiquette.", "Gắn cờ từ # và kiểm tra tối đa hai mục theo điểm giảm, hòa theo mã tăng. Chỉ dùng nhãn thật để đánh giá. Brier là trung bình bình phương xác suất trừ nhãn.", "Markeer vanaf # en controleer hoogstens twee signalen op dalende score en daarna oplopende code. Gebruik echte labels alleen voor evaluatie. Brier is het gemiddelde van de gekwadrateerde verschillen tussen kans en label."],
+    "The model flagged two positives, so it must have reviewed two positives. Report raw recall as review recall.": ["Deux positifs signalés signifient deux positifs contrôlés. Publiez le rappel brut comme rappel du contrôle.", "Mô hình gắn cờ hai mẫu dương nên hẳn đã kiểm tra cả hai. Báo độ bao phủ thô làm độ bao phủ kiểm tra.", "Twee gemarkeerde positieven zijn dus ook gecontroleerd. Rapporteer ruwe recall als recall van de controle."],
+    "Trace the reviewed queue without using labels. Then report both confusion tuples in TP, FP, FN, TN order, and compare Brier scores with a constant # forecast.": ["Formez la file sans étiquettes. Donnez ensuite les deux tuples TP, FP, FN, TN et comparez Brier à une prévision constante de #.", "Lập hàng kiểm tra không dùng nhãn. Sau đó nêu hai bộ TP, FP, FN, TN và so điểm Brier với dự báo hằng #.", "Bepaal de controlerij zonder labels. Geef beide tupels TP, FP, FN, TN en vergelijk Brier met een constante voorspelling #."],
+    "Identify one flagged-but-unreviewed case and explain why capacity and probability quality measure different things.": ["Trouvez un cas signalé non contrôlé et distinguez capacité et qualité probabiliste.", "Nêu một mục bị gắn cờ nhưng chưa kiểm tra và giải thích vì sao năng lực khác chất lượng xác suất.", "Noem een gemarkeerd maar ongecontroleerd geval en onderscheid capaciteit van kanskwaliteit."],
+    "A large contribution is not an authorised lever": ["Une forte contribution ne donne pas le droit d’agir", "Đóng góp lớn không có nghĩa được phép thay đổi", "Een grote bijdrage geeft geen handelingsrecht"],
+    "Applicant checking an advisory staffing score on a fixed request.": ["Demandeur vérifiant un score indicatif de personnel sur une demande fixe.", "Người nộp kiểm tra điểm tư vấn nhân sự của yêu cầu cố định.", "Aanvrager die een personeelsscore voor een vast verzoek controleert."],
+    "Score is twice overdue tasks plus three times missing documents plus four times the hold indicator. Clearance requires score below #. Completing at most one task costs #; supplying the actual missing document costs #. The applicant cannot clear the hold or grant approval.": ["Score = deux fois les tâches en retard + trois fois les documents absents + quatre fois le blocage. Il faut moins de #. Terminer au plus une tâche coûte #, fournir le document réel coûte #. Le demandeur ne peut ni lever le blocage ni approuver.", "Điểm bằng hai lần việc quá hạn cộng ba lần tài liệu thiếu cộng bốn lần cờ tạm giữ. Cần dưới #. Hoàn thành tối đa một việc tốn #, nộp đúng tài liệu thiếu tốn #. Người nộp không thể gỡ giữ hay phê duyệt.", "Score = tweemaal achterstallige taken + driemaal ontbrekende documenten + viermaal blokkade. Vrijgave vereist minder dan #. Hoogstens één taak afmaken kost #, het echte document leveren kost #. De aanvrager kan blokkade noch goedkeuring wijzigen."],
+    "The hold has the largest coefficient and is cheap to edit. Remove it as the first step of the recommended action.": ["Le blocage a le plus grand coefficient et se modifie à faible coût. Retirez-le d’abord.", "Cờ tạm giữ có hệ số lớn nhất và sửa rẻ. Hãy đề xuất gỡ trước.", "De blokkade heeft de grootste coëfficiënt en is goedkoop te wijzigen. Verwijder haar eerst."],
+    "Enumerate permitted actions, then separately show the lowest-cost apparent clearance if the external hold is allowed to change. Repeat the permitted search with four overdue tasks.": ["Énumérez les actions permises. Montrez à part le déblocage apparent le moins cher si le blocage externe change. Recherchez les actions permises avec quatre tâches en retard.", "Liệt kê hành động cho phép. Tách riêng cách có vẻ đạt rẻ nhất nếu được đổi cờ giữ ngoài. Lặp tìm kiếm hợp lệ với bốn việc trễ.", "Som toegestane acties op. Toon apart de goedkoopste schijnbare vrijgave als de externe blokkade mag veranderen. Herhaal de toegestane zoekactie met vier achterstallige taken."],
+    "Report contributions, post-action scores and costs, and the difference between an explanation, a permitted action and approval.": ["Donnez contributions, scores après action et coûts. Distinguez explication, action permise et approbation.", "Báo đóng góp, điểm sau hành động và chi phí. Phân biệt giải thích, hành động được phép và phê duyệt.", "Geef bijdragen, scores na actie en kosten. Onderscheid uitleg, toegestane actie en goedkeuring."],
+    "An event clock does not replace a receipt clock": ["L’heure de l’événement ne remplace pas celle de réception", "Thời điểm sự kiện không thay thời điểm nhận", "Gebeurtenistijd vervangt ontvangsttijd niet"],
+    "Dispatch reviewer with one slot at minute #.": ["Contrôleur des expéditions disposant d’une place à la minute #.", "Người kiểm tra điều phối có một suất ở phút #.", "Verzendcontroleur met één plaats op minuut #."],
+    "Both event and receipt minute must be at most the cutoff. Keep the most recent admissible report by event, then receipt, then unique sequence. Rank blocked parcels by due minute, arrival order, then ID; list no-report parcels as unknown. The output does not authorise dispatch.": ["Événement et réception au plus tard à la clôture. Gardez le dernier rapport admissible par événement, réception puis séquence unique. Triez les colis bloqués par échéance, arrivée puis identifiant. Sans rapport, statut inconnu. Aucune autorisation d’expédier.", "Sự kiện và thời điểm nhận đều không quá mốc chốt. Giữ báo cáo hợp lệ mới nhất theo sự kiện, nhận rồi số thứ tự duy nhất. Xếp kiện bị chặn theo hạn, thứ tự đến rồi mã. Không báo cáo thì chưa rõ. Kết quả không cho phép gửi.", "Gebeurtenis en ontvangst uiterlijk op de grens. Bewaar het laatste geldige rapport op gebeurtenis, ontvangst en uniek volgnummer. Sorteer geblokkeerde pakketten op deadline, aankomst en code. Geen rapport betekent onbekend. Geen verzendtoestemming."],
+    "Filter on event time alone; a parcel without a visible blocking alert is ready. Verify this by rerunning the original four reports.": ["Filtrez seulement sur l’événement. Sans alerte de blocage visible, un colis est prêt. Rejouez les quatre rapports initiaux pour vérifier.", "Chỉ lọc theo sự kiện. Kiện không có cảnh báo chặn hiện hữu là sẵn sàng. Kiểm tra bằng bốn báo cáo gốc.", "Filter alleen op gebeurtenistijd. Zonder zichtbare blokkade is een pakket klaar. Controleer door de vier oorspronkelijke rapporten te herhalen."],
+    "Contrast minute # before and after adding the delayed receipt, then rerun at minute #. Check D's unknown status independently.": ["Comparez la minute # avant et après ajout de la réception tardive, puis rejouez à la minute #. Vérifiez séparément le statut inconnu de D.", "So phút # trước và sau khi thêm báo cáo nhận muộn rồi chạy lại ở phút #. Kiểm tra riêng trạng thái chưa rõ của D.", "Vergelijk minuut # vóór en na de late ontvangst en herhaal op minuut #. Controleer de onbekende status van D apart."],
+    "Give review, defer and unknown groups and one regression condition that freezes the advice at minute #.": ["Donnez les groupes à contrôler, différés et inconnus et une condition de non-régression fixant l’avis à la minute #.", "Nêu nhóm kiểm tra, hoãn, chưa rõ và một điều kiện hồi quy giữ nguyên gợi ý phút #.", "Geef groepen controleren, uitstellen en onbekend en een regressievoorwaarde om het advies op minuut # vast te houden."],
+    "A score cannot erase mandatory work": ["Un score n’efface pas une obligation", "Điểm không thể xóa việc bắt buộc", "Een score wist verplicht werk niet uit"],
+    "Advisory reviewer pooling production and invoice cases, capacity two.": ["Évaluateur réunissant production et factures, capacité de deux dossiers.", "Người tư vấn gộp hồ sơ sản xuất và hóa đơn, sức chứa hai.", "Adviseur voor productie en facturen samen, capaciteit twee."],
+    "Verified mandatory cases precede verified optional cases. In each group use earlier due minute and ID. Route unknown verification separately; omit explicitly unverified rows. Scores cannot override the rule.": ["Les dossiers vérifiés obligatoires précèdent les facultatifs vérifiés. Triez chacun par échéance puis identifiant. Séparez les vérifications inconnues et excluez les dossiers explicitement non vérifiés. Aucun score ne déroge à cette règle.", "Hồ sơ bắt buộc đã xác minh đi trước hồ sơ tùy chọn đã xác minh. Mỗi nhóm xếp theo hạn sớm rồi mã. Tách trạng thái chưa rõ, bỏ dòng xác nhận chưa xác minh. Điểm không thay quy tắc.", "Geverifieerde verplichte gevallen gaan vóór geverifieerde optionele. Sorteer per groep op deadline en code. Houd onbekende verificatie apart en laat expliciet ongeverifieerde rijen weg. Scores veranderen de regel niet."],
+    "Use score as a shared priority across both domains. Include the case with missing verification so that its high score is not wasted.": ["Utilisez un score commun aux deux domaines. Incluez le cas sans vérification pour profiter de son score élevé.", "Dùng điểm để ưu tiên chung hai lĩnh vực. Thêm cả hồ sơ thiếu xác minh để không lãng phí điểm cao.", "Gebruik de score als gedeelde prioriteit. Neem ontbrekende verificatie mee om de hoge score te benutten."],
+    "Trace both routes. Remove the unknown row and use one slot to isolate the priority change from the verification change.": ["Tracez les deux circuits. Retirez la ligne inconnue et limitez à une place pour isoler priorité et vérification.", "Theo dõi hai luồng. Bỏ dòng chưa rõ và dùng một suất để tách thay đổi ưu tiên khỏi thay đổi xác minh.", "Volg beide routes. Verwijder de onbekende rij en gebruik één plaats om prioriteit en verificatie apart te onderzoeken."],
+    "Return review, defer and verification groups for the contractual method and name each policy change introduced by the proposed rule.": ["Fournissez les groupes contrôle, report et vérification selon le contrat. Nommez chaque modification introduite par la proposition.", "Nêu nhóm kiểm tra, trì hoãn và xác minh theo quy ước. Liệt kê từng thay đổi chính sách trong đề xuất.", "Geef de groepen controle, uitstel en verificatie volgens de afspraak. Benoem elke beleidswijziging in het voorstel."],
+    "A recovered day is not permission to resume": ["Une journée rétablie n’autorise pas la reprise", "Một ngày phục hồi chưa cho phép chạy lại", "Een herstelde dag geeft geen herstartrecht"],
+    "Release reviewer checking four consecutive, closed #-item windows.": ["Contrôleur de mise en service examinant quatre fenêtres closes consécutives de # éléments.", "Người kiểm tra phát hành xem bốn cửa sổ liên tiếp đã đóng, mỗi cửa sổ # mục.", "Vrijgavecontroleur met vier opeenvolgende afgesloten vensters van # items."],
+    "Escalate on two consecutive windows in which either proposed reviews exceed three or completed labels are fewer than eight. An authorised owner decides rollback and resumption; mandatory items remain logged.": ["Alertez après deux fenêtres consécutives avec plus de trois contrôles proposés ou moins de huit étiquettes complètes. Un responsable habilité décide du retour arrière et de la reprise. Les obligations restent consignées.", "Báo cấp trên sau hai cửa sổ liên tiếp có hơn ba đề xuất kiểm tra hoặc dưới tám nhãn hoàn tất. Người có quyền quyết định quay lui và tiếp tục. Vẫn ghi nhật ký việc bắt buộc.", "Escaleer na twee opeenvolgende vensters met meer dan drie voorgestelde controles of minder dan acht voltooide labels. Een bevoegde beslist over terugdraaien en hervatten. Verplichte items blijven gelogd."],
+    "Missing labels are negatives, so fill them as if complete. Daily volume has recovered, which is enough to reopen automatically.": ["Les étiquettes absentes sont négatives. Complétez-les. Le volume journalier rétabli suffit pour rouvrir automatiquement.", "Nhãn thiếu là âm, điền như đã đủ. Khối lượng ngày đã phục hồi nên đủ tự mở lại.", "Ontbrekende labels zijn negatief, vul ze aan. Het dagvolume is hersteld, dus automatisch heropenen kan."],
+    "Trace the two breach flags and the running streak. Repeat with all label counts set to #; report the information that imputation hid.": ["Tracez les deux indicateurs et la série en cours. Recommencez avec tous les nombres d’étiquettes à #. Que masque l’imputation ?", "Theo dõi hai cờ vi phạm và độ dài chuỗi. Đặt mọi số nhãn là # rồi lặp. Nêu thông tin bị che do điền khuyết.", "Volg beide overtredingssignalen en de lopende reeks. Herhaal met alle labelaantallen op #. Wat verhulde imputatie?"],
+    "Return the first escalation, if any, and a stopping/reopening record distinguishing a measurement from authority.": ["Indiquez la première alerte éventuelle et un registre d’arrêt et de reprise séparant mesure et autorité.", "Nêu lần báo cấp đầu nếu có và biên bản dừng/mở lại phân biệt số đo với thẩm quyền.", "Geef de eerste eventuele escalatie en een stop- en herstartverslag dat meting en bevoegdheid onderscheidt."],
+    "An earlier entry can still be invisible": ["Une entrée antérieure peut rester invisible", "Mục vào sớm vẫn có thể chưa thấy", "Een eerdere invoer kan onzichtbaar blijven"],
+    "Review-board analyst using two review slots and no dispatch authority.": ["Analyste du comité avec deux places de contrôle et aucun droit d’expédition.", "Chuyên viên hội đồng có hai suất kiểm tra và không có quyền điều phối.", "Commissieanalist met twee controleplaatsen zonder verzendbevoegdheid."],
+    "A record is known only if received by the cutoff. Put known records without a deadline in a separate group. Compare entry order with earliest deadline; break deadline ties by entry order. Report the remaining eligible cases in each method's own order.": ["Un dossier est connu uniquement s’il est reçu à temps. Isolez les dossiers connus sans échéance. Comparez ordre d’entrée et échéance la plus proche, à égalité par entrée. Donnez les autres admissibles dans l’ordre de chaque méthode.", "Chỉ biết hồ sơ nhận trước hoặc tại mốc chốt. Tách hồ sơ đã biết nhưng không hạn. So thứ tự vào với hạn sớm nhất, hòa theo thứ tự vào. Báo hồ sơ hợp lệ còn lại theo thứ tự riêng từng cách.", "Een dossier is alleen bekend bij tijdige ontvangst. Scheid bekende dossiers zonder deadline. Vergelijk invoervolgorde met vroegste deadline, bij gelijkstand op invoer. Meld de overige geschikte gevallen in de volgorde van elke methode."],
+    "Filter on entry time: a case that has already entered cannot count as future information. Compare the resulting queue at just one cutoff.": ["Filtrez sur l’entrée. Un dossier déjà entré ne peut être une information future. Comparez la file à une seule clôture.", "Lọc theo thời điểm vào. Hồ sơ đã vào không thể là thông tin tương lai. Chỉ so hàng tại một mốc.", "Filter op invoertijd. Een ingevoerd geval kan geen toekomstige informatie zijn. Vergelijk de rij op slechts één tijdstip."],
+    "Trace both methods at cutoffs # and #, showing review/defer/unknown. Move only K#'s receipt from # to # and predict what changes at minute #.": ["Tracez contrôle, report et inconnus aux clôtures # et # pour les deux méthodes. Déplacez uniquement la réception de K# de # à # et prédisez l’effet à la minute #.", "Theo dõi kiểm tra, hoãn, chưa rõ của hai cách tại mốc # và #. Chỉ chuyển thời điểm nhận K# từ # sang # và dự đoán đổi gì ở phút #.", "Volg controleren, uitstellen en onbekend voor beide methoden bij # en #. Verplaats alleen ontvangst van K# van # naar # en voorspel de wijziging op minuut #."],
+    "Submit a one-page decision dossier with the trace, a discriminating assertion, a TRACE disposition, and a pause or handoff owner.": ["Remettez une page avec trace, assertion discriminante, décision TRACE et responsable de l’arrêt ou du relais.", "Nộp hồ sơ quyết định một trang gồm vết, mệnh đề phân biệt, kết luận TRACE và người phụ trách dừng hoặc bàn giao.", "Lever één pagina met spoor, onderscheidende bewering, TRACE-besluit en verantwoordelijke voor pauze of overdracht."],
+    "order": ["commande", "đơn hàng", "order"],
+    "inspected units": ["unités contrôlées", "sản phẩm đã kiểm tra", "gecontroleerde stuks"],
+    "damaged units": ["unités abîmées", "sản phẩm hỏng", "beschadigde stuks"],
+    "ready": ["prêt", "sẵn sàng", "gereed"],
+    "approved": ["approuvé", "đã duyệt", "goedgekeurd"],
+    "due": ["échéance", "đến hạn", "vervaldatum"],
+    "urgent": ["urgent", "khẩn cấp", "urgent"],
+    "start": ["début", "bắt đầu", "begin"],
+    "finish": ["fin", "kết thúc", "einde"],
+    "benefit": ["bénéfice", "lợi ích", "voordeel"],
+    "snapshot": ["état figé", "ảnh chụp", "momentopname"],
+    "queries": ["requêtes", "truy vấn", "zoekvragen"],
+    "event minute": ["minute de l’événement", "phút xảy ra", "gebeurtenisminuut"],
+    "score": ["score", "điểm", "score"],
+    "label": ["étiquette", "nhãn", "label"],
+    "label receipt minute": ["réception de l’étiquette (min)", "phút nhận nhãn", "ontvangstminuut label"],
+    "cutoff": ["clôture", "mốc chốt", "grens"],
+    "thresholds": ["seuils", "các ngưỡng", "drempels"],
+    "probability": ["probabilité", "xác suất", "kans"],
+    "truth": ["vérité", "nhãn thật", "waarheid"],
+    "threshold": ["seuil", "ngưỡng", "drempel"],
+    "capacity": ["capacité", "sức chứa", "capaciteit"],
+    "overdue tasks": ["tâches en retard", "việc quá hạn", "achterstallige taken"],
+    "missing documents": ["documents manquants", "tài liệu thiếu", "ontbrekende documenten"],
+    "external hold": ["blocage externe", "giữ bên ngoài", "externe blokkade"],
+    "arrival": ["arrivée", "đến", "aankomst"],
+    "event": ["événement", "sự kiện", "gebeurtenis"],
+    "receipt": ["réception", "nhận", "ontvangst"],
+    "sequence": ["séquence", "thứ tự", "volgnummer"],
+    "status": ["statut", "trạng thái", "status"],
+    "blocked": ["bloqué", "bị chặn", "geblokkeerd"],
+    "cutoffs": ["clôtures", "các mốc chốt", "grenzen"],
+    "domain": ["domaine", "lĩnh vực", "domein"],
+    "verified": ["vérifié", "đã xác minh", "geverifieerd"],
+    "mandatory": ["obligatoire", "bắt buộc", "verplicht"],
+    "production": ["production", "sản xuất", "productie"],
+    "invoice": ["facture", "hóa đơn", "factuur"],
+    "reviews": ["contrôles", "lần kiểm tra", "controles"],
+    "completed labels": ["étiquettes complètes", "nhãn hoàn chỉnh", "voltooide labels"],
+    "mistakes among labelled": ["erreurs parmi les étiquetés", "lỗi trong nhóm có nhãn", "fouten bij gelabelde items"],
+    "entry": ["entrée", "vào", "invoer"],
+    "deadline": ["échéance", "hạn", "deadline"],
+    "Scoring inputs": ["Données du score", "Đầu vào tính điểm", "Score-invoer"],
+    "Input": ["Entrée", "Đầu vào", "Invoer"],
+    "State": ["État", "Trạng thái", "Toestand"],
+    "Transfer": ["Transfert", "Chuyển", "Overdracht"],
+    "Parcels": ["Colis", "Bưu kiện", "Pakketten"],
+    "Reports": ["Rapports", "Báo cáo", "Rapporten"],
+    "Late report": ["Rapport tardif", "Báo cáo muộn", "Laat rapport"],
+    "History": ["Historique", "Lịch sử", "Geschiedenis"],
+    "Later events": ["Événements ultérieurs", "Sự kiện sau", "Latere gebeurtenissen"],
+    "Sample records": ["Exemples", "Dữ liệu mẫu", "Voorbeelden"],
+    "window size": ["taille de fenêtre", "cỡ cửa sổ", "venstergrootte"],
+    "hypothetical hold edit cost": ["coût hypothétique du déblocage", "chi phí giả định gỡ giữ", "veronderstelde deblokkeerkosten"],
+    "unknown": ["inconnu", "chưa rõ", "onbekend"],
+    "Hide proposal and test": ["Masquer la proposition et le test", "Ẩn đề xuất và phép thử", "Voorstel en test verbergen"],
+    "CAPSTONE / # of #": ["PROJET / # sur #", "ĐỒ ÁN / # trên #", "EINDPROJECT / # van #"],
+    "LAB # / # of #": ["TP # / # sur #", "BÀI # / # trên #", "LAB # / # van #"],
+    "Lab #": ["TP #", "Bài #", "Lab #"],
+    "Capstone": ["Projet final", "Đồ án", "Eindproject"],
+    "Done": ["Terminé", "Hoàn tất", "Klaar"],
+    "(new tab)": ["(nouvel onglet)", "(thẻ mới)", "(nieuw tabblad)"],
+    "# of # completed": ["# sur # terminés", "Đã xong # trên #", "# van # voltooid"],
+    "All (#)": ["Tous (#)", "Tất cả (#)", "Alle (#)"],
+    "Labs (#)": ["TP (#)", "Bài tập (#)", "Practica (#)"],
+    "Design (#)": ["Conception (#)", "Thiết kế (#)", "Ontwerp (#)"],
+    "Workshops (#)": ["Ateliers (#)", "Hội thảo (#)", "Workshops (#)"],
+    "Show all # notebooks": ["Afficher les # notebooks", "Hiện cả # notebook", "Alle # notebooks tonen"],
+    "Show fewer": ["Afficher moins", "Thu gọn", "Minder tonen"],
+    "Showing # of # notebook": ["# sur # notebook", "Hiện # trên # notebook", "# van # notebook"],
+    "Showing # of # notebooks": ["# sur # notebooks", "Hiện # trên # notebook", "# van # notebooks"],
+    "Clear filters": ["Effacer les filtres", "Xóa bộ lọc", "Filters wissen"],
+    "No matching notebooks": ["Aucun résultat", "Không có notebook phù hợp", "Geen overeenkomsten"],
+    "Workshop · Ch. #": ["Atelier · Ch. #", "Hội thảo · Ch. #", "Workshop · Hfdst. #"],
+    "Workshop · Ch. # & #": ["Atelier · Ch. # et #", "Hội thảo · Ch. # và #", "Workshop · Hfdst. # en #"],
+    "Lab # · Ch. #": ["TP # · Ch. #", "Bài # · Ch. #", "Lab # · Hfdst. #"],
+    "Design # · Ch. #": ["Conception # · Ch. #", "Thiết kế # · Ch. #", "Ontwerp # · Hfdst. #"],
+    "Design # · Ch. # & #": ["Conception # · Ch. # et #", "Thiết kế # · Ch. # và #", "Ontwerp # · Hfdst. # en #"],
+    "Ticks are kept only until this page closes or reloads. Each notebook uses synthetic data and the Python standard library. The chat prompts are optional.": ["Les coches restent jusqu’à la fermeture ou l’actualisation. Chaque notebook utilise des données simulées et la bibliothèque standard Python. Les invites de dialogue sont facultatives.", "Dấu tích chỉ giữ đến khi đóng hoặc tải lại. Mỗi notebook dùng dữ liệu mô phỏng và thư viện chuẩn Python. Câu lệnh trò chuyện là tùy chọn.", "Vinkjes blijven tot sluiten of herladen. Elke notebook gebruikt synthetische gegevens en de standaardbibliotheek van Python. Chatprompts zijn optioneel."],
+    "Rule": ["Règle", "Quy tắc", "Regel"],
+    "Proposal under review": ["Proposition à évaluer", "Đề xuất cần thẩm định", "Te beoordelen voorstel"],
+    "Pending": ["En attente", "Đang chờ", "In afwachting"],
+    "Algorithmic Thinking in the Age of Generative AI · Appendix D · Kim Phuc Tran": ["Pensée algorithmique à l’ère de l’IA générative · Annexe D · Kim Phuc Tran", "Tư duy thuật toán trong kỷ nguyên AI tạo sinh · Phụ lục D · Kim Phuc Tran", "Algoritmisch denken in het tijdperk van generatieve AI · Bijlage D · Kim Phuc Tran"]
+  };
+  const preference = 'kpt-lab-language';
+  const requested = new URL(location.href).searchParams.get('lang');
+  let saved;
+  try { saved = localStorage.getItem(preference); } catch {}
+  const languages = Object.keys(names);
+  let language = [requested, saved, 'en'].find(id => languages.includes(id));
+  const picker = document.querySelector('.kpt-picker select');
+  const label = document.querySelector('.kpt-picker span');
+  function choose() {
+    document.documentElement.lang = language;
+    picker.value = language;
+    label.textContent = ['Language','Langue','Ngôn ngữ','Taal'][languages.indexOf(language)];
+    visit(document.body); visit(document.querySelector("title"));
+    document.getElementById("query").dispatchEvent(new Event("input"));
+  }
+  picker.addEventListener('change', () => {
+    language = picker.value;
+    try { localStorage.setItem(preference, language); } catch {}
+    try {
+      const url = new URL(location.href);
+      url.searchParams.set('lang', language);
+      window.history.replaceState(window.history.state,'',url);
+    } catch {}
+    choose();
+  });
+  // Track English source text separately from displayed text, without recreating
+  // form controls or changing option values, model parameters or students' answers.
+  const source = new WeakMap();
+  const attrs = ['title','alt','placeholder','aria-label'];
+  function translate(text) {
+    if (language === 'en' || !text || !/[a-zA-Z]/.test(text)) return text;
+    const clean = text.trim().replace(/\s+/g,' ');
+    const values = [];
+    let key = clean.replace(/[−-]?\d+(?:[.,]\d+)*/g, n => {values.push(n);return '#';});
+    let token;
+        if (clean.includes(' → ')) return clean.split(' → ').map(translate).join(' → ');
+    const title = clean.match(/^(Done|Open in Colab|GitHub|Lab \d+|Capstone) · (.+?)( \(new tab\))?$/);
+    if(title && !title[2].startsWith('Ch.')) return translate(title[1])+' · '+translate(title[2])+(title[3]?' '+translate('(new tab)'):'');
+
+    const row = Object.hasOwn(messages,key) && messages[key];
+    if (!row) return text;
+    let pos = 0;
+    const result = row[languages.indexOf(language)-1].replace(/#/g, () => values[pos++]).replace(/@/g, () => token);
+    return text.replace(text.trim(), () => result);
+  }
+  function apply(node, attr) {
+    const current = attr ? node.getAttribute(attr) : node.data;
+    const info = source.get(node) || {};
+    const prev = info[attr];
+    const original = prev && prev.shown === current ? prev.original : current;
+    const shown = translate(original);
+    if (shown === current) return;
+    info[attr] = {original, shown};
+    source.set(node, info);
+    if (attr) node.setAttribute(attr, shown);
+    else node.data = shown;
+  }
+  function visit(node) {
+    if (node.nodeType === 3) { apply(node); return; }
+    if (node.nodeType !== 1 || node.matches('script,style,code,pre,textarea,noscript,.kpt-picker')) return;
+    for (const attr of attrs) if (node.hasAttribute(attr)) apply(node, attr);
+    if (node.tagName === 'OPTION' && !node.hasAttribute('value')) node.value = node.value;
+    for (const child of node.childNodes) visit(child);
+  }
+  const watcher = new MutationObserver(records => {
+    for (const record of records) {
+      if (!record.target.isConnected || record.target.parentElement?.closest('.kpt-picker,script,style,code,pre,textarea')) continue;
+      if (record.type === 'attributes') apply(record.target, record.attributeName);
+      else if (record.type === 'characterData') visit(record.target);
+      else for (const child of record.addedNodes) visit(child);
+    }
+  });
+  watcher.observe(document.body,{subtree:true, childList:true, characterData:true, attributes:true, attributeFilter:attrs});
+  window.labTranslate = translate;
+  choose();
+})();
+
+</script>
 </body></html>

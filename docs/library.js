@@ -109,7 +109,8 @@
     const matches = books.filter(book =>
       (selected === "All" || selected === book.kind) &&
       (!chapter.value || book.chapters.includes(Number(chapter.value))) &&
-      terms.every(term => book.search.includes(term))
+      terms.every(term => book.search.includes(term) ||
+        [book.title,book.question].some(text => (window.labTranslate?.(text) || text).toLowerCase().includes(term)))
     );
     for (const button of kinds.children) {
       button.setAttribute("aria-pressed", String(button.dataset.kind === selected));
