@@ -22,7 +22,7 @@ html:not([lang="en"]) h1,html:not([lang="en"]) h2,html:not([lang="en"]) button,h
 
 </style>
 </head>
-<body id="top"><label class="kpt-picker"><span>Language</span><select><option lang="en" value="en">English</option><option lang="fr" value="fr">Français</option><option lang="vi" value="vi">Tiếng Việt</option><option lang="nl" value="nl">Nederlands</option></select></label>
+<body id="top"><label class="kpt-picker"><span>Language</span><select><option lang="en" value="en">English</option><option lang="fr" value="fr">Français</option><option lang="nl" value="nl">Nederlands</option><option lang="vi" value="vi">Tiếng Việt</option></select></label>
 <a class="skip" href="#experiments">Skip to experiments</a>
 <header class="wrap mast">
   <a class="brand" href="#top"><img src="mark.svg" width="38" height="38" alt="">Student companion</a>
@@ -450,12 +450,9 @@ html:not([lang="en"]) h1,html:not([lang="en"]) h2,html:not([lang="en"]) button,h
     "Pending": ["En attente", "Đang chờ", "In afwachting"],
     "Algorithmic Thinking in the Age of Generative AI · Appendix D · Kim Phuc Tran": ["Pensée algorithmique à l’ère de l’IA générative · Annexe D · Kim Phuc Tran", "Tư duy thuật toán trong kỷ nguyên AI tạo sinh · Phụ lục D · Kim Phuc Tran", "Algoritmisch denken in het tijdperk van generatieve AI · Bijlage D · Kim Phuc Tran"]
   };
-  const preference = 'kpt-lab-language';
   const requested = new URL(location.href).searchParams.get('lang');
-  let saved;
-  try { saved = localStorage.getItem(preference); } catch {}
   const languages = Object.keys(names);
-  let language = [requested, saved, 'en'].find(id => languages.includes(id));
+  let language = languages.includes(requested) ? requested : 'en';
   const picker = document.querySelector('.kpt-picker select');
   const label = document.querySelector('.kpt-picker span');
   function choose() {
@@ -467,7 +464,6 @@ html:not([lang="en"]) h1,html:not([lang="en"]) h2,html:not([lang="en"]) button,h
   }
   picker.addEventListener('change', () => {
     language = picker.value;
-    try { localStorage.setItem(preference, language); } catch {}
     try {
       const url = new URL(location.href);
       url.searchParams.set('lang', language);
