@@ -10,6 +10,8 @@
 
 # Algorithmic Thinking in the Age of Generative AI
 
+**English** · [Français](README.fr.md) · [Nederlands](README.nl.md) · [Tiếng Việt](README.vi.md)
+
 *From Real-World Problems to Responsible Computational Solutions*  
 [Kim Phuc Tran](https://sites.google.com/view/kim-phuc-tran) · ENSAIT, Université de Lille · Student companion
 

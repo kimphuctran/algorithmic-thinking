@@ -141,6 +141,8 @@
   for (let i = 1; i <= 12; i++) chapter.add(new Option(String(i), String(i)));
   chapter.addEventListener("change", filter);
   query.addEventListener("input", filter);
+  // Refresh translated search results without collapsing an expanded list.
+  query.addEventListener("languagechange", render);
   expand.addEventListener("click", () => {
     if (!catalog.childElementCount) {
       selected = "All";
