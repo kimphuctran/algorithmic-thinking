@@ -14,6 +14,8 @@
 
 [ENSAIT E1 & A1 · Algorithms for textiles and fashion (in French)](https://kimphuctran.github.io/algorithmic-thinking/ensait/) · Four hours of lectures, two hours of guided exercises and three three-hour practicals with Python code, worked solutions and browser experiments.
 
+[ENSAIT International Semester · Textile and Fashion Innovation (INNO01)](https://kimphuctran.github.io/algorithmic-thinking/inno01/) · Eight hours of illustrated lectures in English with four browser labs on garment design, smart textiles, visual inspection and fashion demand.
+
 *From Real-World Problems to Responsible Computational Solutions*  
 [Kim Phuc Tran](https://sites.google.com/view/kim-phuc-tran) · ENSAIT, Université de Lille · Student companion
 

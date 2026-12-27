@@ -14,6 +14,8 @@
 
 [ENSAIT E1 và A1 · Thuật toán cho dệt may và thời trang (tiếng Pháp)](https://kimphuctran.github.io/algorithmic-thinking/ensait/) · Bốn giờ lý thuyết, hai giờ bài tập và ba buổi thực hành, mỗi buổi ba giờ, kèm mã Python, lời giải chi tiết và thí nghiệm ngay trên trình duyệt.
 
+[Học kỳ quốc tế ENSAIT · Đổi mới sáng tạo trong dệt may và thời trang (INNO01)](https://kimphuctran.github.io/algorithmic-thinking/inno01/) · Tám giờ bài giảng minh họa bằng tiếng Anh và bốn bài thực hành trên trình duyệt về thiết kế trang phục, dệt may thông minh, kiểm tra ngoại quan và dự báo nhu cầu.
+
 *Từ bài toán thực tế đến giải pháp tính toán có trách nhiệm*  
 [Kim Phuc Tran](https://sites.google.com/view/kim-phuc-tran) · ENSAIT, Université de Lille · Tài liệu thực hành cho sinh viên
 

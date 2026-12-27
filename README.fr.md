@@ -14,6 +14,8 @@
 
 [ENSAIT E1 et A1 · Algorithmique pour le textile et la mode](https://kimphuctran.github.io/algorithmic-thinking/ensait/) · Quatre heures de cours, deux heures de travaux dirigés et trois TP de trois heures avec du code Python, des corrigés détaillés et des expériences à mener dans le navigateur.
 
+[Semestre international de l’ENSAIT · Innovation textile et mode (INNO01)](https://kimphuctran.github.io/algorithmic-thinking/inno01/) · Huit heures de cours illustrés en anglais et quatre ateliers interactifs sur la conception du vêtement, les textiles intelligents, le contrôle visuel et la demande.
+
 *Des problèmes réels aux solutions informatiques responsables*  
 [Kim Phuc Tran](https://sites.google.com/view/kim-phuc-tran) · ENSAIT, Université de Lille · Ressources pour les étudiants
 
