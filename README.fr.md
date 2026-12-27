@@ -12,6 +12,8 @@
 
 [English](README.md) · **Français** · [Nederlands](README.nl.md) · [Tiếng Việt](README.vi.md)
 
+[ENSAIT E1 et A1 · Algorithmique pour le textile et la mode](https://kimphuctran.github.io/algorithmic-thinking/ensait/) · Quatre heures de cours, deux heures de travaux dirigés et trois TP de trois heures avec du code Python, des corrigés détaillés et des expériences à mener dans le navigateur.
+
 *Des problèmes réels aux solutions informatiques responsables*  
 [Kim Phuc Tran](https://sites.google.com/view/kim-phuc-tran) · ENSAIT, Université de Lille · Ressources pour les étudiants
 

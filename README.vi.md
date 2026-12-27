@@ -12,6 +12,8 @@
 
 [English](README.md) · [Français](README.fr.md) · [Nederlands](README.nl.md) · **Tiếng Việt**
 
+[ENSAIT E1 và A1 · Thuật toán cho dệt may và thời trang (tiếng Pháp)](https://kimphuctran.github.io/algorithmic-thinking/ensait/) · Bốn giờ lý thuyết, hai giờ bài tập và ba buổi thực hành, mỗi buổi ba giờ, kèm mã Python, lời giải chi tiết và thí nghiệm ngay trên trình duyệt.
+
 *Từ bài toán thực tế đến giải pháp tính toán có trách nhiệm*  
 [Kim Phuc Tran](https://sites.google.com/view/kim-phuc-tran) · ENSAIT, Université de Lille · Tài liệu thực hành cho sinh viên
 

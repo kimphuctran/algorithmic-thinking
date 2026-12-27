@@ -12,6 +12,8 @@
 
 **English** · [Français](README.fr.md) · [Nederlands](README.nl.md) · [Tiếng Việt](README.vi.md)
 
+[ENSAIT E1 & A1 · Algorithms for textiles and fashion (in French)](https://kimphuctran.github.io/algorithmic-thinking/ensait/) · Four hours of lectures, two hours of guided exercises and three three-hour practicals with Python code, worked solutions and browser experiments.
+
 *From Real-World Problems to Responsible Computational Solutions*  
 [Kim Phuc Tran](https://sites.google.com/view/kim-phuc-tran) · ENSAIT, Université de Lille · Student companion
 

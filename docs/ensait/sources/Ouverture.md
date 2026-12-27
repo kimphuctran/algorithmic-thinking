@@ -1,0 +1,51 @@
+# Entrer dans le cours
+
+Sur le bon de coupe, il reste deux morceaux d'indigo de 1,50 m chacun. Le patron demande une seule pièce de 3 m. L'écran peut afficher « 3 m disponibles » et l'atelier avoir raison de refuser la coupe. Un calcul devient utile lorsqu'on dit exactement ce que l'on compte, à quel instant et pour quelle décision.
+
+Ce polycopié s'adresse aux premières années E1 et A1 de l'ENSAIT. Pour commencer, il suffit de savoir lire un petit tableau, additionner et calculer une moyenne. Les exemples utilisent des données pédagogiques. Un « lot » désigne ici une quantité de matière suivie sous une référence ; une « laize » est la largeur d'une étoffe.
+
+## Neuf séances, quinze heures
+
+| Séance | Durée | Question à résoudre | Trace à conserver |
+|---|---:|---|---|
+| CM1 | 1 h | Quels mètres du rouleau peut-on promettre ? | État du stock après chaque mouvement |
+| CM2 | 1 h | Comment choisir une laize ou un assortiment sans tout essayer ? | Intervalle de recherche et contre-exemple |
+| TD1 | 1 h | Quel rouleau réserver pour le bon de coupe ? | Contrat, trace et tests sur papier |
+| TP1 | 3 h | Combien de références doit-on lire pour retrouver un article ? | Deux recherches, résultats et mesures |
+| CM3 | 1 h | Que peut-on apprendre d'un tableau de mesures ou de ventes ? | Groupes, erreurs et capacité de contrôle |
+| TD2 | 1 h | Quels colis pourront réellement être contrôlés ? | Calculs de file et audit d'une fiche produit |
+| TP2 | 3 h | Quels procédés textiles se ressemblent sur deux indicateurs ? | Données mises à l'échelle et groupes expliqués |
+| CM4 | 1 h | Que peut-on publier sur une étiquette ? | Fiche en vigueur, règle de décision et repli |
+| TP3 | 3 h | Combien de T-shirts commander la semaine prochaine ? | Essai sur le passé et commande en colis entiers |
+
+**Évaluation.** Les deux TD servent à s'entraîner. Chaque TP est individuel et noté sur 20. La note finale est la moyenne des trois notes de TP. Il n'y a pas de devoir surveillé. Les projets et lectures signalés en fin de polycopié servent à prolonger le cours à son rythme.
+
+| Sur chacun des trois TP | Points sur 20 | Exemple de preuve attendue |
+|---|---:|---|
+| Exactitude et tests | 5 | Une prédiction juste et un test qui détecte une erreur précise |
+| Reproductibilité | 4 | Même entrée, même règle, résultat retrouvé en repartant du début |
+| Analyse et complexité | 4 | Nombre de lectures, de distances ou de semaines utilisées, avec l'unité |
+| Interprétation et limites | 4 | Décision proposée et situation où il faut la revoir |
+| Code et communication | 2 | Noms lisibles, unités sur les axes, retour expliqué |
+| Usage responsable de l'aide éventuelle | 1 | Première tentative, vérification personnelle et indication de l'aide reçue, le cas échéant |
+
+## Commencer avec ou sans Python
+
+Pour une première manipulation, ouvrir l'atelier dans un navigateur. Choisir le TP, noter un résultat attendu, modifier une seule entrée et regarder quelle étape change. Pour écrire soi-même le programme, ouvrir le carnet **étudiant** correspondant dans Jupyter ou dans Colab. Les trois carnets **corrigés** permettent de reprendre une étape après l'essai. Les scripts fonctionnent aussi en Python 3.10 ou plus récent. Les mesures de temps de deux machines peuvent différer.
+
+Le portail du module rassemble les supports de séance, la projection et les ateliers. Dans le dossier téléchargé, ouvrir `index.html`. Pour retrouver le cours en ligne : [kimphuctran.github.io/algorithmic-thinking/ensait/](https://kimphuctran.github.io/algorithmic-thinking/ensait/).
+
+**Première lecture de Python.** Un nombre comme `7` peut être additionné. Un texte comme `"R07"` garde son zéro initial. Le signe `=` donne une valeur à un nom. Le signe `==` pose une question dont la réponse est vraie ou fausse. Le premier élément d'une liste porte le numéro 0. Les quatre espaces en début de ligne montrent quelles instructions dépendent d'une boucle ou d'une condition.
+
+```python
+longueurs = [150, 320, 290]
+total = 0
+for longueur in longueurs:
+    if longueur >= 300:
+        total = total + 1
+print(total)
+```
+
+Cachez la dernière ligne. Après 150, le compteur reste à 0. Après 320, il passe à 1. Après 290, il reste à 1. Le programme affiche donc **1 pièce assez longue**. Si vous attendiez 760 cm, vous avez calculé la somme des longueurs : c'est une autre question. Refaites le calcul avec une liste vide, puis avec une pièce de 300 cm.
+
+**E1 et A1.** Les objectifs, les séances et le barème sont communs. En formation initiale, une première trace peut partir du stock fictif du polycopié. En alternance, on peut décrire le même geste dans l'organisation de son atelier avec des références et des valeurs fictives. Pour comparer les résultats en classe, les deux promotions exécutent d'abord les jeux d'essai fournis.

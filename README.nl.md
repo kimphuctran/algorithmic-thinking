@@ -12,6 +12,8 @@
 
 [English](README.md) · [Français](README.fr.md) · **Nederlands** · [Tiếng Việt](README.vi.md)
 
+[ENSAIT E1 en A1 · Algoritmen voor textiel en mode (Franstalig)](https://kimphuctran.github.io/algorithmic-thinking/ensait/) · Vier uur hoorcollege, twee uur werkcollege en drie practica van drie uur met Python-code, uitgewerkte opgaven en experimenten in de browser.
+
 *Van praktijkvraagstukken naar verantwoorde algoritmische oplossingen*  
 [Kim Phuc Tran](https://sites.google.com/view/kim-phuc-tran) · ENSAIT, Université de Lille · Materiaal voor studenten
 
