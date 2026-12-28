@@ -17,7 +17,7 @@ Le parcours alterne 4 CM d'une heure, 2 TD d'une heure et 3 TP individuels de tr
 
 ## Travaux pratiques
 
-Ouvrir **labo/index.html** dans un navigateur. Commencer par **labo/logique.html** pour suivre une décision sur éprouvette, ou explorer **labo/manchette.html** pour passer de l’essai de maille à la mesure de résistance et au réassort. **labo/texsante.html** propose de contrôler sur banc une lecture simulée de fil de glucose et d’électrode tricotée. Les trois onglets du laboratoire des TP utilisent des données pédagogiques fictives disponibles en CSV dans **labo/data/**. Les six carnets de **labo/notebooks/** sont autonomes. Choisir le carnet étudiant pour commencer, puis consulter le corrigé après l'essai. Un carnet peut être ouvert dans Jupyter ou importé dans Google Colab.
+Ouvrir **labo/index.html** dans un navigateur. Commencer par **labo/logique.html** pour suivre une décision sur éprouvette, ou explorer **labo/manchette.html** pour passer de l’essai de maille à la mesure de résistance et au réassort. **labo/texsante.html** propose de contrôler sur banc une lecture simulée de fil sensible au glucose et d’électrode tricotée. Les trois onglets du laboratoire des TP utilisent des données pédagogiques fictives disponibles en CSV dans **labo/data/**. Les six carnets de **labo/notebooks/** sont autonomes. Choisir le carnet étudiant pour commencer, puis consulter le corrigé après l'essai. Un carnet peut être ouvert dans Jupyter ou importé dans Google Colab.
 
 Avec Python 3.10 ou plus récent, lancer depuis la racine du dossier :
 

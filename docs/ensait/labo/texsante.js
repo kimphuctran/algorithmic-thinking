@@ -82,7 +82,8 @@ function afficherTrace(prefixe) {
     return li;
   });
   id(prefixe + "trace").replaceChildren(...lignes);
-  const lecture = absent ? "absente" : (incomplet ? "à saisir" : nombre(valeur));
+  const lectureManquante = glucoseActif ? "absent" : "absente";
+  const lecture = absent ? lectureManquante : (incomplet ? "à saisir" : nombre(valeur));
   id(prefixe + "journal").textContent = glucoseActif
     ? "Fiche brute · " + code + " · témoin " + (temoin === "ok" ? "conforme" : "en échec")
         + " · zone " + (zone === "wet" ? "alimentée" : "sèche") + " · indice " + lecture
