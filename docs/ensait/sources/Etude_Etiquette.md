@@ -1,6 +1,6 @@
-# CM4 · Quelle consigne imprimer sur l'étiquette ?
+# Étiquette · Quelle consigne imprimer sur l'étiquette ?
 
-Durée en classe : 60 minutes. Question et documents 10 min, recherche et génération 15 min, vérification 15 min, essai en atelier 10 min, exercices et mise en commun 10 min. Manuel de Kim Phuc Tran, chapitres 12 à 15.
+Étude à reprendre au choix. Manuel de Kim Phuc Tran, chapitres 12 à 15.
 
 Deux robes bleu marine se ressemblent sur les photos du catalogue. La première porte la référence T42, la seconde T24. Le service produit cherche, pour T42, la température maximale de lavage et la consigne de séchage. Une phrase vraisemblable peut concerner l'autre robe ou une ancienne version de sa fiche. Pouvez-vous retrouver les deux informations et indiquer les passages qui les autorisent ? Les fiches ci-dessous sont fictives et servent uniquement à l'exercice.
 
@@ -25,7 +25,7 @@ Le registre des modèles désigne la révision 3 de T42 comme celle à appliquer
 | P3 | T42, rév. 2 | Lavage à 40 °C maximum | 18 |
 | P4 | T24, rév. 3 | Lavage à 40 °C maximum | 16 |
 
-Appliquez d'abord les deux conditions obligatoires : référence T42 et révision 3. P1 et P2 restent. Ils coûtent 28 + 22 = 50 unités. La réponse complète tient dans les 55 disponibles : « T42, rév. 3 : lavage à 30 °C maximum (P1), séchage sur fil (P2). » Un choix fondé uniquement sur les textes les plus courts commencerait par P4 et P3, pourtant inutilisables ici. On retrouve le problème de capacité du CM2, avec une contrainte métier supplémentaire sur l'origine de chaque passage.
+Appliquez d'abord les deux conditions obligatoires : référence T42 et révision 3. P1 et P2 restent. Ils coûtent 28 + 22 = 50 unités. La réponse complète tient dans les 55 disponibles : « T42, rév. 3 : lavage à 30 °C maximum (P1), séchage sur fil (P2). » Un choix fondé uniquement sur les textes les plus courts commencerait par P4 et P3, pourtant inutilisables ici. On retrouve le problème de capacité du cas « Laize », avec une contrainte métier supplémentaire sur l'origine de chaque passage.
 
 ### Du filtre logique au dossier de preuves
 
@@ -42,7 +42,7 @@ Choisir les passages qui apportent les preuves dans le budget disponible.
 Préparer la réponse avec leurs identifiants, signaler les champs en attente.
 ```
 
-Le budget représente ici une quantité de lecture disponible. Les unités sont données directement pour pouvoir calculer sur papier. Le problème ressemble à celui des 6 mètres du CM2 : on veut sélectionner des éléments dans une limite. Cette fois, la valeur d’un passage dépend des champs déjà couverts. Une deuxième preuve identique peut avoir une utilité documentaire, mais n’autorise pas à déclarer le séchage connu. Écrire à côté du coût le *champ couvert* évite d’optimiser un simple nombre de passages.
+Le budget représente ici une quantité de lecture disponible. Les unités sont données directement pour pouvoir calculer sur papier. Le problème ressemble à celui des 6 mètres du cas « Laize » : on veut sélectionner des éléments dans une limite. Cette fois, la valeur d’un passage dépend des champs déjà couverts. Une deuxième preuve identique peut avoir une utilité documentaire, mais n’autorise pas à déclarer le séchage connu. Écrire à côté du coût le *champ couvert* évite d’optimiser un simple nombre de passages.
 
 On peut donner une mesure de performance au filtre avant de faire rédiger une phrase. Sur dix questions dont on connaît à l’avance les pièces justificatives nécessaires, relever, pour chacune, si toutes ces pièces ont été retrouvées. S’il en manque une sur deux pour une question, le dossier est incomplet. Mesurer ensuite les affirmations réellement appuyées du texte produit. Un bon score sur la recherche des fiches et un bon score sur l’emploi de ces fiches répondent à deux questions distinctes.
 

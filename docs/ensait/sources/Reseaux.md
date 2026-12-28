@@ -1,6 +1,6 @@
 # Trois problèmes de réseau dans une microcollection
 
-Une équipe prépare une manchette de sport avec une bande de tricot conducteur. Elle doit savoir où un prototype peut repartir en retouche, quand une pièce peut arriver à l’assemblage et quelles éprouvettes pourront passer sur les bancs d’essai cet après-midi. Chaque question a son propre dessin. Ce prolongement du CM2 reprend les chapitres 6 à 8 du manuel. On peut en faire une première lecture avec quatre cartes et quelques flèches.
+Une équipe prépare une manchette de sport avec une bande de tricot conducteur. Elle doit savoir où un prototype peut repartir en retouche, quand une pièce peut arriver à l’assemblage et quelles éprouvettes pourront passer sur les bancs d’essai cet après-midi. Chaque question a son propre dessin. Ce prolongement du cas « Laize » reprend les chapitres 6 à 8 du manuel. On peut en faire une première lecture avec quatre cartes et quelques flèches.
 
 ## Peut-on revenir à l’atelier de départ ?
 

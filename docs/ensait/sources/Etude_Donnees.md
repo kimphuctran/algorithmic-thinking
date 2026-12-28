@@ -1,6 +1,6 @@
-# CM3 · Regrouper des étoffes, prévoir des ventes, vérifier une alerte
+# Données · Regrouper des étoffes, prévoir des ventes, vérifier une alerte
 
-Durée en classe : 60 minutes. Lire une donnée 8 min, regrouper les étoffes 12 min, prévoir les ventes 15 min, juger les alertes 15 min, exercices et mise en commun 10 min. Manuel de Kim Phuc Tran, chapitres 9 à 11.
+Étude à reprendre au choix. Manuel de Kim Phuc Tran, chapitres 9 à 11.
 
 Une acheteuse prépare un portant d'échantillons. Le magasin souhaite prévoir les ventes de tee-shirts. Le contrôle qualité dispose de deux créneaux d'inspection. Avant de choisir une méthode, précisons ce que chaque personne cherche : une famille d'étoffes, un nombre de pièces la semaine prochaine ou l'ordre dans lequel vérifier des lots. Ces trois sorties ont des sens différents.
 

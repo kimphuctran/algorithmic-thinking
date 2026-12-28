@@ -4,20 +4,20 @@ Le parcours reprend les quinze chapitres de *Algorithmic Thinking in the Age of 
 
 | Chapitre | Question dans le manuel | Où la retrouver dans le parcours ENSAIT |
 |---|---|---|
-| 1 · Pourquoi étudier les algorithmes ? | Quelle question est-on vraiment en train de résoudre ? | Ouverture et CM1, longueur continue d'un rouleau |
-| 2 · Espace d'états | Que faut-il garder en mémoire après chaque événement ? | CM1, stock admis et stock en attente |
-| 3 · Structures de données | Quelles opérations une représentation rend-elle possibles ? | CM1 et TD, listes, dictionnaires et références en double |
-| 4 · Conception classique | Quand une solution partielle permet-elle d'écarter des choix ? | CM2 et TD, dichotomie, graphe et assortiment |
-| 5 · Correction, approximation et taille | Comment justifier le résultat et compter le travail ? | CM2 et TP1, invariant, pire cas, coût de préparation |
-| 6 · Parcours en profondeur et composantes | Où le prototype peut-il revenir en retouche ? | CM2 et prolongement Réseaux, suivre des flèches et vérifier le retour |
+| 1 · Pourquoi étudier les algorithmes ? | Quelle question est-on vraiment en train de résoudre ? | Ouverture et cas « Stock », longueur continue d'un rouleau |
+| 2 · Espace d'états | Que faut-il garder en mémoire après chaque événement ? | cas « Stock », stock admis et stock en attente |
+| 3 · Structures de données | Quelles opérations une représentation rend-elle possibles ? | cas « Stock » et TD, listes, dictionnaires et références en double |
+| 4 · Conception classique | Quand une solution partielle permet-elle d'écarter des choix ? | cas « Laize » et TD, dichotomie, graphe et assortiment |
+| 5 · Correction, approximation et taille | Comment justifier le résultat et compter le travail ? | cas « Laize » et TP1, invariant, pire cas, coût de préparation |
+| 6 · Parcours en profondeur et composantes | Où le prototype peut-il revenir en retouche ? | cas « Laize » et prolongement Réseaux, suivre des flèches et vérifier le retour |
 | 7 · Plus courts chemins entre tous les sites | Quel délai obtenir si un site relais est autorisé ? | Prolongement Réseaux, stock, atelier relais et montage |
-| 8 · Flots, coupes et couplages | Peut-on tester tous les lots sur des bancs compatibles ? | CM2 et prolongement Réseaux, deux lots et deux bancs |
-| 9 · Données et apprentissage | L'information était-elle disponible au moment de décider ? | CM3, TP2 et TP3, unités, normalisation et séparation chronologique |
-| 10 · Évaluation et capacité | Combien d'alertes deviennent des contrôles effectifs ? | CM3 et TD, rappel, précision, calibration et capacité |
-| 11 · Explication et contrôle humain | Quelle observation peut faire réviser une décision ? | CM3, TD et CM4, justification et vérification humaine |
-| 12 · Recherche et génération | Quelles sources entrent dans la réponse, et peut-on les vérifier ? | CM4 et TD, tri des fiches, budget, réponse étayée ou en attente |
-| 13 · Décisions dans plusieurs secteurs | La même règle garde-t-elle le même sens ailleurs ? | CM4 et TP3, référence exacte, tailles, transfert prévision–commande |
-| 14 · Évaluer en situation | Peut-on rejouer le choix, l'arrêter et reprendre ? | CM4 et TP3, essai chronologique, journal et repli |
+| 8 · Flots, coupes et couplages | Peut-on tester tous les lots sur des bancs compatibles ? | cas « Laize » et prolongement Réseaux, deux lots et deux bancs |
+| 9 · Données et apprentissage | L'information était-elle disponible au moment de décider ? | cas « Données », TP2 et TP3, unités, normalisation et séparation chronologique |
+| 10 · Évaluation et capacité | Combien d'alertes deviennent des contrôles effectifs ? | cas « Données » et TD, rappel, précision, calibration et capacité |
+| 11 · Explication et contrôle humain | Quelle observation peut faire réviser une décision ? | cas « Données », TD et cas « Étiquette », justification et vérification humaine |
+| 12 · Recherche et génération | Quelles sources entrent dans la réponse, et peut-on les vérifier ? | cas « Étiquette » et TD, tri des fiches, budget, réponse étayée ou en attente |
+| 13 · Décisions dans plusieurs secteurs | La même règle garde-t-elle le même sens ailleurs ? | cas « Étiquette » et TP3, référence exacte, tailles, transfert prévision–commande |
+| 14 · Évaluer en situation | Peut-on rejouer le choix, l'arrêter et reprendre ? | cas « Étiquette » et TP3, essai chronologique, journal et repli |
 | 15 · Retour à la question de départ | Que faudrait-il changer dans l'énoncé initial ? | Question finale ci-dessous sur l'affectation de stock |
 
 Le cours en 15 h met au premier plan des calculs qu'on peut refaire à la main. Le chapitre 4 prolonge le graphe par les plus courts chemins pondérés et les plans de tâches. Le chapitre 5 approfondit les garanties d'approximation et les coûts de mémoire. Les chapitres 9 et 12 prolongent le parcours vers les modèles statistiques et la recherche avec génération. L'annexe E du manuel propose le prolongement théorique sur les circuits et les limites de la vérification.
@@ -36,11 +36,13 @@ Pour lire une ligne de calcul, repérez d’abord l’objet, puis son unité, pu
 
 | Écriture rencontrée | Signification et exemple |
 |---|---|
-| CM, TD, TP | Cours magistral, travail dirigé, travaux pratiques. CM2 est le deuxième cours magistral. Le TD de la capsule Indigo occupe une seule séance de 2 heures. |
+| CM, TD, TP | Cours magistral, travail dirigé, travaux pratiques. Le TD de la capsule Indigo occupe une seule séance de 2 heures. |
 | R03, C1, F2, J8 | Références locales aux tableaux du TD. R03 repère un rouleau, C1 un colis, F2 une fiche documentaire et J8 une jupe. Le zéro de R03 fait partie de son nom. |
 | S5, k, n, i | S5 désigne la semaine 5. Dans le TP des ventes, k compte les semaines de la fenêtre, n les semaines évaluées et i est un indice de liste. Dans le TP des procédés, k compte les groupes. La signification dépend de la question. |
 | OK, ECG, SCM | OK est le statut « admis » du magasin. ECG signifie électrocardiogramme. Dans le banc simulé, ECG-01 nomme une fenêtre de lecture. SCM, de l’anglais *supply chain management*, signifie gestion de la chaîne logistique. |
 | TEX-KNOW, DFS, RAG | TEX-KNOW est le nom du projet d’inspection *Testable Experiments & Knowledge*. DFS signifie *depth-first search*, parcours en profondeur. RAG signifie *retrieval-augmented generation*, génération augmentée par recherche de documents. |
+| BFS, kNN, VP, FP, FN, VN | BFS (*breadth-first search*) est le parcours en largeur. kNN (*k-nearest neighbors*) consulte les k voisins les plus proches. VP désigne un vrai positif, FP un faux positif, FN un faux négatif et VN un vrai négatif. « Positif » signifie ici envoyé en revue. |
+| IA, RGPD, UE | Intelligence artificielle, règlement général sur la protection des données, Union européenne. Un « art. » désigne un article de règlement. |
 | CSV et extensions | CSV, *comma-separated values*, désigne un tableau enregistré en texte avec un séparateur entre les colonnes. Un fichier `.py` contient des instructions Python. Un `.ipynb` est un carnet formé de cellules de texte et de code. |
 | §, §§ et rév. | § 4.1 renvoie à la section 4.1 du manuel. §§ 5.1–5.2 désigne plusieurs sections. « rév. 2 » est la révision 2 d’une fiche produit. |
 
@@ -94,6 +96,17 @@ Pour lire une ligne de calcul, repérez d’abord l’objet, puis son unité, pu
 | O(n) | La lettre O indique une borne sur la croissance du travail quand la taille n augmente. Un parcours séquentiel sur n fiches en lit au plus n. Les opérations comptées ici sont les lectures de fiches. |
 | O(log n) | « log », le logarithme, compte à un facteur constant près les divisions successives par deux. Une zone de 16 références se réduit de 16 à 8, 4, 2 puis 1 en quatre divisions. Le dernier élément peut encore devoir être vérifié. |
 
+### Lire le jeu du jersey et les coûts de calcul
+
+| Notation | Lecture et usage |
+|---|---|
+| x, y, T01, V01 | x est le retrait rapide mesuré en pour cent. y est l’étiquette de l’essai complet, 1 pour un défaut confirmé et 0 sinon. T01 désigne un lot servant à entraîner, V01 un lot tenu à part pour vérifier. |
+| Seuil, paramètre | Le seuil est une valeur frontière. Dans la famille « si x ≥ seuil », on choisit sa valeur sur les lots T, puis elle reste fixe quand on vérifie les lots V. |
+| O(1), O(n log n), O(n²) | O majuscule indique ici une borne de croissance. La première ne croît pas avec n, le nombre d’entrées. Le tri fusion combine environ n opérations par niveau et un nombre de niveaux qui croît comme log n. Les paires de n éléments peuvent demander un travail de l’ordre de n², « n au carré ». |
+| n, d, k, q | Lire chaque lettre dans le contexte de la méthode. Pour les voisins, n compte typiquement les exemples, d les caractéristiques par exemple et k les voisins retenus. Pour tester q seuils sur n exemples, une vérification simple effectue q fois n comparaisons. |
+| V, E, B, I | Dans un graphe V compte les sommets et E les liaisons. O(V + E) correspond au parcours sur listes de voisins. Pour un choix de pièces avec budget entier B, O(nB) correspond à n pièces et B + 1 capacités à traiter. I compte les tours ; O(Inkd) borne ici le coût de I tours d’affectation de n lots à k centres sur d mesures. Les lettres juxtaposées se multiplient. |
+| Faux positif, faux négatif | Une alerte sans défaut à l’essai est un faux positif. Un défaut qu’aucune alerte n’a signalé est un faux négatif. Un défaut signalé mais bloqué dans la file demande encore une analyse de capacité. |
+
 ## Choisir un outil de données
 
 Le TP se résout avec Python seul. Quand un atelier transmet plusieurs milliers de relevés, les bibliothèques peuvent reprendre les mêmes opérations. Une ligne doit toujours garder le même sens entre deux étapes. Dans cet exemple autonome, une ligne est un lot, « eau » est un nombre de litres par kg de tissu et « masse » est la masse produite en kg.
@@ -120,7 +133,7 @@ plt.show()
 
 **Une règle récursive pour un motif de tissage.** Un rapport d'armure est un petit motif que l'on répète. Pour découper mentalement un motif de huit fils en deux moitiés jusqu'aux fils isolés, dessiner les tailles 8, 4, 2, 1 sur une branche. L'appel sur une seule case s'arrête. Les appels sur des moitiés strictement plus petites garantissent qu'on atteint ce cas. Le dessin complet a huit feuilles et sept divisions ; la profondeur d'une branche seule ne compte pas tout le travail.
 
-**Qu'est-ce que le programme vérifie ?** Une proposition d'assortiment occupe 3 + 3 = 6 m et rapporte 5 + 5 = 10 points. On vérifie facilement que cette solution respecte un budget de 6 m. Pour affirmer que 10 est le meilleur score possible, il faut en plus écarter chaque meilleure solution éventuelle. Au CM2, le tableau des sous-problèmes réalise ce travail pour la petite collection proposée.
+**Qu'est-ce que le programme vérifie ?** Une proposition d'assortiment occupe 3 + 3 = 6 m et rapporte 5 + 5 = 10 points. On vérifie facilement que cette solution respecte un budget de 6 m. Pour affirmer que 10 est le meilleur score possible, il faut en plus écarter chaque meilleure solution éventuelle. Dans le cas « Laize », le tableau des sous-problèmes réalise ce travail pour la petite collection proposée.
 
 **Une recommandation modifie ce que l'on observe.** Une boutique place la veste A en vitrine 8 jours et réalise 4 ventes ; la veste B est exposée 2 jours et se vend 2 fois. A a le total le plus élevé, B le taux par jour le plus élevé. Si B n'a été exposée que le samedi, les jours ne sont pas comparables. Avant de modifier toute la collection, alterner les emplacements sur des jours comparables et noter fréquentation, stock et ruptures.
 

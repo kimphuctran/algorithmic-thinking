@@ -1,6 +1,6 @@
-# CM2 · Trouver une laize et choisir les pièces d'une capsule
+# Laize · Trouver une laize et choisir les pièces d'une capsule
 
-Durée en classe : 60 minutes. Recherche sur papier 12 min, programme et coût 13 min, trajets 8 min, choix de pièces 17 min, exercices et mise en commun 10 min. Manuel de Kim Phuc Tran, chapitres 4 et 5 ; ouverture sur les réseaux des chapitres 6 à 8.
+Étude à reprendre au choix. Manuel de Kim Phuc Tran, chapitres 4 et 5 ; ouverture sur les réseaux des chapitres 6 à 8.
 
 Un patron exige une **laize**, c'est-à-dire une largeur utilisable, d'au moins 145 cm. Le magasin propose 90, 110, 130, 140, 150, 160 et 180 cm. On veut la plus petite largeur qui convienne. Un deuxième problème se posera à la styliste : avec une longueur limitée de tissu, quelles pièces retenir pour présenter sa capsule ? Ces deux décisions demandent chacune une justification différente.
 

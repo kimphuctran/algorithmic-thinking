@@ -2,7 +2,7 @@
 
 Une équipe développe un bandeau dont un fil sensible recueille la sueur. Une seconde équipe tricote des électrodes dans un vêtement pour recueillir un signal électrique. Dans les deux cas, la structure textile fait partie de la mesure. Une technicienne vous remet quatre lectures et demande lesquelles elle peut conserver pour comparer deux prototypes. Comment écrire la règle de tri avant de regarder les résultats ?
 
-Ce dossier prolonge le CM3 et le TD de la capsule Indigo. Tous les nombres ci-dessous sont inventés pour le cours. L’expérience se déroule sur un banc avec des échantillons de référence. Elle porte sur l’enregistrement d’un essai textile. Le résultat décrit le prototype et son montage.
+Ce dossier prolonge le cas « Données » et le TD de la capsule Indigo. Tous les nombres ci-dessous sont inventés pour le cours. L’expérience se déroule sur un banc avec des échantillons de référence. Elle porte sur l’enregistrement d’un essai textile. Le résultat décrit le prototype et son montage.
 
 ## Le fil sensible au glucose : que mesure-t-on ?
 

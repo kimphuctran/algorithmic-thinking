@@ -4,7 +4,7 @@ Une collègue doit prendre votre place à la réception des éprouvettes. Vous l
 
 Dans ces pages, vous pouvez commencer avec un crayon, sans ordinateur. Le premier objectif est de donner à une autre personne une méthode qu’elle pourra exécuter. Le deuxième est de trouver comment vérifier le résultat. Python entre en jeu lorsqu’on souhaite faire exécuter cette méthode par une machine, la répéter sur davantage de lignes et comparer les résultats.
 
-Pendant la séance, prenez d’abord le temps d’effectuer les petits calculs et les traces à la main. Les paragraphes qui étudient une autre matière, un plus grand catalogue ou une variante de la règle peuvent être repris ensuite en autonomie. Les quatre CM restent d’une heure chacun. Pour choisir un exercice à refaire, identifiez l’étape à laquelle vous hésitez : lire la consigne, nommer les données, répéter les gestes ou vérifier le résultat.
+Pendant la séance, prenez d’abord le temps d’effectuer les petits calculs et les traces à la main. Les paragraphes qui étudient une autre matière, un plus grand catalogue ou une variante de la règle peuvent être repris ensuite en autonomie. Pour choisir un exercice à refaire, identifiez l’étape à laquelle vous hésitez : lire la consigne, nommer les données, répéter les gestes ou vérifier le résultat.
 
 ## Une règle, trois métiers du textile
 
@@ -16,15 +16,15 @@ Dans le premier atelier, les éprouvettes sont des bandelettes de tissu destiné
 
 Pour notre petit laboratoire fictif, le cahier de réception dit : « Conserver pour l’essai les éprouvettes de largeur comprise entre 10 mm et 12 mm, bornes incluses, dont la fiche est validée. » Ici, « incluses » signifie qu’une pièce à 10 mm ou à 12 mm satisfait la condition de largeur. La décision porte sur **une** éprouvette à la fois. Chaque fiche porte un identifiant unique. La mesure est fournie en millimètres, ou bien elle manque. La case de validation porte « oui » ou « non ».
 
-Le laboratoire a prévu quatre réponses. Si aucune largeur n’est inscrite, la réponse est « à mesurer ». Une largeur mesurée hors de l’intervalle conduit à « écarter » pour cet essai. Si la largeur convient et que la fiche reste à valider, la réponse est « attendre ». Une pièce à la bonne largeur avec sa fiche validée peut recevoir « accepter ». Ces réponses indiquent quatre gestes différents. Il est notamment utile de savoir qu’une pièce attend seulement sa validation avant qu’on puisse décider de l’employer.
+Le laboratoire a prévu quatre réponses. Si aucune largeur n’est inscrite, la réponse est « mesurer ». Une largeur mesurée hors de l’intervalle conduit à « écarter » pour cet essai. Si la largeur convient et que la fiche reste à valider, la réponse est « attendre ». Une pièce à la bonne largeur avec sa fiche validée peut recevoir « accepter ». Ces réponses indiquent quatre gestes différents. Il est notamment utile de savoir qu’une pièce attend seulement sa validation avant qu’on puisse décider de l’employer.
 
 | Éprouvette | Largeur mesurée (mm) | Fiche validée | Réponse à prévoir sur papier |
 |---|---:|---|---|
 | A3 | 10 | oui | … |
 | B2 | 12 | oui | … |
 | C7 | 11 | non | … |
-| D1 | 12,5 | oui | … |
-| E4 | absente | oui | … |
+| D1 | 13 | oui | … |
+| E4 | absente | non | … |
 
 Posez un doigt sur la ligne B2. Le nombre 12 n’apparaît à aucun moment dans le nom B2. Un identifiant sert à retrouver une pièce. Une mesure peut être ordonnée, comparée et convertie. La différence devient visible si deux pièces ont la même largeur : elles gardent deux références, et il faudra peut-être les contrôler toutes les deux.
 
@@ -50,7 +50,7 @@ Avant d’écrire un programme, on peut employer quelques verbes ordinaires et m
 ```text
 Recevoir une largeur en mm et l'état de validation d'une fiche.
 SI la largeur est absente
-    RENDRE « à mesurer ».
+    RENDRE « mesurer ».
 SI la largeur est inférieure à 10 OU supérieure à 12
     RENDRE « écarter ».
 SI la fiche est non validée
@@ -67,7 +67,7 @@ Dans le code, la virgule sépare les informations d’un appel et le point écri
 ```python
 def decision(largeur_mm, validee):
     if largeur_mm is None:
-        return "à mesurer"
+        return "mesurer"
     if largeur_mm < 10 or largeur_mm > 12:
         return "écarter"
     if not validee:
@@ -77,8 +77,8 @@ def decision(largeur_mm, validee):
 assert decision(10, True) == "accepter"
 assert decision(12, True) == "accepter"
 assert decision(11, False) == "attendre"
-assert decision(12.5, True) == "écarter"
-assert decision(None, True) == "à mesurer"
+assert decision(13, True) == "écarter"
+assert decision(None, False) == "mesurer"
 ```
 
 La première ligne nomme la règle `decision` et ses deux entrées. Elle définit une **fonction**. L’entrée `largeur_mm` porte son unité dans son nom. Les deux-points annoncent un bloc ; les espaces à gauche de chaque ligne indiquent à quel bloc elle appartient. Le signe `<=` signifie « inférieur ou égal ». L’écriture `10 <= largeur_mm <= 12` demande simultanément si la largeur est assez grande et si elle reste sous la limite haute. La condition `largeur_mm < 10 or largeur_mm > 12` demande au contraire si l’une des limites a été dépassée. Aux bornes, cette condition est fausse. La dernière instruction est alignée avec les trois `if`. Elle appartient à la fonction et s’exécute quand les trois retours précédents n’ont pas eu lieu.
