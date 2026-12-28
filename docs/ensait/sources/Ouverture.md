@@ -4,31 +4,32 @@ Vous concevez une manchette de sport en maille, destinée à une petite série. 
 
 Ce cours d’**algorithmique** s’adresse aux élèves ingénieurs textile de première année, en formation initiale E1 et en apprentissage A1. On commence avec un crayon. Savoir programmer, manipuler des formules ou connaître les textiles connectés à l’avance ne fait pas partie des prérequis. Un « lot » est une quantité de matière suivie sous une référence. La « laize » est la largeur d’une étoffe. Les nombres et les seuils employés dans les exercices sont des données de travail fictives.
 
-Une même habitude traverse les neuf séances. Formulez la décision en une phrase, choisissez une entrée et son unité, anticipez le résultat à la main, puis cherchez un cas qui pourrait faire échouer votre règle. Écrivez ensuite un pseudo-code lisible par vos camarades. Python est la langue choisie ici pour exécuter et tester les instructions. C’est la méthode de conception que vous pourrez emporter dans un autre langage ou dans un autre atelier.
+Une même habitude traverse les huit séances. Formulez la décision en une phrase, choisissez une entrée et son unité, anticipez le résultat à la main, puis cherchez un cas qui pourrait faire échouer votre règle. Écrivez ensuite un pseudo-code lisible par vos camarades. Python est la langue choisie ici pour exécuter et tester les instructions. C’est la méthode de conception que vous pourrez emporter dans un autre langage ou dans un autre atelier.
+
+Pour retrouver la démarche dans le livre de Kim Phuc Tran, lisez d’abord les sections 3.6 et 4.1. La première demande de dire ce que la procédure doit garantir. La seconde montre à quelle condition on peut écarter la moitié d’une recherche. Dans le TD, ces deux idées servent successivement à choisir un rouleau bien identifié puis à chercher une longueur dans un index trié. La référence bibliographique complète figure en fin de polycopié.
 
 ## Trois façons de lire ce polycopié
 
 | Si vous aimez… | Commencez par ce geste | Retrouvez-le ensuite |
 |---|---|---|
-| Concevoir une matière textile | Comparez deux bandes de maille à largeur égale, mais dont une fiche reste en attente. | Premiers pas, TD1 pour les contraintes de coupe, TP2 pour comparer deux procédés. |
+| Concevoir une matière textile | Comparez deux bandes de maille à largeur égale, mais dont une fiche reste en attente. | Premiers pas, TD de la capsule Indigo pour les contraintes de coupe, TP2 pour comparer deux procédés. |
 | Mettre au point un textile connecté | Décidez quoi inscrire quand le capteur d’une manchette ne renvoie aucune valeur. | Premiers pas pour la logique, CM3 pour évaluer une alerte, réseaux pour affecter les bancs d’essai. |
-| Piloter une chaîne d’approvisionnement | Décidez combien promettre quand le stock est réparti entre plusieurs rouleaux ou sites. | CM1 pour l’état des stocks, TD2 pour la file de contrôle, TP3 pour une commande de collection. |
+| Piloter une chaîne d’approvisionnement | Décidez combien promettre quand le stock est réparti entre plusieurs rouleaux ou sites. | CM1 pour l’état des stocks, TD de la capsule Indigo pour la file de contrôle, TP3 pour une commande de collection. |
 
-## Neuf séances, quinze heures
+## Huit séances, quinze heures
 
 | Séance | Durée | Question à résoudre | Trace à conserver |
 |---|---:|---|---|
 | CM1 | 1 h | Quels mètres du rouleau peut-on promettre ? | État du stock après chaque mouvement |
 | CM2 | 1 h | Comment choisir une laize ou un assortiment sans tout essayer ? | Intervalle de recherche et contre-exemple |
-| TD1 | 1 h | Quel rouleau réserver pour le bon de coupe ? | Contrat, trace et tests sur papier |
+| TD | 2 h consécutives | Comment faire passer la capsule Indigo du bon de coupe au départ des colis ? | Bon de coupe, file à 14 h, bilan d’audit et décision sur l’étiquette |
 | TP1 | 3 h | Combien de références doit-on lire pour retrouver un article ? | Deux recherches, résultats et mesures |
 | CM3 | 1 h | Que peut-on apprendre d'un tableau de mesures ou de ventes ? | Groupes, erreurs et capacité de contrôle |
-| TD2 | 1 h | Quels colis pourront réellement être contrôlés ? | Calculs de file et audit d'une fiche produit |
 | TP2 | 3 h | Quels procédés textiles se ressemblent sur deux indicateurs ? | Données mises à l'échelle et groupes expliqués |
 | CM4 | 1 h | Que peut-on publier sur une étiquette ? | Fiche en vigueur, règle de décision et repli |
 | TP3 | 3 h | Combien de T-shirts commander la semaine prochaine ? | Essai sur le passé et commande en colis entiers |
 
-**Évaluation.** Les deux TD servent à s'entraîner. Chaque TP est individuel et noté sur 20. La note finale est la moyenne des trois notes de TP. Il n'y a pas de devoir surveillé. Les projets et lectures signalés en fin de polycopié servent à prolonger le cours à son rythme.
+**Évaluation.** Le TD est une séance d’entraînement de deux heures. Il a lieu après le CM2. Les données utiles à l’audit sont introduites dans le TD, puis reprises au CM3. Chaque TP est individuel et noté sur 20. La note finale est la moyenne des trois notes de TP. Il n'y a pas de devoir surveillé. Les projets et lectures signalés en fin de polycopié servent à prolonger le cours à son rythme.
 
 | Sur chacun des trois TP | Points sur 20 | Exemple de preuve attendue |
 |---|---:|---|

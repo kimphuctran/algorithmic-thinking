@@ -1,21 +1,21 @@
 # Revenir au manuel et poursuivre
 
-Le parcours reprend les quinze chapitres de *Algorithmic Thinking in the Age of Generative AI – From Real-World Problems to Responsible Computational Solutions*, de Kim Phuc Tran, manuscrit d'enseignement révisé en décembre 2026. Les renvois ci-dessous suivent les numéros de chapitre du manuscrit. La lecture de chaque chapitre peut commencer par la question indiquée.
+Le parcours reprend les quinze chapitres de *Algorithmic Thinking in the Age of Generative AI – From Real-World Problems to Responsible Computational Solutions*, de Kim Phuc Tran, manuscrit soumis, version de décembre 2026. Les renvois ci-dessous suivent les numéros de chapitre du manuscrit. La lecture de chaque chapitre peut commencer par la question indiquée.
 
 | Chapitre | Question dans le manuel | Où la retrouver dans le parcours ENSAIT |
 |---|---|---|
 | 1 · Pourquoi étudier les algorithmes ? | Quelle question est-on vraiment en train de résoudre ? | Ouverture et CM1, longueur continue d'un rouleau |
 | 2 · Espace d'états | Que faut-il garder en mémoire après chaque événement ? | CM1, stock admis et stock en attente |
-| 3 · Structures de données | Quelles opérations une représentation rend-elle possibles ? | CM1 et TD1, listes, dictionnaires et références en double |
-| 4 · Conception classique | Quand une solution partielle permet-elle d'écarter des choix ? | CM2 et TD1, dichotomie, graphe et assortiment |
+| 3 · Structures de données | Quelles opérations une représentation rend-elle possibles ? | CM1 et TD, listes, dictionnaires et références en double |
+| 4 · Conception classique | Quand une solution partielle permet-elle d'écarter des choix ? | CM2 et TD, dichotomie, graphe et assortiment |
 | 5 · Correction, approximation et taille | Comment justifier le résultat et compter le travail ? | CM2 et TP1, invariant, pire cas, coût de préparation |
 | 6 · Parcours en profondeur et composantes | Où le prototype peut-il revenir en retouche ? | CM2 et prolongement Réseaux, suivre des flèches et vérifier le retour |
 | 7 · Plus courts chemins entre tous les sites | Quel délai obtenir si un site relais est autorisé ? | Prolongement Réseaux, stock, atelier relais et montage |
 | 8 · Flots, coupes et couplages | Peut-on tester tous les lots sur des bancs compatibles ? | CM2 et prolongement Réseaux, deux lots et deux bancs |
 | 9 · Données et apprentissage | L'information était-elle disponible au moment de décider ? | CM3, TP2 et TP3, unités, normalisation et séparation chronologique |
-| 10 · Évaluation et capacité | Combien d'alertes deviennent des contrôles effectifs ? | CM3 et TD2, rappel, précision, calibration et capacité |
-| 11 · Explication et contrôle humain | Quelle observation peut faire réviser une décision ? | CM3, TD2 et CM4, justification et vérification humaine |
-| 12 · Recherche et génération | Quelles sources entrent dans la réponse, et peut-on les vérifier ? | CM4 et TD2, tri des fiches, budget, réponse étayée ou en attente |
+| 10 · Évaluation et capacité | Combien d'alertes deviennent des contrôles effectifs ? | CM3 et TD, rappel, précision, calibration et capacité |
+| 11 · Explication et contrôle humain | Quelle observation peut faire réviser une décision ? | CM3, TD et CM4, justification et vérification humaine |
+| 12 · Recherche et génération | Quelles sources entrent dans la réponse, et peut-on les vérifier ? | CM4 et TD, tri des fiches, budget, réponse étayée ou en attente |
 | 13 · Décisions dans plusieurs secteurs | La même règle garde-t-elle le même sens ailleurs ? | CM4 et TP3, référence exacte, tailles, transfert prévision–commande |
 | 14 · Évaluer en situation | Peut-on rejouer le choix, l'arrêter et reprendre ? | CM4 et TP3, essai chronologique, journal et repli |
 | 15 · Retour à la question de départ | Que faudrait-il changer dans l'énoncé initial ? | Question finale ci-dessous sur l'affectation de stock |
@@ -88,4 +88,17 @@ plt.show()
 | Cas qui ferait réviser | Rupture en rayon ayant limité les ventes observées |
 | Action et responsable | Quantité proposée au responsable approvisionnement ; confirmation consignée |
 
-Sources pédagogiques : Kim Phuc Tran, *Algorithmic Thinking in the Age of Generative AI*, manuscrit d'enseignement, décembre 2026, chapitres 1 à 15. Parcours ENSAIT *Algorithmique, Python et IA responsable*, scénario de 15 h et consignes des trois TP individuels, 2026. Le compagnon du livre se trouve sur [le site Algorithmic Thinking](https://kimphuctran.github.io/algorithmic-thinking/).
+## Référence du manuel soumis
+
+Tran, K. P. (2026). *Algorithmic Thinking in the Age of Generative AI: From Real-World Problems to Responsible Computational Solutions*. University textbook, December 2026.
+
+Cette référence reprend la forme donnée par l’auteur à la page de titre intérieure du manuscrit. Les exemples de la capsule Indigo sont des adaptations pédagogiques pour l’ENSAIT. Pour refaire un raisonnement, retrouvez la section numérotée, puis reprenez vos propres données de coupe ou d’expédition. Le [compagnon du manuel](https://kimphuctran.github.io/algorithmic-thinking/) donne accès aux exemples et aux carnets associés.
+
+| Lorsque vous reprenez le dossier du TD | Passage à ouvrir | Question à vous poser sur le cas Indigo |
+|---|---|---|
+| Choix du rouleau | § 3.6, *What must a solution promise?* et § 3.8, *How can we check the result?* | Quelle condition prouve qu’un bon de coupe peut être exécuté ? |
+| Index des longueurs | § 4.1, *When can a search skip half the work?* | Quelles longueurs puis-je écarter sans perdre la première pièce suffisante ? |
+| Coût de la recherche | §§ 5.1–5.2, correction et choix de l’opération à compter | Compte-t-on les fiches consultées ou les centimètres de tissu ? |
+| Prévision des ventes | § 9.2, *A wrong thermometer and a forecast from the future* | La vente que j’utilise était-elle déjà connue ? |
+| File de colis à 14 h | §§ 10.1 et 10.3, score, alerte et capacité | Combien de défauts restent derrière la dernière place disponible ? |
+| Transmission à l’atelier | § 11.2, *What can the person do with the explanation?*, et §§ 12.1, 12.10 | Quelle fiche ou quelle personne permet de confirmer une consigne en attente ? |

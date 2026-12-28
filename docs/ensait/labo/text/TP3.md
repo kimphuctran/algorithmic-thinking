@@ -78,6 +78,10 @@ Une boutique prépare un réassort de deux tailles du même modèle. S et M ne s
 
 Calculez une commande par taille. Comparez au calcul qui regroupe d'abord le stock libre et les besoins en pièces, puis arrondit une seule fois. Changez la prévision S en 11 et le stock physique M en 14 et comparez à nouveau. Si le fournisseur annonce un délai de deux semaines, quelle donnée manque pour reprendre cette règle ?
 
+### Pour relire le manuel
+
+Pour retrouver la justification des essais chronologiques, lire K. P. Tran (2026), §§ 9.2 et 14.4. Au moment où l’on prépare S9, écrivez sur une feuille les ventes déjà observées. Les deux méthodes de prévision doivent disposer de cette même feuille pour que la comparaison ait un sens.
+
 ## Corrigé détaillé
 
 ### Validation dans le temps

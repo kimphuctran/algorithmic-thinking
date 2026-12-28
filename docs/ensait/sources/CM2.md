@@ -156,3 +156,6 @@ Dans la liste triée, chaque valeur peut être accompagnée de la référence du
 2. Pour toute sélection, le score total ne dépasse pas 1,75 multiplié par les mètres employés. Même avec 6 m, on ne dépasse donc pas 10,5 points. Comme tous les scores sont entiers, on peut gagner au plus 10 points. B et C tiennent et atteignent 10. La sélection réalisable et cette limite suffisent ensemble à établir l'optimum. Le résultat glouton, à 7, laisse ici 3 points sur la table.
 3. En passant par la réserve puis la finition, on totalise 2 + 2 + 5 = 9 minutes. L'arc direct fait toujours 8 minutes. Il faut retirer l'arc fermé et enregistrer les nouveaux arcs et leurs durées. Un programme exact lancé sur l'ancienne carte continuerait à proposer les 5 minutes de l'ancien trajet.
 
+### Pour relire le manuel
+
+Relisez K. P. Tran (2026), § 4.1, puis cachez la moitié droite d’un nuancier. Quelle propriété de la liste permet de dire que l’article ne s’y trouve pas ? Le § 5.2 vous invite ensuite à choisir ce que vous allez compter : dans ce cours, un accès à une fiche du nuancier compte pour une consultation.

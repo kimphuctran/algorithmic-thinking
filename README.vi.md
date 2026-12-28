@@ -12,7 +12,7 @@
 
 [English](README.md) · [Français](README.fr.md) · [Nederlands](README.nl.md) · **Tiếng Việt**
 
-[ENSAIT E1 và A1 · Algorithmique (giảng dạy bằng tiếng Pháp)](https://kimphuctran.github.io/algorithmic-thinking/ensait/) · Học phần thuật toán 15 giờ cho sinh viên kỹ sư dệt. Sinh viên học logic trên giấy, thiết kế bằng giả mã rồi thực hành bằng Python qua bốn buổi CM, hai buổi TD và ba buổi TP về thiết kế vật liệu dệt, thiết bị đeo và chuỗi cung ứng.
+[ENSAIT E1 và A1 · Algorithmique (giảng dạy bằng tiếng Pháp)](https://kimphuctran.github.io/algorithmic-thinking/ensait/) · Học phần thuật toán 15 giờ cho sinh viên kỹ sư dệt. Sinh viên học logic trên giấy, thiết kế bằng giả mã rồi thực hành bằng Python qua bốn buổi CM (mỗi buổi 1 giờ), một buổi TD 2 giờ và ba buổi TP (mỗi buổi 3 giờ) về thiết kế vật liệu dệt, thiết bị đeo và chuỗi cung ứng.
 
 [Học kỳ quốc tế ENSAIT · Đổi mới sáng tạo trong dệt may và thời trang (INNO01)](https://kimphuctran.github.io/algorithmic-thinking/inno01/) · Tám giờ bài giảng minh họa bằng tiếng Anh và bốn bài thực hành trên trình duyệt về thiết kế trang phục, dệt may thông minh, kiểm tra ngoại quan và dự báo nhu cầu.
 

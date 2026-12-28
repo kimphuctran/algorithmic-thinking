@@ -172,3 +172,6 @@ En testant le seul croisement (0, 0), on manquerait une faute de décalage entre
 2. Repartir de (12, 12). Vérifier que 5 est positif et inférieur ou égal aux 12 m en attente. Retirer 5 de l'attente, ajouter 5 au disponible : on lit (17, 7). La somme reste 24, car aucun tissu n'est entré dans l'atelier. Les 15 m et la signature réunissent les deux conditions. Après une coupe de 15 m, on lirait (2, 7).
 3. Reprendre les 12 m disponibles et la demande de 15 m. L'ordre est signé. L'expression fautive évalue `False or True`, donc autorise le prélèvement. La règle voulue évalue `False and True`, donc le bloque. Pour expliquer l'incident, garder une liste des événements datés, avec la référence, la demande, le stock au moment de décider et la signature. Un ensemble des seules références ne permettrait pas de refaire ce calcul.
 
+### Pour relire le manuel
+
+Dans le manuel de K. P. Tran (2026), § 3.6, une procédure se juge d’abord à ce qu’elle promet. Dans notre magasin, le mot *disponible* change le calcul à effectuer. Revenez au § 3.8 avec le journal du rouleau R17 et cherchez un essai à une seule ligne qui révélerait une confusion entre tissu admis et tissu en attente.

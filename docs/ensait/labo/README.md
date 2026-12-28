@@ -2,6 +2,8 @@
 
 Les pages `logique.html` et `manchette.html` permettent de commencer par la logique sur éprouvettes, puis de relier un essai matière, une mesure de capteur textile et un réassort. La page `texsante.html` permet d’examiner sur banc une lecture simulée de capteur textile. Pour les trois TP individuels, ouvrir `index.html` dans un navigateur. Les trois expériences fonctionnent hors ligne dans le dossier décompressé, avec les fichiers `atelier.js` et `atelier.css` à côté de la page. « Rechercher », « Former les groupes » et « Calculer la commande » appliquent les paramètres saisis. Les touches fléchées changent d’onglet lorsqu’un onglet a le focus.
 
+Le [simulateur de la capsule indigo](capsule-indigo.html) accompagne le TD unique de deux heures après le CM2. Commencez par la [fiche étudiant](../supports/TD_ENSAIT_E1_A1.pdf), puis vérifiez votre démarche dans le [corrigé](../supports/TD_ENSAIT_E1_A1_Corrige.pdf).
+
 | Séance individuelle | Environnement interactif | Carnet étudiant | Jeu d’essai |
 |---|---|---|---|
 | TP1 · 180 min | Nuancier | `notebooks/TP1_Nuancier_Etudiant.ipynb` | `data/references.csv` |

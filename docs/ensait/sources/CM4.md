@@ -155,3 +155,6 @@ Tracez les deux lignes du bon d’expédition. Sur chacune, écrivez « article 
 
 Au premier cours, 24 mètres physiquement présents ne permettaient pas de promettre 15 mètres à la coupe. Ici, une fiche trouvée ne suffit pas à autoriser une impression. Dans les deux cas, on peut vérifier son raisonnement en donnant les données, la règle applicable, le résultat et l'information qui ferait changer la décision.
 
+### Pour relire le manuel
+
+K. P. Tran (2026), § 11.2, propose de relier une explication à ce que la personne peut faire. Pour la fiche d’entretien, nommez le champ manquant et la personne qui peut le valider. Les §§ 12.1 et 12.10 permettent ensuite de suivre une source et de rejouer une décision avec les documents disponibles ce jour-là.

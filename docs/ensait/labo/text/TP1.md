@@ -81,6 +81,10 @@ En prolongement, après le travail commun.
 
 Un prototype possède quatre capteurs cousus. Les codes imprimés sur leurs étiquettes sont `"S02"`, `"S07"`, `"S11"`, `"S20"`, triés dans cet ordre. On cherche la fiche de S11 pour rattacher une mesure d'étirement à sa position sur la manche. Quelles fiches lire par dichotomie avec deux bornes incluses ? Que répondre si la fiche est trouvée et que le champ « emplacement cousu » est vide ? Essayez ensuite un deuxième catalogue contenant deux S11, l'un au coude et l'autre au poignet. Décrivez le contrôle que le magasin devrait déclencher.
 
+### Pour relire le manuel
+
+Le § 4.1 du manuel de K. P. Tran (2026) aide à justifier le pas de dichotomie. Les §§ 5.2 et 5.8 éclairent deux choix de ce TP : compter les consultations d’une fiche, puis décider si le coût de préparation du catalogue doit entrer dans une comparaison.
+
 ## Corrigé détaillé
 
 ### Contrat et parcours
@@ -167,7 +171,7 @@ Sur le catalogue fourni, les cinq expressions de la fiche de préparation donnen
 | Tour 3 | 4 | 4 | 4 | 133 | 146 est plus grand ; commencer à 5 |
 | Fin | 5 | 4 | — | — | Plus de position possible ; rendre l'absence |
 
-Le signe `<=` dans la condition de boucle garde le tour où les bornes valent toutes deux 4. Le remplacer par `<` ferait sauter cette dernière fiche. L'essai avec une seule fiche contenant la cible met immédiatement l'erreur en évidence. Dans le TD1, la borne de droite était au contraire *exclue* parce qu'on cherchait une position d'insertion. Les conventions changent ensemble : borne initiale, condition de boucle et règle de mise à jour. Mélanger deux conventions explique nombre de décalages d'une case.
+Le signe `<=` dans la condition de boucle garde le tour où les bornes valent toutes deux 4. Le remplacer par `<` ferait sauter cette dernière fiche. L'essai avec une seule fiche contenant la cible met immédiatement l'erreur en évidence. Dans le TD de la capsule Indigo, la borne de droite était au contraire *exclue* parce qu'on cherchait une position d'insertion. Les conventions changent ensemble : borne initiale, condition de boucle et règle de mise à jour. Mélanger deux conventions explique nombre de décalages d'une case.
 
 ### Une observation fausse qui aide à trouver une hypothèse
 

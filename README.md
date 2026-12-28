@@ -12,7 +12,7 @@
 
 **English** · [Français](README.fr.md) · [Nederlands](README.nl.md) · [Tiếng Việt](README.vi.md)
 
-[ENSAIT E1 & A1 · Algorithmique (taught in French)](https://kimphuctran.github.io/algorithmic-thinking/ensait/) · A 15-hour introduction to algorithm design for textile engineering students. Learn logic on paper and in pseudocode, practise in Python, and explore textile materials, wearables and supply-chain decisions through four lectures, two tutorials and three labs.
+[ENSAIT E1 & A1 · Algorithmique (taught in French)](https://kimphuctran.github.io/algorithmic-thinking/ensait/) · A 15-hour introduction to algorithm design for textile engineering students. Learn logic on paper and in pseudocode, practise in Python, and explore textile materials, wearables and supply-chain decisions through four one-hour lectures, one two-hour tutorial and three three-hour labs.
 
 [ENSAIT International Semester · Textile and Fashion Innovation (INNO01)](https://kimphuctran.github.io/algorithmic-thinking/inno01/) · Eight hours of illustrated lectures in English with four browser labs on garment design, smart textiles, visual inspection and fashion demand.
 

@@ -83,6 +83,10 @@ Pour préparer un atelier de conception, on relève le grammage et l'allongement
 
 Reprenez les étapes du TP avec K1 et K4 au départ. Quel est le groupe de K2 au premier tour ? Présentez les centres finaux dans les unités du designer. Une commande demande une manche souple avec maintien après usage : quelle propriété textile faudrait-il aussi mesurer ?
 
+### Pour relire le manuel
+
+Dans K. P. Tran (2026), §§ 9.1 et 9.3, une ligne doit garder le même sens lorsqu’une autre équipe refait le calcul. Pour les lots A à F, conservez donc le nom de la colonne, son unité et les bornes retenues avant de comparer deux groupes.
+
 ## Corrigé détaillé
 
 ### Unités et mise à l’échelle

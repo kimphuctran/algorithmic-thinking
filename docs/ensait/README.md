@@ -7,13 +7,14 @@ Ouvrir **index.html** pour lire le cours. Les élèves ingénieurs textiles con�
 ## Supports
 
 - **supports/Polycopie_ENSAIT_E1_A1.pdf** réunit le cours, les exercices de chaque séance, les corrigés pas à pas et les correspondances avec les 15 chapitres du manuel.
-- **supports/CM_ENSAIT_E1_A1.pdf** et **supports/CM_ENSAIT_E1_A1.pptx** rassemblent les diapositives des quatre CM, deux TD et trois TP. Le PowerPoint inclut les notes pour l'enseignement. **projection.html** permet de les parcourir au clavier dans le navigateur.
-- **supports/TD_ENSAIT_E1_A1.pdf** et **supports/TP_ENSAIT_E1_A1.pdf** contiennent les énoncés. Chaque séance dispose également de son propre PDF.
-- **sources/** contient les textes modifiables du cours et des TD. Les textes sources des TP sont dans **labo/text/**.
+- **supports/CM_ENSAIT_E1_A1.pdf** et **supports/CM_ENSAIT_E1_A1.pptx** rassemblent les diapositives des quatre CM, du TD de deux heures et des trois TP. Le PowerPoint inclut les notes pour l'enseignement. **projection.html** permet de les parcourir au clavier dans le navigateur.
+- [Énoncé et feuilles de travail du TD](supports/TD_ENSAIT_E1_A1.pdf) et [corrigé détaillé](supports/TD_ENSAIT_E1_A1_Corrige.pdf). Le [simulateur de la capsule indigo](labo/capsule-indigo.html) permet de rejouer les décisions après le travail sur papier.
+- **supports/TP_ENSAIT_E1_A1.pdf** regroupe les trois travaux pratiques. Chaque TP dispose aussi de son propre PDF.
+- **sources/** contient les textes modifiables du cours et du TD. Les textes sources des TP sont dans **labo/text/**.
 
 ## Séances
 
-Le parcours alterne 4 CM d'une heure, 2 TD d'une heure et 3 TP individuels de trois heures, dans l'ordre indiqué au sommaire du polycopié. Chaque TP compte pour un tiers de la note finale. Les trois sujets portent sur la recherche dans un nuancier, la comparaison de procédés de textiles synthétiques et la commande de T-shirts.
+Les huit séances totalisent 15 heures. Après les deux premiers CM d’une heure, le TD de deux heures suit une capsule indigo de la coupe au départ des colis. Viennent ensuite le TP1, le CM3, le TP2, le CM4 et le TP3. Chacun des quatre CM dure une heure et chacun des trois TP individuels dure trois heures. Chaque TP compte pour un tiers de la note finale. Les trois sujets portent sur la recherche dans un nuancier, la comparaison de procédés de textiles synthétiques et la commande de T-shirts.
 
 ## Travaux pratiques
 
@@ -33,4 +34,4 @@ Le [projet de recherche TEX-KNOW](https://kimphuctran.github.io/TEX-KNOW/) prolo
 
 ## Référence
 
-Kim Phuc Tran, *Algorithmic Thinking in the Age of Generative AI – From Real-World Problems to Responsible Computational Solutions*, manuscrit d'enseignement révisé en décembre 2026. [Compagnon du manuel](https://kimphuctran.github.io/algorithmic-thinking/).
+Tran, K. P. (2026). *Algorithmic Thinking in the Age of Generative AI: From Real-World Problems to Responsible Computational Solutions*. University textbook, December 2026. Manuscrit soumis. [Compagnon du manuel](https://kimphuctran.github.io/algorithmic-thinking/).

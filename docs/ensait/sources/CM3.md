@@ -154,3 +154,6 @@ Un projet de textile de santé pose une autre question. Sur un bandeau tissé, l
 2. La dernière vente prévoit 14 puis 9. On observe 9 puis 13. Les erreurs 5 et 4 donnent 4,5 pièces en moyenne sur le test. Pour S7, la moyenne de S5 et S6 est (9 + 13) / 2 = 11. Il manque 11 − 4 = 7 pièces. Deux colis apportent 6 et laissent le total à 10. Trois colis apportent 9 et portent le stock à 13. La réponse est 3 colis selon la règle donnée.
 3. Avec un créneau, L1 seul est inspecté et son défaut est confirmé. La précision des inspections vaut 1/1 ; le rappel vaut 1/2. Les alertes continuent de signaler L1, L2 et L3. Message possible : « L3 a atteint le seuil de 0,70. Le seul créneau a été attribué à L1. L3 attend un contrôle. » Pour cette décision réelle, le défaut de L3 n'était pas encore connu.
 
+### Pour relire le manuel
+
+Pour prolonger les calculs, lire K. P. Tran (2026), §§ 9.1–9.2 sur le sens d’une ligne et la date d’une information. Reprendre ensuite les §§ 10.1 et 10.3 avec la file de la capsule Indigo. Changer uniquement le nombre de places et indiquer quelles quantités varient permet de distinguer la règle de signalement de la capacité réelle de l’équipe.
