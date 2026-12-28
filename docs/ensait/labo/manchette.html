@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="fr"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Studio de la manchette · Algorithmique · ENSAIT</title>
+<link rel="stylesheet" href="../cours.css"><link rel="stylesheet" href="logique.css"><link rel="stylesheet" href="manchette.css">
+<script defer src="manchette.js"></script>
+</head><body>
+<a class="skip" href="#studio">Passer aux paramètres</a>
+<header class="mast"><div class="frame bar"><div class="brand"><b>ENSAIT</b><span>E1 et A1</span></div><nav aria-label="Navigation"><a href="../index.html">Cours d’algorithmique</a><a href="index.html">Trois TP</a></nav></div></header>
+<main class="frame logic-page">
+<section class="logic-intro"><p class="eyebrow">Étude de prototype · Matériau, mesure et réassort</p><h1>Studio de la manchette</h1>
+<p class="standfirst">Une équipe prototype une manchette de sport. Après un cycle d’étirement sur mannequin, elle examine la reprise de la maille, lit un ruban résistif puis prépare le réassort. Les mesures et les critères de cet exercice sont fictifs.</p></section>
+<form id="studio">
+<div class="studio-steps">
+<section class="logic-panel"><p class="small-tag">Essai matière</p><h2>Choisir la maille</h2><p>Le repère initial mesure 100 mm. Dans ce modèle, la longueur après retrait de la charge reste entre la longueur initiale et la longueur sous charge.</p>
+<label for="knit">Échantillon simulé<select id="knit"><option value="interlock">Interlock A</option><option value="cote">Côte B</option><option value="libre">Essai personnel</option></select></label>
+<label for="loaded">Sous charge (mm)<input type="number" step="1" min="100" max="200" value="120" id="loaded" required></label>
+<label for="after">Après retrait (mm)<input type="number" step="1" min="100" max="200" value="104" id="after" required></label>
+<p class="cutoff">Pour ce prototype, l’équipe retient une longueur résiduelle qui dépasse la longueur initiale d’au plus 5 %.</p>
+</section>
+<section class="logic-panel"><p class="small-tag">Ruban instrumenté</p><h2>Lire la résistance</h2><p>La résistance électrique au repos vaut 100 Ω. Le symbole Ω désigne l’ohm. L’équipe prévoit une seconde mesure si la hausse atteint 15 %.</p>
+<label for="reading">Lecture sous tension mécanique<select id="reading"><option value="110">110 Ω</option><option value="120">120 Ω</option><option value="115">115 Ω</option><option value="100">100 Ω</option><option value="0">0 Ω mesuré</option><option value="absent">Lecture absente</option></select></label>
+<p class="cutoff">L’essai observe le montage sur mannequin. Le frottement ou la fixation d’un contact peut modifier la lecture : le relevé seul ne permet pas d’en identifier la cause.</p>
+</section>
+<section class="logic-panel"><p class="small-tag">Chaîne logistique</p><h2>Préparer le réassort</h2><p>Les prévisions sont exprimées en pièces. Une commande doit contenir des colis entiers de 6 pièces, livrés avant le début de la semaine.</p>
+<label for="forecast">Prévision (pièces)<input id="forecast" type="number" step="0.5" min="0" max="100000" value="26" required></label>
+<label for="inventory">Stock disponible (pièces)<input id="inventory" type="number" step="1" min="0" max="100000" value="10" required></label>
+<label for="buffer">Réserve (pièces)<input id="buffer" type="number" step="1" min="0" max="100000" value="2" required></label>
+</section>
+</div>
+<section class="prediction-row">
+  <h2>Prédire avant le calcul</h2>
+  <div class="studio-steps">
+    <label for="p-material">Choix matière<select id="p-material"><option value="">Ma prévision…</option><option value="retenir">Retenir cet essai</option><option value="revoir">Revoir le choix matière</option></select></label>
+    <label for="p-sensor">Action sur le ruban<select id="p-sensor"><option value="">Ma prévision…</option><option value="consigner">Consigner</option><option value="remesurer">Remesurer</option><option value="connexion">Vérifier la connexion</option></select></label>
+    <label for="p-order">Commande prévue (pièces)<input id="p-order" type="number" step="1" min="0" placeholder="Par exemple 12"></label>
+  </div>
+  <div class="buttons"><button class="logic-run" type="submit">Calculer les trois résultats</button><button type="reset" class="studio-reset">Repartir du cas initial</button></div>
+</section></form>
+<section class="studio-out" id="output" aria-live="polite" aria-atomic="true"><h2>Résultats de l’essai</h2><p>Essayez les paramètres initiaux, puis changez une seule valeur à la fois.</p></section>
+<section class="logic-read"><h2>Trois essais à comparer</h2><ol><li>Gardez la charge à 120 mm, passez de 104 à 106 mm après retrait. Le choix matière change-t-il ?</li><li>Comparez 110 Ω, 115 Ω, puis une lecture absente. Quelle mesure oblige à vérifier une connexion ?</li><li>Gardez la prévision à 26 et la réserve à 2. Passez de 10 à 9 pièces en stock. Combien d’articles contient le colis supplémentaire ?</li></ol><p>Le choix matière et la lecture du ruban concernent ce prototype. Le réassort porte sur une référence déjà commercialisée dont la taille de colis est connue. Les trois décisions peuvent être examinées séparément.</p></section>
+<noscript><p>Activez JavaScript pour calculer les nouvelles valeurs.</p></noscript>
+</main><footer class="frame foot"><span>Kim Phuc Tran · ENSAIT – Université de Lille</span><a href="../supports/Polycopie_ENSAIT_E1_A1.pdf">Polycopié et corrigés</a></footer>
+</body></html>

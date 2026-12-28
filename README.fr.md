@@ -12,7 +12,7 @@
 
 [English](README.md) · **Français** · [Nederlands](README.nl.md) · [Tiếng Việt](README.vi.md)
 
-[ENSAIT E1 et A1 · Algorithmique pour le textile et la mode](https://kimphuctran.github.io/algorithmic-thinking/ensait/) · Quatre heures de cours, deux heures de travaux dirigés et trois TP de trois heures avec du code Python, des corrigés détaillés et des expériences à mener dans le navigateur.
+[ENSAIT E1 et A1 · Algorithmique](https://kimphuctran.github.io/algorithmic-thinking/ensait/) · En 15 heures, les élèves ingénieurs textiles partent de la logique et du pseudo-code pour mettre leurs algorithmes en pratique en Python. Quatre CM, deux TD et trois TP relient conception de matériaux textiles, textiles instrumentés et chaîne logistique.
 
 [Semestre international de l’ENSAIT · Innovation textile et mode (INNO01)](https://kimphuctran.github.io/algorithmic-thinking/inno01/) · Huit heures de cours illustrés en anglais et quatre ateliers interactifs sur la conception du vêtement, les textiles intelligents, le contrôle visuel et la demande.
 

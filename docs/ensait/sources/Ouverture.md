@@ -1,8 +1,18 @@
 # Entrer dans le cours
 
-Sur le bon de coupe, il reste deux morceaux d'indigo de 1,50 m chacun. Le patron demande une seule pièce de 3 m. L'écran peut afficher « 3 m disponibles » et l'atelier avoir raison de refuser la coupe. Un calcul devient utile lorsqu'on dit exactement ce que l'on compte, à quel instant et pour quelle décision.
+Vous concevez une manchette de sport en maille, destinée à une petite série. Avant de choisir le fil, les mesures et la date de livraison, trois personnes vous posent trois questions différentes. La responsable matière veut savoir si le tricot conserve la largeur prévue. La responsable du prototype instrumenté demande si une mesure absente vient d’un mauvais contact. L’équipe approvisionnement veut savoir combien de pièces elle peut promettre vendredi. Dans les trois cas, une réponse utile commence par une règle que quelqu’un d’autre peut suivre et vérifier.
 
-Ce polycopié s'adresse aux premières années E1 et A1 de l'ENSAIT. Pour commencer, il suffit de savoir lire un petit tableau, additionner et calculer une moyenne. Les exemples utilisent des données pédagogiques. Un « lot » désigne ici une quantité de matière suivie sous une référence ; une « laize » est la largeur d'une étoffe.
+Ce cours d’**algorithmique** s’adresse aux élèves ingénieurs textile de première année, en formation initiale E1 et en apprentissage A1. On commence avec un crayon. Savoir programmer, manipuler des formules ou connaître les textiles connectés à l’avance ne fait pas partie des prérequis. Un « lot » est une quantité de matière suivie sous une référence. La « laize » est la largeur d’une étoffe. Les nombres et les seuils employés dans les exercices sont des données de travail fictives.
+
+Une même habitude traverse les neuf séances. Formulez la décision en une phrase, choisissez une entrée et son unité, anticipez le résultat à la main, puis cherchez un cas qui pourrait faire échouer votre règle. Écrivez ensuite un pseudo-code lisible par vos camarades. Python est la langue choisie ici pour exécuter et tester les instructions. C’est la méthode de conception que vous pourrez emporter dans un autre langage ou dans un autre atelier.
+
+## Trois façons de lire ce polycopié
+
+| Si vous aimez… | Commencez par ce geste | Retrouvez-le ensuite |
+|---|---|---|
+| Concevoir une matière textile | Comparez deux bandes de maille à largeur égale, mais dont une fiche reste en attente. | Premiers pas, TD1 pour les contraintes de coupe, TP2 pour comparer deux procédés. |
+| Mettre au point un textile connecté | Décidez quoi inscrire quand le capteur d’une manchette ne renvoie aucune valeur. | Premiers pas pour la logique, CM3 pour évaluer une alerte, réseaux pour affecter les bancs d’essai. |
+| Piloter une chaîne d’approvisionnement | Décidez combien promettre quand le stock est réparti entre plusieurs rouleaux ou sites. | CM1 pour l’état des stocks, TD2 pour la file de contrôle, TP3 pour une commande de collection. |
 
 ## Neuf séances, quinze heures
 
@@ -49,3 +59,5 @@ print(total)
 Cachez la dernière ligne. Après 150, le compteur reste à 0. Après 320, il passe à 1. Après 290, il reste à 1. Le programme affiche donc **1 pièce assez longue**. Si vous attendiez 760 cm, vous avez calculé la somme des longueurs : c'est une autre question. Refaites le calcul avec une liste vide, puis avec une pièce de 300 cm.
 
 **E1 et A1.** Les objectifs, les séances et le barème sont communs. En formation initiale, une première trace peut partir du stock fictif du polycopié. En alternance, on peut décrire le même geste dans l'organisation de son atelier avec des références et des valeurs fictives. Pour comparer les résultats en classe, les deux promotions exécutent d'abord les jeux d'essai fournis.
+
+Pour un projet de textile de santé, passez du CM3 au dossier **Du fil sensible à une décision vérifiable**. Vous y trouverez un fil de mesure du glucose sudoral, une électrode tricotée et un audit d’inspection de mailles issu de la démarche TEX-KNOW. Les ateliers se manipulent dans le navigateur, y compris dans le dossier hors ligne.

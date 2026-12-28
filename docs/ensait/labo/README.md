@@ -1,6 +1,6 @@
-# Atelier textile · ENSAIT E1 / A1
+# Ateliers d’algorithmique · ENSAIT E1 / A1
 
-Ouvrir `index.html` dans un navigateur. Les trois expériences fonctionnent hors ligne dans le dossier décompressé, avec les fichiers `atelier.js` et `atelier.css` à côté de la page. « Rechercher », « Former les groupes » et « Calculer la commande » appliquent les paramètres saisis. Les touches fléchées changent d’onglet lorsqu’un onglet a le focus.
+Les pages `logique.html` et `manchette.html` permettent de commencer par la logique sur éprouvettes, puis de relier un essai matière, une mesure de capteur textile et un réassort. La page `texsante.html` permet d’examiner sur banc une lecture simulée de capteur textile. Pour les trois TP individuels, ouvrir `index.html` dans un navigateur. Les trois expériences fonctionnent hors ligne dans le dossier décompressé, avec les fichiers `atelier.js` et `atelier.css` à côté de la page. « Rechercher », « Former les groupes » et « Calculer la commande » appliquent les paramètres saisis. Les touches fléchées changent d’onglet lorsqu’un onglet a le focus.
 
 | Séance individuelle | Environnement interactif | Carnet étudiant | Jeu d’essai |
 |---|---|---|---|

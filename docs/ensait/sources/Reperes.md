@@ -1,6 +1,6 @@
 # Revenir au manuel et poursuivre
 
-Le parcours reprend les douze chapitres de *Algorithmic Thinking in the Age of Generative AI – From Real-World Problems to Responsible Computational Solutions*, de Kim Phuc Tran, manuscrit d'enseignement révisé en décembre 2026. Les renvois ci-dessous suivent les numéros de chapitre du manuscrit. La lecture de chaque chapitre peut commencer par la question indiquée.
+Le parcours reprend les quinze chapitres de *Algorithmic Thinking in the Age of Generative AI – From Real-World Problems to Responsible Computational Solutions*, de Kim Phuc Tran, manuscrit d'enseignement révisé en décembre 2026. Les renvois ci-dessous suivent les numéros de chapitre du manuscrit. La lecture de chaque chapitre peut commencer par la question indiquée.
 
 | Chapitre | Question dans le manuel | Où la retrouver dans le parcours ENSAIT |
 |---|---|---|
@@ -9,15 +9,18 @@ Le parcours reprend les douze chapitres de *Algorithmic Thinking in the Age of G
 | 3 · Structures de données | Quelles opérations une représentation rend-elle possibles ? | CM1 et TD1, listes, dictionnaires et références en double |
 | 4 · Conception classique | Quand une solution partielle permet-elle d'écarter des choix ? | CM2 et TD1, dichotomie, graphe et assortiment |
 | 5 · Correction, approximation et taille | Comment justifier le résultat et compter le travail ? | CM2 et TP1, invariant, pire cas, coût de préparation |
-| 6 · Données et apprentissage | L'information était-elle disponible au moment de décider ? | CM3, TP2 et TP3, unités, normalisation et séparation chronologique |
-| 7 · Évaluation et capacité | Combien d'alertes deviennent des contrôles effectifs ? | CM3 et TD2, rappel, précision, calibration et capacité |
-| 8 · Explication et contrôle humain | Quelle observation peut faire réviser une décision ? | CM3, TD2 et CM4, justification et vérification humaine |
-| 9 · Recherche et génération | Quelles sources entrent dans la réponse, et peut-on les vérifier ? | CM4 et TD2, tri des fiches, budget, réponse étayée ou en attente |
-| 10 · Décisions dans plusieurs secteurs | La même règle garde-t-elle le même sens ailleurs ? | CM4 et TP3, référence exacte, tailles, transfert prévision–commande |
-| 11 · Évaluer en situation | Peut-on rejouer le choix, l'arrêter et reprendre ? | CM4 et TP3, essai chronologique, journal et repli |
-| 12 · Retour à la question de départ | Que faudrait-il changer dans l'énoncé initial ? | Question finale ci-dessous sur l'affectation de stock |
+| 6 · Parcours en profondeur et composantes | Où le prototype peut-il revenir en retouche ? | CM2 et prolongement Réseaux, suivre des flèches et vérifier le retour |
+| 7 · Plus courts chemins entre tous les sites | Quel délai obtenir si un site relais est autorisé ? | Prolongement Réseaux, stock, atelier relais et montage |
+| 8 · Flots, coupes et couplages | Peut-on tester tous les lots sur des bancs compatibles ? | CM2 et prolongement Réseaux, deux lots et deux bancs |
+| 9 · Données et apprentissage | L'information était-elle disponible au moment de décider ? | CM3, TP2 et TP3, unités, normalisation et séparation chronologique |
+| 10 · Évaluation et capacité | Combien d'alertes deviennent des contrôles effectifs ? | CM3 et TD2, rappel, précision, calibration et capacité |
+| 11 · Explication et contrôle humain | Quelle observation peut faire réviser une décision ? | CM3, TD2 et CM4, justification et vérification humaine |
+| 12 · Recherche et génération | Quelles sources entrent dans la réponse, et peut-on les vérifier ? | CM4 et TD2, tri des fiches, budget, réponse étayée ou en attente |
+| 13 · Décisions dans plusieurs secteurs | La même règle garde-t-elle le même sens ailleurs ? | CM4 et TP3, référence exacte, tailles, transfert prévision–commande |
+| 14 · Évaluer en situation | Peut-on rejouer le choix, l'arrêter et reprendre ? | CM4 et TP3, essai chronologique, journal et repli |
+| 15 · Retour à la question de départ | Que faudrait-il changer dans l'énoncé initial ? | Question finale ci-dessous sur l'affectation de stock |
 
-Le cours en 15 h met au premier plan des calculs qu'on peut refaire à la main. Le chapitre 4 prolonge le graphe par les plus courts chemins pondérés et les plans de tâches. Le chapitre 5 approfondit les garanties d'approximation et les coûts de mémoire. Les chapitres 6 et 9 développent l'attention et le décodage. L'annexe E du manuel propose le prolongement théorique sur les circuits et les limites de la vérification.
+Le cours en 15 h met au premier plan des calculs qu'on peut refaire à la main. Le chapitre 4 prolonge le graphe par les plus courts chemins pondérés et les plans de tâches. Le chapitre 5 approfondit les garanties d'approximation et les coûts de mémoire. Les chapitres 9 et 12 prolongent le parcours vers les modèles statistiques et la recherche avec génération. L'annexe E du manuel propose le prolongement théorique sur les circuits et les limites de la vérification.
 
 ## Un dernier bon de commande
 
@@ -85,4 +88,4 @@ plt.show()
 | Cas qui ferait réviser | Rupture en rayon ayant limité les ventes observées |
 | Action et responsable | Quantité proposée au responsable approvisionnement ; confirmation consignée |
 
-Sources pédagogiques : Kim Phuc Tran, *Algorithmic Thinking in the Age of Generative AI*, manuscrit d'enseignement, décembre 2026, chapitres 1 à 12. Parcours ENSAIT *Algorithmique, Python et IA responsable*, scénario de 15 h et consignes des trois TP individuels, 2026. Le compagnon du livre se trouve sur [le site Algorithmic Thinking](https://kimphuctran.github.io/algorithmic-thinking/).
+Sources pédagogiques : Kim Phuc Tran, *Algorithmic Thinking in the Age of Generative AI*, manuscrit d'enseignement, décembre 2026, chapitres 1 à 15. Parcours ENSAIT *Algorithmique, Python et IA responsable*, scénario de 15 h et consignes des trois TP individuels, 2026. Le compagnon du livre se trouve sur [le site Algorithmic Thinking](https://kimphuctran.github.io/algorithmic-thinking/).

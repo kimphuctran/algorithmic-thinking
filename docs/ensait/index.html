@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f5f2e9">
-  <title>Algorithmique et Python pour le textile et la mode · ENSAIT E1 &amp; A1</title>
-  <meta name="description" content="Le cours de Kim Phuc Tran pour les élèves de première année de l’ENSAIT. Polycopié, cours, travaux dirigés et trois travaux pratiques de programmation.">
+  <title>Algorithmique · ENSAIT E1 et A1</title>
+  <meta name="description" content="Cours d’algorithmique de Kim Phuc Tran pour les élèves ingénieurs textiles de première année de l’ENSAIT. Logique, conception sur papier et mise en œuvre en Python.">
   <link rel="stylesheet" href="cours.css">
   <script src="armure.js" defer></script>
 </head>
@@ -20,10 +20,10 @@
     <div class="frame hero">
       <section class="intro" aria-labelledby="titre">
         <p class="eyebrow">Première année <span aria-hidden="true">/</span> E1 et A1</p>
-        <h1 id="titre">Algorithmique<br>et Python <em>pour le textile et la mode</em></h1>
-        <p class="standfirst">Combien de tissu peut-on promettre à la coupe&nbsp;? Du nuancier à la commande de T-shirts, écrivez un programme, testez-le et expliquez la décision qu’il propose.</p>
+        <h1 id="titre">Algorithmique</h1>
+        <p class="standfirst">Sur papier, décidez quelles bandelettes conviennent à un prototype. Écrivez votre règle en pseudo-code et vérifiez-la sur des cas limites. Python est le langage choisi pour mettre vos algorithmes à l’essai.</p>
         <p class="byline">Kim Phuc Tran <span>·</span> 15 heures</p>
-        <div class="buttons"><a class="primary" href="supports/Polycopie_ENSAIT_E1_A1.pdf">Lire le polycopié <span>PDF</span></a><a class="secondary" href="labo/index.html">Ouvrir le laboratoire <span aria-hidden="true">↗︎</span></a></div>
+        <div class="buttons"><a class="primary" href="supports/Polycopie_ENSAIT_E1_A1.pdf">Lire le polycopié <span>PDF</span></a><a class="secondary" href="labo/logique.html">Essayer la première règle <span aria-hidden="true">↗︎</span></a></div>
       </section>
       <figure class="swatch">
         <figcaption class="sample-head"><span>Échantillon d’armure</span><strong id="armure-name">Sergé 2/2</strong></figcaption>
@@ -35,12 +35,20 @@
         <noscript><p>Le changement d’armure nécessite JavaScript.</p></noscript>
       </figure>
     </div>
+    <section class="frame labs" aria-labelledby="titre-ateliers">
+      <h2 id="titre-ateliers">Expérimenter</h2>
+      <div class="groups">
+        <article><h3><a href="labo/logique.html">Logique sur éprouvettes</a></h3><p>Modifiez la largeur ou la validation d’une bandelette. Suivez les tests dans leur ordre d’exécution.</p></article>
+        <article><h3><a href="labo/manchette.html">Studio de la manchette</a></h3><p>Choisissez une maille, vérifiez la réponse du ruban capteur et préparez le réassort de la collection.</p></article>
+        <article><h3><a href="labo/texsante.html">Fil de glucose et électrode tricotée</a></h3><p>Sur banc d’essai, examinez les données simulées d’un capteur textile et vérifiez la lecture avant de l’interpréter.</p></article>
+        <article><h3><a href="labo/index.html">Laboratoire des trois TP</a></h3><p>Cherchez une référence, formez des groupes de procédés, puis prévoyez les ventes et commandez les colis.</p></article>
+      </div>
+    </section>
     <section id="supports" class="resources">
-      <div class="frame"><div class="section-head"><div><p class="eyebrow">Le parcours</p><h2>Supports de séance</h2></div><a class="text-link" href="projection.html">Projeter le cours <span aria-hidden="true">↗︎</span></a></div>
+      <div class="frame"><div class="section-head"><div><p class="eyebrow">4 CM · 2 TD · 3 TP</p><h2>Supports des neuf séances</h2></div><a class="text-link" href="projection.html">Projeter les neuf séances <span aria-hidden="true">↗︎</span></a></div>
+        <div class="deck-downloads"><a href="supports/CM_ENSAIT_E1_A1.pdf">Diapositives de tout le module <small>PDF</small></a><a href="supports/CM_ENSAIT_E1_A1.pptx">PowerPoint avec notes <small>PPTX</small></a></div>
         <div class="groups">
-          <article><p class="small-tag">4 × 1 h</p><h3>Cours magistraux</h3><p class="summary">Du premier programme à la comparaison de deux méthodes.</p>
-            <a class="all" href="supports/CM_ENSAIT_E1_A1.pdf">Diaporama complet <small>PDF</small></a>
-            <a class="all" href="supports/CM_ENSAIT_E1_A1.pptx">Diaporama avec notes <small>PPTX</small></a>
+          <article><p class="small-tag">4 × 1 h</p><h3>Cours magistraux</h3><p class="summary">De la logique d’une règle à la recherche, à la mesure d’erreur et à la vérification d’une décision.</p>
             <details><summary>Les 4 cours</summary><ul class="sessions">
               <li><a href="supports/CM1.pdf"><b>CM1</b> Du stock à la coupe</a></li><li><a href="supports/CM2.pdf"><b>CM2</b> Laize et collection capsule</a></li><li><a href="supports/CM3.pdf"><b>CM3</b> Regrouper des étoffes et vérifier une alerte</a></li><li><a href="supports/CM4.pdf"><b>CM4</b> Choisir une consigne pour l’étiquette</a></li>
             </ul></details>
@@ -58,10 +66,11 @@
             </ul></details>
           </article>
         </div>
-        <p class="assessment">Chaque TP compte pour un tiers de la note finale. Les corrigés détaillés se trouvent dans le polycopié.</p>
+        <p class="assessment">Chaque TP compte pour un tiers de la note finale. Le polycopié rassemble les énoncés complets des deux TD et des trois TP, les démarches sur papier et les corrigés pas à pas.</p>
+        <p class="assessment">Pour prolonger l’étude de la décision d’inspection : <a href="https://kimphuctran.github.io/TEX-KNOW/">projet de recherche TEX-KNOW</a>.</p>
         <p class="offline"><a href="https://kimphuctran.github.io/algorithmic-thinking/ensait/ENSAIT_E1_A1_Textile_Mode.zip" download>Télécharger tout le cours pour travailler hors ligne <small>ZIP</small></a></p>
       </div>
     </section>
   </main>
-  <footer class="frame foot"><span>Kim Phuc Tran · ENSAIT</span><a href="../inno01/">Semestre international · Textile and Fashion Innovation (INNO01, en anglais)</a><a href="https://github.com/kimphuctran/algorithmic-thinking/tree/master/docs/ensait">Code et ressources sur GitHub&nbsp;↗︎</a></footer>
+  <footer class="frame foot"><span>Kim Phuc Tran · ENSAIT</span><a href="https://github.com/kimphuctran/algorithmic-thinking/tree/master/docs/ensait">Code et ressources sur GitHub&nbsp;↗︎</a></footer>
 </body></html>

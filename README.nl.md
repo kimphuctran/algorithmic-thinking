@@ -12,7 +12,7 @@
 
 [English](README.md) · [Français](README.fr.md) · **Nederlands** · [Tiếng Việt](README.vi.md)
 
-[ENSAIT E1 en A1 · Algoritmen voor textiel en mode (Franstalig)](https://kimphuctran.github.io/algorithmic-thinking/ensait/) · Vier uur hoorcollege, twee uur werkcollege en drie practica van drie uur met Python-code, uitgewerkte opgaven en experimenten in de browser.
+[ENSAIT E1 en A1 · Algorithmique (Franstalig)](https://kimphuctran.github.io/algorithmic-thinking/ensait/) · In deze cursus van 15 uur leren studenten textieltechnologie algoritmen ontwerpen op papier en in pseudocode. In vier hoorcolleges, twee werkcolleges en drie practica passen ze Python toe op textielmaterialen, draagbare sensoren en de toeleveringsketen.
 
 [Internationaal semester ENSAIT · Textiel- en mode-innovatie (INNO01)](https://kimphuctran.github.io/algorithmic-thinking/inno01/) · Acht uur geïllustreerde colleges in het Engels en vier browserpractica over kledingontwerp, slim textiel, visuele inspectie en de vraag naar kleding.
 

@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Appliquer une règle pas à pas sur des bandelettes textiles. Premier atelier du cours d’Algorithmique à l’ENSAIT.">
+  <title>Logique · Algorithmique · ENSAIT</title>
+  <link rel="stylesheet" href="../cours.css">
+  <link rel="stylesheet" href="logique.css">
+  <script defer src="logique.js"></script>
+</head>
+<body>
+  <a class="skip" href="#essai">Passer à l’essai</a>
+  <header class="mast"><div class="frame bar"><div class="brand"><b>ENSAIT</b><span>E1 et A1</span></div><nav aria-label="Navigation"><a href="../index.html">Cours d’algorithmique</a><a href="index.html">Trois TP</a></nav></div></header>
+  <main class="frame logic-page">
+    <section class="logic-intro">
+      <p class="eyebrow">Prise en main · Logique</p>
+      <h1>Accepter une bandelette&nbsp;?</h1>
+      <p class="standfirst">Pour assembler le prototype, il faut une bandelette de 10 à 12 mm, bornes incluses, et une fiche validée. Prévoyez la décision sur papier, puis suivez chaque test.</p>
+    </section>
+    <div class="logic-grid">
+      <section id="essai" class="logic-panel">
+        <h2>Fiche d’éprouvette</h2>
+        <p>Choisissez une fiche ou saisissez vos propres valeurs.</p>
+        <div id="examples" class="logic-examples" role="group" aria-label="Charger une éprouvette du cours">
+          <button type="button" data-code="A3">A3</button><button type="button" data-code="B2">B2</button><button type="button" data-code="C7">C7</button><button type="button" data-code="D1">D1</button><button type="button" data-code="E4">E4</button>
+        </div>
+        <form id="logic-form">
+          <div class="logic-inputs"><label for="width">Largeur mesurée<input id="width" type="text" inputmode="decimal" value="10" autocomplete="off"></label>
+          <label for="unit">Unité<select id="unit"><option value="mm">millimètres (mm)</option><option value="m">mètres (m)</option></select></label></div>
+          <label class="check" for="missing"><input id="missing" type="checkbox"> La mesure est absente</label>
+          <label class="check" for="valid"><input id="valid" type="checkbox" checked> La fiche a été validée</label>
+          <label class="prediction" for="prediction">Votre prévision <span>(facultative)</span><select id="prediction"><option value="">Choisir une décision…</option><option>accepter</option><option>attendre</option><option>écarter</option><option>à mesurer</option></select></label>
+          <button class="logic-run" type="submit">Dérouler la règle</button>
+        </form>
+      </section>
+      <section class="logic-panel trace" aria-labelledby="titre-trace">
+        <h2 id="titre-trace">Trace d’exécution</h2>
+        <div id="result" aria-live="polite" aria-atomic="true">
+          <p>Le calcul apparaîtra ici après votre essai.</p>
+        </div>
+      </section>
+    </div>
+    <section class="logic-read">
+      <h2>De la phrase à la règle</h2>
+      <ol><li>Mesure absente : envoyer la bandelette à la mesure.</li><li>Largeur inférieure à 10 mm <strong>ou</strong> supérieure à 12 mm : écarter cette pièce pour cet essai.</li><li>Largeur dans l’intervalle <strong>et</strong> fiche en attente de validation : attendre.</li><li>Largeur dans l’intervalle <strong>et</strong> fiche validée : accepter.</li></ol>
+      <p>Comparez A3 et B2 aux deux bornes. Reprenez ensuite C7 et ne changez que sa validation. Pour vérifier une conversion, essayez 0,011 m et une fiche validée.</p>
+      <details><summary>Lire l’algorithme en Python</summary><pre><code>def decision(largeur_mm, validee):
+    if largeur_mm is None:
+        return "à mesurer"
+    if largeur_mm &lt; 10 or largeur_mm &gt; 12:
+        return "écarter"
+    if not validee:
+        return "attendre"
+    return "accepter"</code></pre>
+      <p>La largeur reçue par la fonction est déjà exprimée en mm. <code>None</code> représente une absence de mesure. Chaque <code>return</code> termine le traitement de cette fiche.</p></details>
+    </section>
+    <noscript><p>Activez JavaScript pour modifier les données. La règle ci-dessus reste utilisable sur papier.</p></noscript>
+  </main>
+  <footer class="frame foot"><span>Kim Phuc Tran · ENSAIT – Université de Lille</span><a href="../supports/Polycopie_ENSAIT_E1_A1.pdf">Polycopié et corrigés</a></footer>
+</body></html>
