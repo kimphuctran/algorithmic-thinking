@@ -1,10 +1,14 @@
 # TP1 · Retrouver un article dans le nuancier
 
-**Travail individuel · 180 min.** Un styliste demande le satin qui porte la référence 147. Le catalogue est trié par numéro. Vous devez dire si la référence existe, rendre le nom de l’article et expliquer combien de fiches vous avez consultées. Matériel dans le dossier du laboratoire : `data/references.csv`, le carnet étudiant TP1 et l’onglet « Nuancier » du laboratoire.
+Ce travail pratique (TP1, séance 1 des TP) est individuel. Il dure 180 minutes, soit 3 heures. Un styliste demande le satin qui porte la référence 147. Le catalogue est trié par numéro. Vous devez dire si la référence existe, rendre le nom de l’article et expliquer combien de fiches vous avez consultées. Matériel dans le dossier du laboratoire : `data/references.csv`, le carnet étudiant TP1 et l’onglet « Nuancier » du laboratoire.
+
+Le fichier `data/references.csv` est un tableau CSV (*comma-separated values*) : une ligne par observation, avec un séparateur entre les colonnes. Le carnet Python contient des cellules que l’on peut exécuter une à une.
 
 ## Les gestes de départ
 
 Asseyez-vous devant huit cartes posées face cachée. Chaque carte porte au verso le code et le nom d'une matière. Une personne connaît le code recherché ; une autre ne retourne que les cartes que votre procédure lui indique. Décider dans quel ordre les retourner, puis dans quel cas s'arrêter, forme déjà un algorithme. Le programme Python arrive quand vous pouvez expliquer ces gestes sans montrer l'écran.
+
+Les numéros du nuancier (104, 108, …) sont des références. Un indice est une position, comptée à partir de zéro. Dans cette recherche exacte, on teste les deux extrémités de l’intervalle [g, d] ; g signifie gauche et d droite. Si g = d, il reste encore une carte à tester. Cela se distingue de la recherche d’une longueur dans le TD, où la borne droite était exclue.
 
 Une lecture correspond à une carte retournée. Le journal des lectures permet à une autre personne de vérifier non seulement la réponse mais aussi le chemin suivi. Par exemple, sur quatre cartes 4, 9, 13 et 20, chercher 9 de gauche à droite retourne les cartes 4 puis 9. On rend la position 1 et une trace de deux lectures. Le code 9, la position 1 et le nombre 2 ne se substituent pas les uns aux autres.
 
@@ -39,7 +43,7 @@ Créez cinq tests vérifiant la position rendue par les deux fonctions : liste v
 
 ## Expérience facultative · Chronométrer la recherche
 
-Sur des catalogues triés de 32, 128 puis 1 024 références paires, cherchez une référence impaire supérieure à la plus grande fiche. Prévoyez le nombre de lectures de chaque méthode. Dans le carnet, exécutez la cellule « Expérience facultative », ou lancez `python python/tp1_chrono.py` depuis le laboratoire. Le programme construit chaque catalogue avant la mesure. Pour chaque méthode, il chronomètre cinq séries de 200 appels sur le même catalogue. Relevez les temps en microsecondes par appel. La méthode qui lit le moins de fiches est-elle toujours la plus rapide dans vos mesures ?
+Sur des catalogues triés de 32, 128 puis 1 024 références paires, cherchez une référence impaire supérieure à la plus grande fiche. Prévoyez le nombre de lectures de chaque méthode. Dans le carnet, exécutez la cellule « Expérience facultative », ou lancez `python python/tp1_chrono.py` depuis le laboratoire. Le programme construit chaque catalogue avant la mesure. Pour chaque méthode, il chronomètre cinq séries de 200 appels sur le même catalogue. Relevez les temps en microsecondes par appel. Le symbole µs signifie microseconde. Un million de microsecondes font une seconde. La méthode qui lit le moins de fiches est-elle toujours la plus rapide dans vos mesures ?
 
 ## Restituer · 25 min
 

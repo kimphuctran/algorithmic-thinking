@@ -7,7 +7,7 @@
 </head>
 <body>
 <a class="skip" href="#experience">Aller à l’expérience</a>
-<header><div class="mast"><a href="../index.html" class="brand">ENSAIT</a><span>Algorithmique</span><span class="promo">E1 / A1</span></div></header>
+<header><div class="mast"><a href="../index.html" class="brand">ENSAIT</a><span>Algorithmique</span><span class="promo">Première année</span></div></header>
 <main>
 <section class="hero"><p class="kicker">Atelier de conception · textiles instrumentés</p><h1>Banc de textiles de santé</h1><p>Quand faut-il conserver une lecture ou reprendre l’essai sur le montage&nbsp;? Choisissez une fiche, changez une seule entrée et suivez la règle jusqu’à sa décision.</p></section>
 <nav class="tabs" role="tablist" aria-label="Expériences du banc">
@@ -17,7 +17,7 @@
 </nav>
 <div id="experience">
 <section id="glucose" role="tabpanel" aria-labelledby="tg">
-  <div class="introduction"><h2>Un fil sensible au glucose</h2><p>Sur ce banc, le fil reçoit de la sueur artificielle. Les nombres fictifs sont des indices optiques sans unité. La règle décide de la qualité d’enregistrement de l’essai.</p></div>
+  <div class="introduction"><h2>Un fil sensible au glucose</h2><p>Sur ce banc, le fil reçoit de la sueur artificielle. G01 à G05 identifient les essais du fil sensible au glucose. Les nombres fictifs sont des indices optiques sans unité. La règle décide de la qualité d’enregistrement de l’essai.</p></div>
   <div class="workstation">
     <form class="settings" id="gform">
       <div class="cardhead"><h3>Fiche d’essai</h3><span class="variant" id="gvariant"></span></div>
@@ -36,11 +36,11 @@
   <p class="try"><b>À essayer.</b> Alternez G04 et G05. Dans les deux cas, le témoin est conforme et la zone alimentée. À quelle étape les décisions divergent-elles&nbsp;?</p>
 </section>
 <section id="electrodes" role="tabpanel" aria-labelledby="te" hidden>
-  <div class="introduction"><h2>Des électrodes sur un mannequin</h2><p>Un générateur applique un signal d’essai de 10 unités à un vêtement à électrodes tricotées. La tolérance du montage est de 2 unités, bornes comprises. On examine la qualité de l’acquisition.</p></div>
+  <div class="introduction"><h2>Des électrodes sur un mannequin</h2><p>Un générateur applique un signal d’essai de 10 unités à un vêtement à électrodes tricotées. ECG signifie électrocardiogramme. Les codes ECG-01 à ECG-04 identifient quatre fenêtres d’essai du montage. La consigne 10 ± 2 se lit « 10, plus ou moins 2 » et admet toute valeur de 8 à 12 inclus. On examine la qualité de l’acquisition.</p></div>
   <div class="workstation">
     <form class="settings" id="eform"><div class="cardhead"><h3>Fenêtre d’essai</h3><span class="variant" id="evariant"></span></div>
-      <label for="ecase">Fenêtre du polycopié</label><select id="ecase"><option value="E1">E1 · lecture à la borne</option>
-      <option value="E2">E2 · contact perdu</option><option value="E3">E3 · lecture absente</option><option value="E4">E4 · écart élevé</option></select>
+      <label for="ecase">Fenêtre du polycopié</label><select id="ecase"><option value="ECG-01">ECG-01 · lecture à la borne</option>
+      <option value="ECG-02">ECG-02 · contact perdu</option><option value="ECG-03">ECG-03 · lecture absente</option><option value="ECG-04">ECG-04 · écart élevé</option></select>
       <label for="econtact">Contact de l’électrode</label><select id="econtact"><option value="ok">Établi</option><option value="ko">Perdu</option></select>
       <label for="esent">Transmission du lecteur</label><select id="esent"><option value="present">Valeur transmise</option><option value="missing">Valeur absente</option></select>
       <label for="evalue">Lecture (unités de banc)</label><input id="evalue" type="number" step="any" value="12" placeholder="Absente">
@@ -51,7 +51,7 @@
   <p class="try"><b>À essayer.</b> Gardez le contact établi. Entrez 8, puis 12 et enfin 12,1. Passez ensuite à «&nbsp;contact perdu&nbsp;» en laissant le nombre affiché.</p>
 </section>
 <section id="textiles" role="tabpanel" aria-labelledby="tt" hidden>
-  <div class="introduction"><h2>Quelles mailles réexaminer&nbsp;?</h2><p>Sur six cartes pédagogiques, une personne a vérifié la bonne spécification. Comptez les accords de la procédure A, puis passez à B. L’atelier peut rouvrir deux fiches aujourd’hui.</p></div>
+  <div class="introduction"><h2>Quelles mailles réexaminer&nbsp;?</h2><p>Dans TEX-KNOW, une carte comme T2 désigne un échantillon textile. Sur six cartes pédagogiques, une personne a vérifié la bonne spécification. Comptez les accords de la procédure A, puis passez à B. L’atelier peut rouvrir deux fiches aujourd’hui.</p></div>
   <div class="controls"><div><label for="procedure">Procédure à examiner</label><select id="procedure"><option value="A">A · avant changement</option><option value="B">B · après changement</option></select></div>
   <button type="button" class="reset" id="treset">Recommencer les six cartes</button></div>
   <div class="scoreline"><div><span>Fiches correctes</span><strong id="tscore" aria-live="polite"></strong></div><p id="tmeaning"></p></div>
@@ -60,7 +60,7 @@
   <p class="try"><b>À essayer.</b> Après le passage à B, examinez d’abord une perte et une réparation. Essayez ensuite une paire comprenant l’échec partagé. Quelle question reste ouverte dans chaque cas&nbsp;?</p>
 </section>
 </div>
-<p class="benchfiles"><a href="python/banc_textile_sante.py" download>Rejouer les neuf essais en Python</a><a href="data/banc_sante.csv" download>Mesures du banc · CSV</a></p>
+<p class="benchfiles"><a href="python/banc_textile_sante.py" download>Rejouer les neuf essais en Python</a><a href="data/banc_sante.csv" download>Tableau des mesures du banc (CSV)</a></p>
 <details class="refs"><summary>Projets, lectures et sources</summary><ul>
 <li>J. Zhu et coll., <i>BioWeave: Weaving Thread-Based Sweat-Sensing On-Skin Interfaces</i>, UIST, 2023. <a href="https://www.hybridbody.human.cornell.edu/bioweave">Hybrid Body Lab, Cornell</a>.</li>
 <li>J. Ren et coll., étude d’un capteur de glucose sudoral sur textile Janus, <i>Talanta</i>, 2025. <a href="https://doi.org/10.1016/j.talanta.2024.127236">Article</a>.</li>

@@ -32,7 +32,7 @@ Posez un doigt sur la ligne B2. Le nombre 12 n’apparaît à aucun moment dans 
 
 Pour B2, la phrase « la largeur atteint au moins 10 mm » est vraie. La phrase « elle ne dépasse pas 12 mm » est vraie également. Pour D1, la première est vraie et la seconde est fausse. Une telle phrase, appliquée à une fiche déterminée, s’appelle une **proposition**. Une question plus générale comme « cette largeur appartient-elle à l’intervalle ? » est un **prédicat** : il lui faut une valeur pour recevoir une réponse.
 
-On peut joindre deux propositions. « P ET Q » exige qu’elles soient vraies toutes les deux. « P OU Q » accepte aussi le cas où les deux sont vraies : c’est le *ou inclusif*. « NON P » inverse la réponse à P. Deux questions fermées admettent quatre combinaisons. La **table de vérité** les donne toutes.
+Dans la table, la lettre P résume « la largeur convient » et Q résume « la fiche est validée ». On peut joindre deux propositions. « P ET Q » exige qu’elles soient vraies toutes les deux. « P OU Q » accepte aussi le cas où les deux sont vraies : c’est le *ou inclusif*. « NON P » inverse la réponse à P. Deux questions fermées admettent quatre combinaisons. La **table de vérité** les donne toutes.
 
 | P : la largeur convient | Q : la fiche est validée | P ET Q | P OU Q | NON P |
 |---|---|---|---|---|

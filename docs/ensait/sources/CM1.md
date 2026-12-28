@@ -2,6 +2,8 @@
 
 Durée en classe : 60 minutes. Mise en situation 5 min, lecture d'un journal 15 min, traduction en Python 15 min, choix des structures 10 min, exercices et mise en commun 15 min. Manuel de Kim Phuc Tran, chapitres 1 à 3.
 
+Dans ce premier cours magistral, h signifie heure et min minute. R17 est le nom du rouleau que le magasin suit tout au long de la séance.
+
 À 9 h, la coupe demande 15 mètres du rouleau R17 pour une série de vestes. Le magasin en compte 24. Faut-il accepter ? Douze de ces mètres attendent le résultat d'un contrôle. Pour répondre, il faut savoir ce que le nombre 24 désigne. À la fin de la séance, vous saurez écrire une règle, la suivre sur papier et construire un essai qui distingue deux interprétations du stock.
 
 ## Décomposer la phrase « on en compte 24 »

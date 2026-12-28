@@ -10,13 +10,13 @@ Disposez les sept largeurs sur des cartes, dans l’ordre indiqué. Masquez le t
 
 Voici une première méthode qui peut aussi se servir d’une liste non triée. On lit toutes les cartes et, à chaque largeur suffisante, on remplace la meilleure largeur gardée si celle qu’on vient de lire est plus petite. Sur les cartes 160, 130 et 150, pour un besoin de 145, les résultats provisoires sont 160, puis 160, puis 150. Renvoyer le premier tissu qui convient aurait rendu 160. Dans la suite, le magasin s’engage à fournir une liste déjà triée. Cette information permet une autre économie : on peut écarter des cartes sans les lire.
 
-Une question analogue se pose en caractérisation de matériaux. Une armoire possède des calibres d’ouverture 63, 90, 125, 180 et 250 µm. Pour trouver le plus petit calibre d’au moins 110 µm, les opérations logiques sont les mêmes. On teste un seuil, on exploite une liste ordonnée et on conserve la première valeur suffisante. Le passage de centimètres à micromètres change la lecture physique, tandis que le raisonnement sur les cartes se transfère.
+Une question analogue se pose en caractérisation de matériaux. Une armoire possède des calibres d’ouverture 63, 90, 125, 180 et 250 µm. Un micromètre (µm) est un millième de millimètre. Une ouverture de 250 µm mesure donc 0,25 mm. Pour trouver le plus petit calibre d’au moins 110 µm, les opérations logiques sont les mêmes. On teste un seuil, on exploite une liste ordonnée et on conserve la première valeur suffisante. Le passage de centimètres à micromètres change la lecture physique, tandis que le raisonnement sur les cartes se transfère.
 
 ## Lire dans l'ordre ou couper en deux
 
 Avec un **parcours séquentiel**, on essaie les largeurs une à une. Il faut ici cinq comparaisons de largeur pour atteindre 150. Si la liste est classée par ordre croissant, on peut tester la largeur centrale. Quand celle-ci est trop petite, toutes les valeurs à sa gauche le sont aussi. C'est l'idée de la **recherche dichotomique**, mot qui signifie « couper en deux ».
 
-En Python, les indices commencent à 0. On garde deux bornes, `g` incluse et `d` exclue. Les indices avant `g` sont connus pour être trop petits. Ceux à partir de `d` sont connus pour convenir. Au départ, `d` peut valoir la taille de la liste, même si aucun élément ne porte cet indice.
+En Python, les indices commencent à 0. On garde deux positions, `g` pour la gauche et `d` pour la droite. On note la zone restante [g, d[. La position g y entre et la position d en sort. Ainsi [0, 3[ contient les indices 0, 1 et 2. Les indices avant `g` sont connus pour être trop petits. Ceux à partir de `d` sont connus pour convenir. Au départ, `d` peut valoir la taille de la liste, même si aucun élément ne porte cet indice.
 
 | Étape | g | d | Indice testé | Largeur lue | Nouvelles bornes |
 |---|---:|---:|---:|---:|---|
@@ -67,7 +67,7 @@ Pourquoi s'arrête-t-on ? La distance `d - g` diminue à chaque tour, et elle ne
 
 ## Compter avant de chronométrer
 
-Appelons **n** le nombre de largeurs. Un parcours séquentiel peut en examiner n. On dit que son coût dans le pire cas est en **O(n)**. La dichotomie réduit environ de moitié le nombre de valeurs restantes à chaque tour. Son coût est en **O(log n)** comparaisons pour n assez grand. Doubler une très grande liste ajoute au plus un tour au pire cas. Sur 1 024 valeurs, le programme ci-dessus peut aller jusqu'à 11 comparaisons.
+Appelons **n** le nombre de largeurs. La lettre O (« grand O ») indique une borne sur la croissance du nombre de comparaisons quand on agrandit la liste. « log » abrège logarithme. Une recherche qui divise la zone par deux passe de 16 possibilités à 8, puis 4, puis 2, puis 1 en quatre divisions. Un parcours séquentiel peut en examiner n. On dit que son coût dans le pire cas est en **O(n)**. La dichotomie réduit environ de moitié le nombre de valeurs restantes à chaque tour. Son coût est en **O(log n)** comparaisons pour n assez grand. Doubler une très grande liste ajoute au plus un tour au pire cas. Sur 1 024 valeurs, le programme ci-dessus peut aller jusqu'à 11 comparaisons.
 
 Si le catalogue est livré en désordre chaque matin, il faut compter le prix du tri ou celui du contrôle de l'ordre. Pour une seule recherche, parcourir toutes les largeurs en gardant la meilleure largeur suffisante peut convenir. Pour de nombreuses recherches sur le même catalogue, trier une fois peut être rentable. Dans le TP, notez séparément le nombre de comparaisons, le temps de préparation et celui des recherches. Répétez les mesures avec les mêmes entrées. Le temps affiché dépend aussi de la machine.
 

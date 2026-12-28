@@ -1,10 +1,12 @@
 # TD · De la coupe au départ de la capsule Indigo
 
-**Une séance de 2 heures · E1 et A1 · Travail dirigé en binôme sur papier.** À Roubaix, l’atelier prépare la capsule Indigo d’une petite marque. Le matin, il faut réserver une longueur continue pour le prototype de chemise. À 14 h, les colis des séries déjà confectionnées attendent le transporteur. Avant le départ, une boutique demande de vérifier le texte d’une étiquette. Vous prenez le rôle du magasinier, puis celui de la responsable qualité. À la fin des deux heures, un autre binôme doit pouvoir reprendre votre dossier et expliquer chaque décision à partir de la bonne fiche.
+Ce travail dirigé (TD) de deux heures s’adresse aux **étudiants de première année de l’ENSAIT**. Vous travaillez en binôme sur papier. À Roubaix, l’atelier prépare la capsule Indigo d’une petite marque. Le matin, il faut réserver une longueur continue pour le prototype de chemise. À 14 h, les colis des séries déjà confectionnées attendent le transporteur. Avant le départ, une boutique demande de vérifier le texte d’une étiquette. Vous prenez le rôle du magasinier, puis celui de la responsable qualité. À la fin des deux heures, un autre binôme doit pouvoir reprendre votre dossier et expliquer chaque décision à partir de la bonne fiche.
 
 Le prototype du matin et les articles déjà emballés appartiennent à la même collection. Les documents ne donnent aucune correspondance entre un rouleau et un colis précis. Si la réservation du prototype change, il faudra préciser quelles décisions de l’après-midi sont réellement touchées. Toutes les valeurs proposées sont fictives.
 
 ## Ce que vous allez remettre
+
+Les lettres sur les documents servent à les retrouver tout au long du dossier. R03 repère un rouleau, C3 un colis, F2 une fiche documentaire et J8 une jupe. « min » signifie minutes depuis le début de la séance ; « 14 h » est l’heure à laquelle la file des colis doit être fixée. Une case contenant « … » attend votre prévision.
 
 Préparez quatre feuilles ou quatre zones sur une même feuille. Intitulez-les **bon de coupe**, **file de contrôle**, **bilan après audit** et **visa d’étiquette**. Un membre du binôme lit les fiches dans leur ordre. L’autre garde la mémoire de l’algorithme et annonce le résultat. Échangez les rôles à la minute 50. Python peut servir à comparer les résultats après le travail sur papier.
 
@@ -71,7 +73,7 @@ Utilisez les 5 dernières minutes pour renseigner le bon. Écrivez le code du ro
 | Aucune fiche | 300 cm | … | … |
 | A de 150 cm et B de 150 cm | 300 cm | … | … |
 
-**Dix minutes pour un index.** Un autre jour, le magasin vous remet un index **déjà trié**, limité aux rouleaux admis de la bonne teinte. Il contient les longueurs 290, 300, 320, 320, 360 cm. Les positions sont 0, 1, 2, 3, 4. Retrouvez la première longueur au moins égale à **315 cm**, puis à **370 cm**. Commencez avec la borne gauche 0 incluse et la borne droite 5 exclue. La position du milieu est la partie entière de la demi-somme des deux bornes. Par exemple, la moitié de 5 vaut 2,5 et sa partie entière vaut 2.
+**Dix minutes pour un index.** Un autre jour, le magasin vous remet un index **déjà trié**, limité aux rouleaux admis de la bonne teinte. Il contient les longueurs 290, 300, 320, 320, 360 cm. Les positions sont 0, 1, 2, 3, 4. Retrouvez la première longueur au moins égale à **315 cm**, puis à **370 cm**. Commencez avec la borne gauche 0 incluse et la borne droite 5 exclue. La zone [0, 5[ contient 0, 1, 2, 3 et 4. La borne 5 repère la séparation juste après la dernière fiche. La position du milieu est la partie entière de la demi-somme des deux bornes. Par exemple, la moitié de 5 vaut 2,5 et sa partie entière vaut 2.
 
 | Besoin | Bornes avant lecture | Position et valeur lue | Borne à déplacer | Bornes après lecture |
 |---|---|---|---|---|
@@ -84,7 +86,7 @@ Quand la valeur du milieu est trop petite, elle et toutes celles situées à sa 
 
 ## 50–70 min · Constituer la file avant le passage du transporteur
 
-À 14 h, la responsable qualité peut ouvrir **deux colis**. Elle reçoit des scores de priorité et la liste dans l’ordre d’enregistrement. La règle signalée par l’atelier retient les scores **au moins égaux à 0,60**, range ces colis par score décroissant, puis conserve l’ordre d’enregistrement en cas d’égalité. Un score se lit en centièmes : 0,80 est plus élevé que 0,60. Les défauts réels ne seront établis que plus tard. Masquez le tableau d’audit de la section suivante jusqu’à ce que votre file soit écrite.
+À 14 h, la responsable qualité peut ouvrir **deux colis**. Elle reçoit des scores de priorité et la liste dans l’ordre d’enregistrement. La règle signalée par l’atelier retient les scores **au moins égaux à 0,60**, range ces colis par score décroissant, puis conserve l’ordre d’enregistrement en cas d’égalité. Le seuil se traduit par `score >= 0.60` lorsque les scores sont saisis de 0 à 1 en Python. Dans le corrigé, les scores sont écrits en centièmes entiers pour que 0,60 devienne exactement 60. Un score se lit en centièmes : 0,80 est plus élevé que 0,60. Les défauts réels ne seront établis que plus tard. Masquez le tableau d’audit de la section suivante jusqu’à ce que votre file soit écrite.
 
 | Ordre | Colis | Article | Score disponible à 14 h |
 |---:|---|---|---:|

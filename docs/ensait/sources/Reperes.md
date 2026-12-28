@@ -28,22 +28,71 @@ Une boutique commande trois vestes taille M pour vendredi. La vue nationale affi
 
 **Correction.** À vendredi, deux unités satisfont simultanément les contraintes de taille, de délai et de disponibilité. La proposition est une livraison de deux, avec une unité restant à arbitrer. Pour tester le délai, avancer seulement l'arrivée de l'unité de Lyon au jeudi : la promesse passe à trois. Revenir aux données d'origine et libérer seulement la réservation lilloise : on passe aussi à trois. Partir à chaque fois du même état sépare les deux causes. L'accord du client pour une livraison partielle ou pour un report relève d'une décision distincte. Un total stocké seul ne permet pas de reconstruire cette réponse.
 
-## Lire quelques symboles sans perdre les unités
+## Glossaire des symboles et notations
 
-| Écriture | Lecture | Exemple |
+Pour lire une ligne de calcul, repérez d’abord l’objet, puis son unité, puis l’action demandée. Dans « R03, 320 cm », R03 nomme le rouleau, 320 donne la mesure et cm précise l’unité. Changer la référence peut changer la décision même si le nombre reste le même.
+
+### Lire les sigles et les identifiants
+
+| Écriture rencontrée | Signification et exemple |
+|---|---|
+| CM, TD, TP | Cours magistral, travail dirigé, travaux pratiques. CM2 est le deuxième cours magistral. Le TD de la capsule Indigo occupe une seule séance de 2 heures. |
+| R03, C1, F2, J8 | Références locales aux tableaux du TD. R03 repère un rouleau, C1 un colis, F2 une fiche documentaire et J8 une jupe. Le zéro de R03 fait partie de son nom. |
+| S5, k, n, i | S5 désigne la semaine 5. Dans le TP des ventes, k compte les semaines de la fenêtre, n les semaines évaluées et i est un indice de liste. Dans le TP des procédés, k compte les groupes. La signification dépend de la question. |
+| OK, ECG, SCM | OK est le statut « admis » du magasin. ECG signifie électrocardiogramme. Dans le banc simulé, ECG-01 nomme une fenêtre de lecture. SCM, de l’anglais *supply chain management*, signifie gestion de la chaîne logistique. |
+| TEX-KNOW, DFS, RAG | TEX-KNOW est le nom du projet d’inspection *Testable Experiments & Knowledge*. DFS signifie *depth-first search*, parcours en profondeur. RAG signifie *retrieval-augmented generation*, génération augmentée par recherche de documents. |
+| CSV et extensions | CSV, *comma-separated values*, désigne un tableau enregistré en texte avec un séparateur entre les colonnes. Un fichier `.py` contient des instructions Python. Un `.ipynb` est un carnet formé de cellules de texte et de code. |
+| §, §§ et rév. | § 4.1 renvoie à la section 4.1 du manuel. §§ 5.1–5.2 désigne plusieurs sections. « rév. 2 » est la révision 2 d’une fiche produit. |
+
+### Lire les mesures et leurs unités
+
+| Écriture | Comment la lire ou la convertir |
+|---|---|
+| m, cm, mm, µm | Mètre, centimètre, millimètre, micromètre. 1 m = 100 cm = 1 000 mm. 1 mm = 1 000 µm. La lettre grecque µ signifie un millionième de l’unité. |
+| cm², m², g/m² | Un carré de 1 cm de côté a une aire de 1 cm². Un mètre carré contient 10 000 cm². Le grammage en grammes par mètre carré vaut la masse en g divisée par l’aire en m². |
+| g, kg, L, mL | Gramme et kilogramme pour une masse, litre et millilitre pour un volume. 1 kg = 1 000 g et 1 L = 1 000 mL. |
+| L/kg, kg/100 kg | La barre se lit « par ». À 42 L/kg, un lot de 2 kg utilise 84 L. Une fiche à 12 kg/100 kg indique 12 kg de polyester vierge pour 100 kg de produit. |
+| h, min, s, µs | Heure, minute, seconde, microseconde. 1 h = 60 min, 1 min = 60 s et 1 s = 1 000 000 µs. « µs par appel » mesure la durée moyenne d’une exécution. |
+| °C, Ω, ± | °C se lit « degré Celsius ». Ω (oméga) note l’ohm, unité de résistance électrique. Une tolérance écrite « 10 ± 2 unités du banc » accepte ici les lectures comprises entre 8 et 12, bornes incluses. |
+
+### Comparer, calculer, expliquer une mesure d’erreur
+
+| Signe ou nom | Lecture | Exemple à refaire |
 |---|---|---|
-| `x[i]` | Valeur de la liste à la position i, en commençant à 0 | Pour `x=[18, 20]`, `x[1]` vaut 20 |
-| `len(x)` | Nombre d'éléments | Deux semaines dans la liste ci-dessus |
-| `//` | Division entière arrondie vers le bas | `5 // 2` vaut 2 pour le milieu d'une recherche |
-| ≥ et ≤ | L'égalité est comprise | 300 cm est suffisant pour un besoin ≥ 300 cm |
-| Δ | Différence entre deux valeurs | 320 − 300 = 20 cm disponibles après la coupe |
-| Valeur absolue | Taille d'un écart, quel que soit son signe | 20 prévus, 24 vendus donnent 4 pièces d'écart |
-| Moyenne | Somme divisée par le nombre de valeurs | Moyenne de 18 et 22 ventes : 20 pièces |
-| Distance au carré | Somme des carrés des écarts sur les colonnes retenues | Sur deux axes normalisés, (0,1) et (1,1) donnent 1 |
-| MAE | Moyenne des erreurs absolues | Une MAE égale à 2 signifie deux pièces d'écart en moyenne |
-| RMSE | Racine de la moyenne des carrés des erreurs | Pour 0 et 4 pièces d'erreur, √8 ≈ 2,83 pièces |
-| O(n) | Borne de croissance proportionnelle au nombre d'entrées | Doubler le catalogue peut doubler le nombre de lectures |
-| O(log n) | Le nombre d'étapes croît comme le nombre de divisions par deux | Diviser à répétition un intervalle trié de références |
+| =, ≠, ≈ | Sur papier : égal, différent, approximativement égal. | 1/4 = 0,25. En arrondissant à trois décimales, 2/34 ≈ 0,059. |
+| <, >, ≤, ≥ | Plus petit, plus grand, inférieur ou égal, supérieur ou égal. Le petit trait autorise l’égalité. | 300 ≥ 300 est vrai. 300 > 300 est faux. |
+| [g, d[ et [g, d] | g désigne ici la position gauche, d la droite. Dans [g, d[, d est exclu. Dans [g, d], les deux extrémités sont incluses. | Pour des indices entiers, [2, 5[ contient 2, 3 et 4. [2, 5] contient aussi 5. |
+| +, −, ×, /, ( ) | Addition, soustraction, multiplication, division. Calculez d’abord ce qui est entre parenthèses. | (110 − 100) / 100 = 0,10. C’est une variation de 10 %. |
+| %, point de pourcentage | % signifie « pour cent ». Un point de pourcentage mesure l’écart entre deux pourcentages. | Passer de 25 % à 50 % représente 25 points de plus. |
+| Δ et valeur absolue | Δ (delta) désigne une différence dont il faut préciser l’ordre. La valeur absolue garde la grandeur de l’écart. | Δ = observé − prévu donne −2 pour 18 observés et 20 prévus. La grandeur de cet écart est 2, soit `abs(18 - 20)`. |
+| ², √ et distance au carré | Le carré multiplie un nombre par lui-même. La racine carrée de 9 est le nombre positif dont le carré vaut 9. | Sur deux axes, les écarts 2 et 1 donnent une distance au carré de 2² + 1² = 5. La distance vaut √5. |
+| MAE | *Mean absolute error*, moyenne des erreurs absolues. Additionnez leurs grandeurs, puis divisez par le nombre de prévisions évaluées. | Pour deux erreurs de 0 et 4 pièces, MAE = (0 + 4) / 2 = 2 pièces. |
+| RMSE | *Root mean squared error*, racine de la moyenne des erreurs au carré. Le carré donne davantage de poids aux grandes erreurs. | Avec les mêmes erreurs, RMSE = √((0² + 4²) / 2) = √8 ≈ 2,83 pièces. |
+
+### Lire les structures et les instructions de Python
+
+| Écriture | Ce que Python en fait | Un exemple du cours |
+|---|---|---|
+| `=`, `==`, `!=` | `=` affecte une valeur. Les deux autres testent l’égalité et la différence. | `stock = 10` fixe le stock. `stock == 10` donne `True`, « vrai ». `stock != 10` donne `False`, « faux ». |
+| `<`, `>`, `<=`, `>=` | Comparaisons strictes et comparaisons incluant l’égalité. | `10 <= largeur <= 12` demande si la largeur est comprise entre 10 et 12, bornes comprises. |
+| `+`, `-`, `*`, `/`, `//`, `%`, `**` | Addition, soustraction, multiplication, division, division arrondie vers le bas, reste, puissance. | `5 / 2` vaut 2.5. `5 // 2` vaut 2 et `5 % 2` vaut 1. `3 ** 2` vaut 9. |
+| `+=`, `-=` et ← | Mettre à jour la valeur conservée. Dans le pseudo-code, la flèche pointe vers le nom dont la valeur change. | Pour un compteur entier, `total += 1` est l’écriture courte de `total = total + 1`. |
+| `[ ]` et indices | Les crochets délimitent une liste ou sélectionnent un élément. Les indices commencent à zéro. | Si `x = [18, 20, 22]`, `x[1]` vaut 20 et `x[-1]` vaut 22. `len(x)` compte 3 éléments. |
+| `x[g:d]`, `x[:i]`, `x[-k:]` | Une tranche commence au premier indice indiqué et s’arrête avant le dernier. Une borne omise désigne le début ou la fin. | Avec la même liste, `x[0:2]` contient 18 et 20. `x[-2:]` contient 20 et 22. |
+| `( )`, virgule, `{ }` | Les parenthèses servent au calcul et aux appels de fonctions. La virgule sépare des éléments. Les accolades servent notamment aux ensembles et aux dictionnaires. | `(320, "R03")` est un couple. `{"R03": 320}` relie une clé à une valeur. `{"R03", "R04"}` est un ensemble de deux codes. |
+| `and`, `or`, `not`, `in` | Les trois premiers signifient ET, OU (l’un ou l’autre ou les deux), NON. `in` peut tester l’appartenance. | `"R03" in {"R03", "R04"}` est vrai. `True and False` est faux. |
+| `None`, `is None`, `[]` | `None` représente une absence prévue par le contrat. `is None` la vérifie. `[]` est une liste vide. | Un stock vide peut être une entrée valide. « Aucun rouleau suffisant » peut être le résultat `None`. Une lecture mesurée à 0 garde sa valeur numérique. |
+| `if`, `elif`, `else`, `for`, `while` | Tester une condition, essayer une autre condition, exécuter le cas restant, parcourir des éléments ou répéter tant qu’une condition est vraie. Les deux-points et le retrait des lignes délimitent un bloc. | `for i in range(3):` fait prendre à i les valeurs 0, 1 et 2. Le code placé en retrait s’exécute pour chacune. |
+| `def`, `return`, `assert`, `raise` | Définir une fonction, rendre sa réponse, vérifier une attente, signaler une erreur. | `assert 5 // 2 == 2` vérifie le milieu calculé. `raise ValueError(...)` signale une entrée hors du contrat ; les points remplacent ici le message à préciser. |
+
+### Lire les graphes et le coût d’une recherche
+
+| Notation | Sens dans l’exercice |
+|---|---|
+| A → B | Dans un graphe, la flèche autorise un transfert de A vers B. Vérifiez séparément s’il existe un trajet de retour. Dans une trace « avant → après », la même flèche indique la succession de deux états. |
+| ∞ | L’infini désigne ici l’absence de trajet connu. La diagonale du tableau vaut 0 heure car l’origine et la destination sont le même site. En Python, `float("inf")` représente l’infini positif. |
+| O(n) | La lettre O indique une borne sur la croissance du travail quand la taille n augmente. Un parcours séquentiel sur n fiches en lit au plus n. Les opérations comptées ici sont les lectures de fiches. |
+| O(log n) | « log », le logarithme, compte à un facteur constant près les divisions successives par deux. Une zone de 16 références se réduit de 16 à 8, 4, 2 puis 1 en quatre divisions. Le dernier élément peut encore devoir être vérifié. |
 
 ## Choisir un outil de données
 

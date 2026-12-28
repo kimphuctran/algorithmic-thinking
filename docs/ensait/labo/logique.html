@@ -11,17 +11,17 @@
 </head>
 <body>
   <a class="skip" href="#essai">Passer à l’essai</a>
-  <header class="mast"><div class="frame bar"><div class="brand"><b>ENSAIT</b><span>E1 et A1</span></div><nav aria-label="Navigation"><a href="../index.html">Cours d’algorithmique</a><a href="index.html">Trois TP</a></nav></div></header>
+  <header class="mast"><div class="frame bar"><div class="brand"><b>ENSAIT</b><span>Première année</span></div><nav aria-label="Navigation"><a href="../index.html">Cours d’algorithmique</a><a href="index.html">Travaux pratiques</a></nav></div></header>
   <main class="frame logic-page">
     <section class="logic-intro">
       <p class="eyebrow">Prise en main · Logique</p>
       <h1>Accepter une bandelette&nbsp;?</h1>
-      <p class="standfirst">Pour assembler le prototype, il faut une bandelette de 10 à 12 mm, bornes incluses, et une fiche validée. Prévoyez la décision sur papier, puis suivez chaque test.</p>
+      <p class="standfirst">Pour assembler le prototype, il faut une bandelette de 10 à 12 millimètres (mm), bornes incluses, et une fiche validée. Prévoyez la décision sur papier, puis suivez chaque test.</p>
     </section>
     <div class="logic-grid">
       <section id="essai" class="logic-panel">
         <h2>Fiche d’éprouvette</h2>
-        <p>Choisissez une fiche ou saisissez vos propres valeurs.</p>
+        <p>A3 et B2 sont des identifiants de bandelettes. Choisissez une fiche ou saisissez vos propres valeurs.</p>
         <div id="examples" class="logic-examples" role="group" aria-label="Charger une éprouvette du cours">
           <button type="button" data-code="A3">A3</button><button type="button" data-code="B2">B2</button><button type="button" data-code="C7">C7</button><button type="button" data-code="D1">D1</button><button type="button" data-code="E4">E4</button>
         </div>
@@ -44,8 +44,8 @@
     <section class="logic-read">
       <h2>De la phrase à la règle</h2>
       <ol><li>Mesure absente : envoyer la bandelette à la mesure.</li><li>Largeur inférieure à 10 mm <strong>ou</strong> supérieure à 12 mm : écarter cette pièce pour cet essai.</li><li>Largeur dans l’intervalle <strong>et</strong> fiche en attente de validation : attendre.</li><li>Largeur dans l’intervalle <strong>et</strong> fiche validée : accepter.</li></ol>
-      <p>Comparez A3 et B2 aux deux bornes. Reprenez ensuite C7 et ne changez que sa validation. Pour vérifier une conversion, essayez 0,011 m et une fiche validée.</p>
-      <details><summary>Lire l’algorithme en Python</summary><pre><code>def decision(largeur_mm, validee):
+      <p>Comparez A3 et B2 aux deux bornes. Reprenez ensuite C7 et ne changez que sa validation. Pour vérifier une conversion, essayez 0,011 m et une fiche validée. Le mètre (m) vaut 1 000 mm. L’intervalle [10, 12] comprend ses deux bornes : 10 ≤ largeur ≤ 12 signifie que chaque inégalité accepte l’égalité.</p>
+      <details><summary>Lire l’algorithme en Python</summary><p><code>None</code> représente une mesure absente. Les signes <code>&lt;</code> et <code>&gt;</code> signifient « strictement inférieur à » et « strictement supérieur à ». <code>or</code> signifie « ou », <code>not</code> inverse une condition et <code>return</code> rend la décision. Les lignes en retrait dépendent du test qui les précède.</p><pre><code>def decision(largeur_mm, validee):
     if largeur_mm is None:
         return "à mesurer"
     if largeur_mm &lt; 10 or largeur_mm &gt; 12:
@@ -57,5 +57,5 @@
     </section>
     <noscript><p>Activez JavaScript pour modifier les données. La règle ci-dessus reste utilisable sur papier.</p></noscript>
   </main>
-  <footer class="frame foot"><span>Kim Phuc Tran · ENSAIT – Université de Lille</span><a href="../supports/Polycopie_ENSAIT_E1_A1.pdf">Polycopié et corrigés</a></footer>
+  <footer class="frame foot"><span>Kim Phuc Tran · ENSAIT – Université de Lille</span><a href="../supports/Polycopie_ENSAIT_Premiere_annee.pdf">Polycopié et corrigés</a></footer>
 </body></html>

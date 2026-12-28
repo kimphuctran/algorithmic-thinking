@@ -43,22 +43,22 @@ assert geste_glucose(False, False, None) == "reprendre le témoin"
 
 ## Un vêtement à électrodes tricotées : que faire d’un contact perdu ?
 
-Une électrode textile en fil conducteur peut être intégrée dans un vêtement pour recueillir un électrocardiogramme. Fobelets, Hammour et Thielemans ont étudié la structure des électrodes tricotées et leur fixation au vêtement, notamment vis-à-vis des mouvements. Pour comprendre la partie algorithmique, nous remplaçons ici le porteur par un mannequin et le signal corporel par un signal électrique d’essai.
+Une électrode textile en fil conducteur peut être intégrée dans un vêtement pour recueillir un électrocardiogramme (ECG). Les codes ECG-01 à ECG-04 identifient quatre instants d’observation fictifs de l’électrode sur le banc. Fobelets, Hammour et Thielemans ont étudié la structure des électrodes tricotées et leur fixation au vêtement, notamment vis-à-vis des mouvements. Pour comprendre la partie algorithmique, nous remplaçons ici le porteur par un mannequin et le signal corporel par un signal électrique d’essai.
 
-Sur la fiche fictive, le contrôle du contact est soit réussi, soit échoué. La référence du générateur vaut 10 unités. Une lecture avec un écart absolu inférieur ou égal à 2 est dans la tolérance **du banc**. L’écart absolu entre 8 et 10 vaut 2, comme entre 12 et 10. En appliquant la règle, décidez quel geste effectuer pour les quatre fenêtres suivantes.
+Sur la fiche fictive, le contrôle du contact est soit réussi, soit échoué. La référence du générateur vaut 10 unités. Une lecture avec un écart absolu inférieur ou égal à 2 est dans la tolérance **du banc**. L’écart absolu entre 8 et 10 vaut 2, comme entre 12 et 10. En appliquant la règle, décidez quel geste effectuer pour les quatre fenêtres suivantes. On peut écrire la consigne « 10 ± 2 unités du banc ». Le signe ± se lit « plus ou moins » et limite la plage de 8 à 12 unités, bornes comprises.
 
 | Fenêtre | Contact | Lecture (unité de banc) | Corrigé et justification |
 |---|---|---:|---|
-| E1 | établi | 12 | Archiver : écart 2, la borne est comprise. |
-| E2 | perdu | 10 | Replacer l’électrode : même un nombre égal à 10 ne valide pas le contact. |
-| E3 | établi | absente | Relancer l’acquisition : un écart ne peut pas être calculé. |
-| E4 | établi | 14 | Vérifier le montage : écart 4, supérieur à la tolérance. |
+| ECG-01 | établi | 12 | Archiver : écart 2, la borne est comprise. |
+| ECG-02 | perdu | 10 | Replacer l’électrode : même un nombre égal à 10 ne valide pas le contact. |
+| ECG-03 | établi | absente | Relancer l’acquisition : un écart ne peut pas être calculé. |
+| ECG-04 | établi | 14 | Vérifier le montage : écart 4, supérieur à la tolérance. |
 
-Dans le simulateur *Banc de textiles de santé*, changez seulement l’état du contact pour E1. Expliquez pourquoi l’action change alors que le nombre affiché reste 12. Proposez deux solutions textiles modifiant une seule chose à la fois, par exemple la zone de fixation puis, séparément, la structure de maille. L’algorithme travaille sur la qualité de l’acquisition et ne classe aucun rythme cardiaque.
+Dans le simulateur *Banc de textiles de santé*, changez seulement l’état du contact pour ECG-01. Expliquez pourquoi l’action change alors que le nombre affiché reste 12. Proposez deux solutions textiles modifiant une seule chose à la fois, par exemple la zone de fixation puis, séparément, la structure de maille. L’algorithme travaille sur la qualité de l’acquisition et ne classe aucun rythme cardiaque.
 
 ## TEX-KNOW : quelles mailles réexaminer après un changement ?
 
-Dans le projet de Kim Duc Tran et Kim Phuc Tran, TEX-KNOW permet de retracer des décisions d’inspection et d’examiner ce qu’une nouvelle règle fait perdre ou gagner sur les mêmes cas. Voici un exercice autonome avec six cartes fictives. On veut reconnaître la bonne spécification textile. Les colonnes A et B désignent deux procédures. Une personne a vérifié la fiche de référence. « OK » veut dire que la proposition de la procédure correspond à cette référence.
+Le nom TEX-KNOW vient de *Testable Experiments & Knowledge*. Le projet de Kim Duc Tran et Kim Phuc Tran permet de retracer des décisions d’inspection et d’examiner ce qu’une nouvelle règle fait perdre ou gagner sur les mêmes cas. Voici un exercice autonome avec six cartes fictives. On veut reconnaître la bonne spécification textile. Les colonnes A et B désignent deux procédures. Une personne a vérifié la fiche de référence. « OK » veut dire que la proposition de la procédure correspond à cette référence.
 
 | Carte | Maille | A correcte ? | B correcte ? |
 |---|---|---|---|

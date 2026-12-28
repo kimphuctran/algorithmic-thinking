@@ -1,6 +1,8 @@
 # TP2 · Comparer des procédés de textiles synthétiques
 
-**Travail individuel · 180 min.** Une équipe de collection veut choisir des lots à examiner pour son prochain audit. Six fiches pédagogiques donnent l’eau utilisée par kilogramme produit et la quantité de polyester vierge pour 100 kg de produit. Vous allez former deux groupes de procédés semblables et dire ce qu’une visite d’atelier devrait encore vérifier. Matériel dans le dossier du laboratoire : `data/procedes.csv`, le carnet étudiant TP2 et l’onglet « Procédés » du laboratoire.
+Ce travail pratique (TP2, séance 2 des TP) est individuel. Il dure 180 minutes, soit 3 heures. Une équipe de collection veut choisir des lots à examiner pour son prochain audit. Six fiches pédagogiques donnent l’eau utilisée par kilogramme produit et la quantité de polyester vierge pour 100 kg de produit. Vous allez former deux groupes de procédés semblables et dire ce qu’une visite d’atelier devrait encore vérifier. Matériel dans le dossier du laboratoire : `data/procedes.csv`, le carnet étudiant TP2 et l’onglet « Procédés » du laboratoire.
+
+Le fichier `data/procedes.csv` est un tableau CSV (*comma-separated values*) : une ligne par observation, avec un séparateur entre les colonnes. Le carnet Python contient des cellules que l’on peut exécuter une à une.
 
 ## Se faire une image du problème
 
@@ -9,6 +11,8 @@ On vous remet six fiches d'échantillons, sans étiquette de famille. Un premier
 Un petit exemple aide à lire un rapport. Deux échantillons de 2 kg et 5 kg consomment chacun 10 litres par kilogramme. Le premier représente 2 × 10 = 20 L et le second 5 × 10 = 50 L. Les volumes diffèrent bien que l'intensité soit identique. Un ratio permet ici de comparer des produits de masses différentes, à condition que l'on mesure l'eau sur le même périmètre.
 
 ## Lire les unités · 25 min
+
+A à F sont les noms des six lots. Dans L/kg, la barre signifie « par ». L est le litre et kg le kilogramme. « kg/100 kg » exprime la masse de polyester vierge rapportée à 100 kg de produit. Dans les tableaux du corrigé, ABC est un raccourci pour « les trois lots A, B et C dans le même groupe ».
 
 | Lot | Produit | Eau (L/kg) | Polyester vierge (kg/100 kg) |
 |---|---|---|---|
@@ -26,6 +30,8 @@ Ces données sont fictives. Pour chaque lot, imaginez une ligne de production et
 Pour une valeur, soustrayez le minimum de sa colonne, puis divisez par la différence entre le maximum et le minimum. Lorsque toutes les valeurs sont identiques, placez cette colonne à zéro. Calculez les deux coordonnées de A, B et F. Codez cette transformation dans le carnet. Vérifiez que chaque colonne variable contient bien un zéro et un un. Prédisez ce qui changerait si on remplaçait les litres par des millilitres avant cette transformation.
 
 ## Former deux groupes · 55 min
+
+Notez un point (x ; y), où x est la position de la mesure d’eau entre ses bornes et y celle de la mesure de polyester. Le point-virgule sépare les coordonnées. Prenez un centre quelconque et formez, axe par axe, les différences entre le lot et le centre. La distance au carré est la somme des deux différences au carré. Avec des écarts de 0,2 et 0,1, elle vaut 0,2² + 0,1² = 0,05. Le symbole ² signifie « multiplié par lui-même » ; en Python, `0.2 ** 2` vaut le carré de 0,2.
 
 Un centre est le point moyen d’un groupe. Au premier tour, prenez pour centres les lots A et F. Pour chaque lot, calculez le carré de la distance à chaque centre : additionnez le carré de l’écart d’eau normalisée et le carré de l’écart de polyester normalisé. Donnez le lot au centre le plus proche. En cas d’égalité, choisissez le groupe 1. Recalculez chaque centre en faisant la moyenne des points qui lui ont été attribués. Si un groupe est vide, conservez son centre précédent. Recommencez jusqu’à obtenir deux affectations successives identiques.
 

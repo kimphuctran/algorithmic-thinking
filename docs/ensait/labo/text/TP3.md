@@ -1,8 +1,12 @@
 # TP3 · Des ventes à la commande de T-shirts
 
-**Travail individuel · 180 min.** Une boutique prépare la commande d’un T-shirt en taille M pour la semaine 9. Vous disposez de huit semaines de ventes, d’un stock de 10 pièces, d’une réserve souhaitée de 2 pièces et de colis indivisibles de 6. Le fournisseur livre avant la prochaine semaine. Matériel dans le dossier du laboratoire : `data/ventes.csv`, le carnet étudiant TP3 et l’onglet « Commande » du laboratoire.
+Ce travail pratique (TP3, séance 3 des TP) est individuel. Il dure 180 minutes, soit 3 heures. Une boutique prépare la commande d’un T-shirt en taille M pour la semaine 9. Vous disposez de huit semaines de ventes, d’un stock de 10 pièces, d’une réserve souhaitée de 2 pièces et de colis indivisibles de 6. Le fournisseur livre avant la prochaine semaine. Matériel dans le dossier du laboratoire : `data/ventes.csv`, le carnet étudiant TP3 et l’onglet « Commande » du laboratoire.
+
+Le fichier `data/ventes.csv` est un tableau CSV (*comma-separated values*) : une ligne par observation, avec un séparateur entre les colonnes. Le carnet Python contient des cellules que l’on peut exécuter une à une.
 
 ## Avant les huit semaines : un essai à trois nombres
+
+S1 à S9 numérotent les semaines. Dans « T-shirt taille M », la lettre M est un code de taille du vêtement. La fenêtre k est le nombre de semaines antérieures utilisées par la moyenne mobile. Pour k = 3, prévoir S5 demande S2, S3 et S4.
 
 Un magasin a vendu 4 puis 8 pièces. À la fin de la deuxième semaine, la dernière vente connue est 8 ; la moyenne des deux semaines est (4 + 8) / 2 = 6. Écrivez ces deux nombres sur une fiche datée. Ce n'est qu'ensuite que l'on révèle la troisième vente, 7 pièces. Les deux prévisions sont éloignées de la réalité d'une pièce. Les mêmes ventes peuvent donc mener à deux méthodes différentes qui obtiennent la même erreur sur une date. Pour prendre une décision, il faut annoncer à l'avance comment on départagera les méthodes.
 
@@ -18,7 +22,7 @@ Méthode 1 : reprendre la dernière vente connue. Méthode 2 : prendre la moyenn
 
 ## Avancer d’une semaine à la fois · 50 min
 
-Écrivez une boucle qui commence à la cinquième observation et finit à la huitième. À chaque étape, transmettez uniquement les observations antérieures aux fonctions de prévision. Affichez la semaine, la vente observée et les deux estimations. Calculez pour chaque estimation l’écart absolu, la distance positive entre prévision et vente. Pourquoi utiliser sa valeur absolue ? Faites la moyenne de ces écarts pour chaque méthode sur les quatre mêmes semaines. Retenez la méthode de plus petite erreur moyenne. À égalité, prenez la dernière vente connue.
+Écrivez une boucle qui commence à la cinquième observation et finit à la huitième. À chaque étape, transmettez uniquement les observations antérieures aux fonctions de prévision. Affichez la semaine, la vente observée et les deux estimations. Calculez pour chaque estimation l’écart absolu, la grandeur de la différence entre prévision et vente, égale à zéro lorsque la prévision est exacte. Pourquoi utiliser sa valeur absolue ? Faites la moyenne de ces écarts pour chaque méthode sur les quatre mêmes semaines. Cette moyenne des erreurs absolues se note MAE (*mean absolute error*). Pour des écarts de −1 et +3 pièces, MAE = (1 + 3) / 2 = 2 pièces. Retenez la méthode de plus petite erreur moyenne. À égalité, prenez la dernière vente connue.
 
 ## Transformer la prévision en commande · 40 min
 
@@ -164,11 +168,11 @@ def comparer(ventes, k):
     for i in range(4, len(ventes)):
         derniere, moyenne = estimer(ventes[:i], k)
         reelle = ventes[i]
-        e1 = abs(derniere - reelle)
-        e2 = abs(moyenne - reelle)
-        somme_derniere += e1
-        somme_moyenne += e2
-        journal.append((i + 1, reelle, derniere, moyenne, e1, e2))
+        ecart_derniere = abs(derniere - reelle)
+        ecart_moyenne = abs(moyenne - reelle)
+        somme_derniere += ecart_derniere
+        somme_moyenne += ecart_moyenne
+        journal.append((i + 1, reelle, derniere, moyenne, ecart_derniere, ecart_moyenne))
     n = len(journal)
     mae1 = somme_derniere / n
     mae2 = somme_moyenne / n
@@ -177,7 +181,7 @@ def comparer(ventes, k):
     return journal, mae1, mae2, suivante
 ```
 
-La commande se calcule dans une deuxième fonction. On peut ainsi vérifier son arrondi avec une prévision donnée sans refaire l'apprentissage de la règle de prévision. `ceil` donne le plus petit entier supérieur ou égal à son argument. Ainsi `ceil(3)` vaut 3 et `ceil(3.01)` vaut 4. Le code retient l'arrondi après le calcul du besoin et après la division par la taille du colis.
+La commande se calcule dans une deuxième fonction. On peut ainsi vérifier son arrondi avec une prévision donnée sans refaire l'apprentissage de la règle de prévision. `ceil` donne le plus petit entier supérieur ou égal à son argument. Ainsi `ceil(3)` vaut 3 et `ceil(3.01)` vaut 4. Dans le code, `max(0, besoin)` retient la plus grande des deux valeurs, ce qui empêche une commande négative. Le code retient l'arrondi après le calcul du besoin et après la division par la taille du colis.
 
 ```python
 def bon_de_commande(prevision, stock, reserve=2, taille_colis=6):
@@ -189,8 +193,8 @@ def bon_de_commande(prevision, stock, reserve=2, taille_colis=6):
     colis = ceil(besoin / taille_colis)
     return besoin, colis, taille_colis * colis
 
-journal, e1, e2, suivante = comparer(ventes, 3)
-assert (e1, e2, suivante) == (1.5, 1.75, 26)
+journal, mae_derniere, mae_moyenne, suivante = comparer(ventes, 3)
+assert (mae_derniere, mae_moyenne, suivante) == (1.5, 1.75, 26)
 assert bon_de_commande(suivante, 10) == (18, 3, 18)
 assert bon_de_commande(suivante, 9) == (19, 4, 24)
 assert bon_de_commande(suivante, 40) == (0, 0, 0)
@@ -200,7 +204,7 @@ assert bon_de_commande(suivante, 40) == (0, 0, 0)
 
 Le premier test de commande porte le besoin exactement au multiple de 6. Le deuxième réduit le stock d'une pièce. Les 3 colis qui suffisaient antérieurement deviennent trop petits, donc la commande augmente d'un colis. Avec 40 pièces en rayon, la règle ramène le besoin à zéro avant l'arrondi. On évite ainsi un résultat absurde comme « commander moins deux colis ». Le résultat `(19, 4, 24)` sépare la quantité à couvrir, le nombre de colis et le total effectivement acheté.
 
-Pour isoler une fuite temporelle, remplacez **la vente de S8 seulement** par 260 pièces. La prévision de S8 a été établie avant d'observer ce nombre. Elle doit donc rester identique alors que l'erreur de cette semaine doit changer. Les deux tests suivants traduisent ces deux attentes. Les positions 2 et 3 de la ligne du journal contiennent les deux prévisions ; les positions 4 et 5 contiennent leurs erreurs.
+Dans les tests ci-dessous, `!=` se lit « est différent de » et `_` est le nom conventionnel d’un résultat que l’on ne va pas réutiliser. Pour isoler une fuite temporelle, remplacez **la vente de S8 seulement** par 260 pièces. La prévision de S8 a été établie avant d'observer ce nombre. Elle doit donc rester identique alors que l'erreur de cette semaine doit changer. Les deux tests suivants traduisent ces deux attentes. Les positions 2 et 3 de la ligne du journal contiennent les deux prévisions ; les positions 4 et 5 contiennent leurs erreurs.
 
 ```python
 variante = ventes.copy()

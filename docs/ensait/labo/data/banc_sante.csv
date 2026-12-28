@@ -4,7 +4,7 @@ G02,fil,oui,non,,41
 G03,fil,non,oui,,44
 G04,fil,oui,oui,,
 G05,fil,oui,oui,,0
-E1,electrode,,,oui,12
-E2,electrode,,,non,10
-E3,electrode,,,oui,
-E4,electrode,,,oui,14
+ECG-01,electrode,,,oui,12
+ECG-02,electrode,,,non,10
+ECG-03,electrode,,,oui,
+ECG-04,electrode,,,oui,14

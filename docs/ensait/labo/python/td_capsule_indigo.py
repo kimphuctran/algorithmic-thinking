@@ -1,4 +1,4 @@
-"""TD de deux heures : de la coupe au départ de la capsule Indigo, ENSAIT E1/A1.
+"""TD de deux heures : de la coupe au départ de la capsule Indigo, étudiants de première année de l’ENSAIT.
 
 Les fonctions et les tests reprennent les quatre extraits du corrigé.
 Exécuter avec Python 3 : python td_capsule_indigo.py

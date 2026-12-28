@@ -8,7 +8,7 @@ Une acheteuse prépare un portant d'échantillons. Le magasin souhaite prévoir 
 
 Imaginez deux personnes qui lisent « 18 ». La première compte 18 tee-shirts vendus pendant la semaine ; la seconde croit qu’il reste 18 pièces en réserve le vendredi. Les deux utilisent une unité « pièce », mais l’une mesure une quantité écoulée pendant une durée et l’autre un stock à un instant donné. Si l’on additionne les ventes des semaines 1 et 2, on obtient des ventes sur deux semaines. Additionner les stocks relevés deux vendredis de suite peut compter deux fois la même pièce.
 
-Pour une mesure de matériaux, « 18 g » peut désigner la masse d’une seule éprouvette, la somme de trois éprouvettes ou une masse après conditionnement. Écrivez au-dessus de chaque tableau la phrase « Une ligne représente …, observée à …, en … ». Pour une grandeur calculée, indiquez aussi les opérations. Un échantillon de 20 cm sur 25 cm présente une surface de 500 cm². Un mètre carré contient 10 000 cm² : notre surface vaut 0,05 m². Si sa masse vaut 6 g, son grammage est 6 / 0,05 = 120 g/m². Une seconde éprouvette de 12 g sur 0,10 m² a le même grammage. Comparer les masses seules conduirait à les séparer sur un effet de taille.
+Le symbole g signifie gramme. Le ² dans cm² se lit « carré » et indique une surface. g/m² se lit « grammes par mètre carré ». Pour une mesure de matériaux, « 18 g » peut désigner la masse d’une seule éprouvette, la somme de trois éprouvettes ou une masse après conditionnement. Écrivez au-dessus de chaque tableau la phrase « Une ligne représente …, observée à …, en … ». Pour une grandeur calculée, indiquez aussi les opérations. Un échantillon de 20 cm sur 25 cm présente une surface de 500 cm². Un mètre carré contient 10 000 cm² : notre surface vaut 0,05 m². Si sa masse vaut 6 g, son grammage est 6 / 0,05 = 120 g/m². Une seconde éprouvette de 12 g sur 0,10 m² a le même grammage. Comparer les masses seules conduirait à les séparer sur un effet de taille.
 
 Représentez la sortie attendue avant de choisir la méthode. « Regrouper des observations voisines » produit un ensemble de groupes. « Prévoir les ventes » produit un nombre pour une date qu’on n’a pas encore observée. « Signaler des lots » produit des identifiants à présenter au contrôle. Changer la sortie change aussi la manière de juger l’algorithme.
 
@@ -20,14 +20,14 @@ Un **contrat de données** fixe l'unité d'observation, les unités de mesure, l
 
 ## Trouver deux groupes sans étiquettes
 
-Quand on recherche des ressemblances sans disposer à l'avance de la bonne famille pour chaque étoffe, on parle d'**apprentissage non supervisé**. Voici quatre étoffes, de grammages 120, 140, 220 et 240 g/m². On décide de former deux groupes. Avec une seule mesure, la distance entre deux valeurs est leur écart en valeur absolue. La méthode des **k moyennes** reçoit le nombre de groupes, ici k = 2.
+Quand on recherche des ressemblances sans disposer à l'avance de la bonne famille pour chaque étoffe, on parle d'**apprentissage non supervisé**. Les cartes GRA-01, GRA-02, GRA-03 et GRA-04 portent les quatre grammages 120, 140, 220 et 240 g/m², dans cet ordre. Le préfixe GRA permet de retrouver une carte de grammage. On décide de former deux groupes. Avec une seule mesure, la distance entre deux valeurs est leur écart en valeur absolue. La méthode des **k moyennes** reçoit le nombre de groupes, ici k = 2.
 
 1. Fixez deux centres de départ, 120 et 240.
 2. Affectez chaque échantillon au centre le plus proche. Pour 140, les distances sont 20 et 100 ; il rejoint le premier centre. Pour 220, elles sont 100 et 20 ; il rejoint le second.
 3. Recalculez la moyenne dans chaque groupe. On obtient (120 + 140) / 2 = 130 et (220 + 240) / 2 = 230.
 4. Refaites les affectations avec 130 et 230. Aucun échantillon ne change de groupe. On peut s'arrêter.
 
-Le critère habituel des k moyennes additionne les carrés des distances de chaque point à son centre. Avec les nouveaux centres, cela donne quatre fois 10², soit 400 (g/m²)². Avec les centres initiaux, on avait 0² + 20² + 20² + 0² = 800. Cette baisse décrit une meilleure représentation de ces quatre grammages. Elle ne permet pas de déduire la fibre, le toucher ou la qualité d'un vêtement. Si l'on ajoute un prix en euros ou une largeur en millimètres, il faudra choisir une échelle pour éviter qu'une simple conversion d'unité ne change les groupes.
+Le critère habituel des k moyennes additionne les carrés des distances de chaque point à son centre. Élever une distance au carré revient à la multiplier par elle-même. La distance 10 g/m² donne ainsi 100 (g/m²)². Avec les nouveaux centres, cela donne quatre fois 10², soit 400 (g/m²)². Avec les centres initiaux, on avait 0² + 20² + 20² + 0² = 800. Cette baisse décrit une meilleure représentation de ces quatre grammages. Elle ne permet pas de déduire la fibre, le toucher ou la qualité d'un vêtement. Si l'on ajoute un prix en euros ou une largeur en millimètres, il faudra choisir une échelle pour éviter qu'une simple conversion d'unité ne change les groupes.
 
 ### Faire le premier tour avec des cartes
 
@@ -73,7 +73,7 @@ assert un_tour(mesures, centres) == (groupes, centres)
 
 Pour le TP2, un lot est décrit par deux nombres : l’eau consommée par kg de produit et la quantité de polyester vierge pour 100 kg. Une simple conversion des litres en millilitres multiplie par 1 000 les écarts de la première colonne. Si l’on additionne alors directement les carrés des écarts bruts, la seule écriture de l’unité peut faire basculer le groupe attribué. Pour le jeu de six procédés du TP, on replace chaque grandeur sur une échelle commune de 0 à 1.
 
-Prenons 44 L/kg dans une série dont les valeurs vont de 42 à 76. La position relative vaut (44 − 42) / (76 − 42), soit 2/34 ≈ 0,059. En millilitres par kg, on obtiendrait (44 000 − 42 000) / (76 000 − 42 000) = 2 000/34 000, exactement la même fraction. La plus petite valeur devient 0 et la plus grande 1. Si toutes les valeurs sont identiques, le dénominateur vaut zéro ; cette colonne ne distingue aucune paire de lots dans l’échantillon. Au TP, on fixe alors toutes ses coordonnées à zéro. Une échelle commune ne résout pas la question de l’importance métier de chaque variable. Deux études qui affectent des poids différents à l’eau et à la matière peuvent former des groupes différents.
+Prenons 44 L/kg dans une série dont les valeurs vont de 42 à 76. La position relative vaut (44 − 42) / (76 − 42), soit 2/34 ≈ 0,059. Le signe ≈ se lit « à peu près égal à » : on a arrondi le quotient à trois décimales. En millilitres par kg, on obtiendrait (44 000 − 42 000) / (76 000 − 42 000) = 2 000/34 000, exactement la même fraction. La plus petite valeur devient 0 et la plus grande 1. Si toutes les valeurs sont identiques, le dénominateur vaut zéro ; cette colonne ne distingue aucune paire de lots dans l’échantillon. Au TP, on fixe alors toutes ses coordonnées à zéro. Une échelle commune ne résout pas la question de l’importance métier de chaque variable. Deux études qui affectent des poids différents à l’eau et à la matière peuvent former des groupes différents.
 
 ## Prévoir sans lire la semaine suivante
 
@@ -140,7 +140,7 @@ Supposons que le laboratoire demande de revoir une zone du prototype dès que le
 
 ### Un fil pour analyser la sueur
 
-Un projet de textile de santé pose une autre question. Sur un bandeau tissé, le fil sensible a-t-il reçu assez de liquide pour que le lecteur fournisse une donnée exploitable ? Au tableau, comparez deux lignes de banc : « témoin valide, fil humide, indice 0 » et « témoin valide, fil humide, lecture absente ». La première ligne conserve le zéro reçu. La seconde déclenche une nouvelle acquisition. Ce choix simple prépare la lecture du dossier *Du fil sensible à une décision vérifiable*, où le bandeau côtoie une électrode ECG tricotée. Le scénario du banc emploie de la sueur artificielle.
+Un projet de textile de santé pose une autre question. Sur un bandeau tissé, le fil sensible a-t-il reçu assez de liquide pour que le lecteur fournisse une donnée exploitable ? Au tableau, comparez deux lignes de banc : « témoin valide, fil humide, indice 0 » et « témoin valide, fil humide, lecture absente ». La première ligne conserve le zéro reçu. La seconde déclenche une nouvelle acquisition. Ce choix simple prépare la lecture du dossier *Du fil sensible à une décision vérifiable*, où le bandeau côtoie une électrode tricotée pour recueillir un électrocardiogramme (ECG). Le scénario du banc emploie de la sueur artificielle.
 
 ## Exercices de fin de séance
 

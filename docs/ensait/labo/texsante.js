@@ -11,10 +11,10 @@ const fichesGlucose = {
   G05: {temoin: "ok", zone: "wet", valeur: 0}
 };
 const fichesElectrodes = {
-  E1: {contact: "ok", valeur: 12},
-  E2: {contact: "ko", valeur: 10},
-  E3: {contact: "ok", valeur: null},
-  E4: {contact: "ok", valeur: 14}
+  "ECG-01": {contact: "ok", valeur: 12},
+  "ECG-02": {contact: "ko", valeur: 10},
+  "ECG-03": {contact: "ok", valeur: null},
+  "ECG-04": {contact: "ok", valeur: 14}
 };
 
 function glucose(temoin, zone, valeur) {

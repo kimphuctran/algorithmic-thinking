@@ -6,7 +6,7 @@ Une équipe prépare une manchette de sport avec une bande de tricot conducteur.
 
 Posez quatre cartes sur la table. A représente le tricotage du prototype, B la mise en forme, C l’intégration de la bande et D l’essai sur mannequin. Une flèche désigne un transfert autorisé de l’échantillon. Le dossier de ce prototype donne A → B, B → A, B → C, C → D et D → C. On peut donc passer de A à D. Essayez de ramener le même échantillon de D à A en suivant les flèches. Où vous arrêtez-vous ?
 
-Un **graphe orienté** est un ensemble de points et de flèches. Un **chemin** est une suite de flèches raccordées dans le bon sens. Pour lister les destinations atteignables, placez D dans une pile de cartes à visiter. Prenez la carte du dessus, marquez-la si vous ne l’avez pas encore vue, puis ajoutez ses voisins non marqués. Ici, vous prenez D, puis C. La flèche de C revient à D, déjà marqué. Il n’y a plus de carte à prendre. Cette façon de s’engager sur une branche avant de remonter s’appelle le *parcours en profondeur*, ou DFS.
+Un **graphe orienté** est un ensemble de points et de flèches. Un **chemin** est une suite de flèches raccordées dans le bon sens. Pour lister les destinations atteignables, placez D dans une pile de cartes à visiter. Prenez la carte du dessus, marquez-la si vous ne l’avez pas encore vue, puis ajoutez ses voisins non marqués. Ici, vous prenez D, puis C. La flèche de C revient à D, déjà marqué. Il n’y a plus de carte à prendre. Cette façon de s’engager sur une branche avant de remonter s’appelle le *parcours en profondeur*, ou DFS, de l’anglais *depth-first search*.
 
 | Départ | Ateliers atteignables, départ compris | Ateliers qui peuvent aussi revenir au départ |
 |---|---|---|
@@ -43,7 +43,7 @@ assert "D" in atteignables(voisins, "A")
 
 Passons à la chaîne logistique. Sur une nouvelle carte, A est le stock d’étoffe, B un atelier relais et C le site de montage. Un transport direct A → C prend neuf heures. A → B prend deux heures et B → C trois heures. Les durées de ce modèle incluent toute l’attente annoncée. Il n’existe aucun retour planifié. Le transport direct utilise moins de trajets, mais le relais permet une arrivée en cinq heures.
 
-Pour consulter toutes les origines et destinations, mettez ces durées dans un tableau. Chaque diagonale vaut zéro car rester au point de départ ne demande aucun transfert. Le symbole ∞ signifie « aucun chemin connu ». Pour chaque relais autorisé, essayez de passer par ce relais. Remplacez la valeur de la case seulement si ce détour réduit le total. C’est la règle de Floyd–Warshall.
+Pour consulter toutes les origines et destinations, mettez ces durées dans un tableau. Chaque diagonale vaut zéro car rester au point de départ ne demande aucun transfert. Le symbole ∞ (« infini ») signifie ici « aucun chemin connu ». En Python, la valeur `float("inf")` joue ce rôle. Dans `d[origine][arrivee]`, le premier crochet choisit la ligne de départ et le second la colonne de destination. Pour chaque relais autorisé, essayez de passer par ce relais. Remplacez la valeur de la case seulement si ce détour réduit le total. C’est la règle de Floyd–Warshall.
 
 | Origine → destination | Avant d’autoriser le relais B | En passant par B | Meilleur temps connu |
 |---|---:|---|---:|

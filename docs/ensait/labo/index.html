@@ -7,39 +7,39 @@
 <script defer src="atelier.js"></script>
 </head>
 <body>
-<header class="mast"><div class="mast-inner"><a class="school" style="color:inherit;text-decoration:none" href="../index.html" aria-label="Retour au cours ENSAIT">ENSAIT</a><span class="divider"></span><span>Algorithmique</span><span class="promo">E1 / A1</span></div></header>
+<header class="mast"><div class="mast-inner"><a class="school" style="color:inherit;text-decoration:none" href="../index.html" aria-label="Retour au cours ENSAIT">ENSAIT</a><span class="divider"></span><span>Algorithmique</span><span class="promo">Première année</span></div></header>
 <main>
-<div class="hero"><div><p class="eyebrow">Laboratoire de travaux pratiques</p><h1>Atelier textile</h1><p class="intro">Retrouvez une étoffe, comparez des procédés et préparez une commande à partir des données du cours.</p><p><a href="logique.html">Logique sur éprouvettes</a> · <a href="manchette.html">Studio de la manchette</a> · <a href="texsante.html">Fil sensible au glucose et électrode tricotée</a> · <a href="capsule-indigo.html">Rejouer les décisions du TD</a></p></div><div class="weave" aria-hidden="true"></div></div>
+<div class="hero"><div><p class="eyebrow">Laboratoire de travaux pratiques (TP)</p><h1>Atelier textile</h1><p class="intro">Retrouvez une étoffe, comparez des procédés et préparez une commande à partir des données du cours.</p><p><a href="logique.html">Logique sur éprouvettes</a> · <a href="manchette.html">Studio de la manchette</a> · <a href="texsante.html">Fil sensible au glucose et électrode tricotée</a> · <a href="capsule-indigo.html">Rejouer les décisions du TD (travaux dirigés)</a></p></div><div class="weave" aria-hidden="true"></div></div>
 <nav class="switch" aria-label="Travaux pratiques" role="tablist">
 <button role="tab" id="tnuancier" aria-controls="nuancier" aria-selected="true">TP1 <b>Nuancier</b></button>
 <button role="tab" id="tprocedes" aria-controls="procedes" aria-selected="false" tabindex="-1">TP2 <b>Procédés</b></button>
 <button role="tab" id="tcommande" aria-controls="commande" aria-selected="false" tabindex="-1">TP3 <b>Commande</b></button>
 </nav>
 <section id="nuancier" class="module" role="tabpanel" aria-labelledby="tnuancier">
-<div class="section-title"><h2>Retrouver une référence</h2><p>Une fiche consultée compte pour une lecture. Prédisez le nombre de lectures avant de lancer les deux recherches.</p></div>
+<div class="section-title"><h2>Retrouver une référence</h2><p>Une référence, comme 147, identifie un article. Un indice indique la position de sa fiche, en partant de 0. Une fiche consultée compte pour une lecture. Prédisez le nombre de lectures avant de lancer les deux recherches.</p></div>
 <form id="searchform" class="controls"><div><label for="cible">Référence recherchée</label><input id="cible" type="number" step="1" value="147" required></div><button class="primary">Rechercher</button></form>
 <h3>Le nuancier de l’atelier</h3><div id="catalogue" class="swatches"></div>
 <div class="answer" id="sresult" aria-live="polite"></div><div class="traces" id="straces"></div>
 <p class="hint">À essayer : 104 (première fiche), 168 (dernière fiche), puis 146 (référence absente).</p>
-<p class="resources"><a href="data/references.csv" download>Données CSV</a><a href="notebooks/TP1_Nuancier_Etudiant.ipynb" download>Carnet étudiant</a><a href="notebooks/TP1_Nuancier_Corrige.ipynb" download>Carnet corrigé</a></p>
+<p class="resources"><a href="data/references.csv" download>Tableau de données (CSV)</a><a href="notebooks/TP1_Nuancier_Etudiant.ipynb" download>Carnet étudiant</a><a href="notebooks/TP1_Nuancier_Corrige.ipynb" download>Carnet corrigé</a></p>
 </section>
 <section id="procedes" class="module" role="tabpanel" aria-labelledby="tprocedes" hidden>
-<div class="section-title"><h2>Rapprocher des procédés</h2><p>Choisissez deux lots de départ. Le calcul met chaque indicateur entre 0 et 1, répartit les lots, puis déplace chaque centre vers la moyenne de son groupe.</p></div>
+<div class="section-title"><h2>Rapprocher des procédés</h2><p>Une lettre de A à F identifie un lot. L/kg signifie litres d’eau par kilogramme de textile, et kg/100 kg indique les kilogrammes de polyester vierge pour 100 kg de textile. Choisissez deux lots de départ. Le calcul met chaque indicateur entre 0 et 1, répartit les lots, puis déplace chaque centre vers la moyenne de son groupe.</p></div>
 <form id="clusterform" class="controls"><div><label for="seed1">Centre de départ 1</label><select id="seed1"></select></div><div><label for="seed2">Centre de départ 2</label><select id="seed2"></select></div><button class="primary">Former les groupes</button></form>
 <p id="cerror" class="error" role="alert"></p>
 <div class="stage-head"><h3 id="ctitle">Affectation des lots</h3><div class="stepper"><button id="prev" aria-label="Afficher le tour précédent">← Précédent</button><button id="next" aria-label="Afficher le tour suivant">Suivant →</button></div></div>
 <p id="cstate" class="answer" aria-live="polite"></p>
 <div class="plot-row"><figure><canvas id="scatter" width="520" height="340" role="img" aria-label="Nuage de points des lots. Les coordonnées et les groupes sont donnés dans le tableau adjacent."></canvas><figcaption>Chaque lettre désigne un lot. Les croix indiquent les centres recalculés, en unités d’origine.</figcaption></figure><div id="ctable" class="scroll"></div></div>
 <p class="hint">À essayer : partez des lots A et B et suivez le lot C au fil des tours.</p>
-<p class="resources"><a href="data/procedes.csv" download>Données CSV</a><a href="notebooks/TP2_Procedes_Etudiant.ipynb" download>Carnet étudiant</a><a href="notebooks/TP2_Procedes_Corrige.ipynb" download>Carnet corrigé</a></p>
+<p class="resources"><a href="data/procedes.csv" download>Tableau de données (CSV)</a><a href="notebooks/TP2_Procedes_Etudiant.ipynb" download>Carnet étudiant</a><a href="notebooks/TP2_Procedes_Corrige.ipynb" download>Carnet corrigé</a></p>
 </section>
 <section id="commande" class="module" role="tabpanel" aria-labelledby="tcommande" hidden>
-<div class="section-title"><h2>Préparer le réassort</h2><p>Comparez les deux prévisions sur les semaines 5 à 8. Appliquez la meilleure à la semaine 9, puis calculez le nombre de colis nécessaires.</p></div>
+<div class="section-title"><h2>Préparer le réassort</h2><p>S5 désigne la semaine 5. MAE signifie « erreur absolue moyenne » : des écarts de −2 et +4 pièces donnent (2 + 4) / 2 = 3 pièces. Comparez les deux prévisions sur les semaines 5 à 8. Appliquez la meilleure à la semaine 9, puis calculez le nombre de colis nécessaires.</p></div>
 <form id="orderform" class="controls"><div><label for="win">Fenêtre de la moyenne</label><select id="win"><option value="2">2 semaines</option><option value="3" selected>3 semaines</option><option value="4">4 semaines</option></select></div><div><label for="stock">Stock (pièces)</label><input id="stock" type="number" min="0" step="1" value="10" required></div><div><label for="reserve">Réserve (pièces)</label><input id="reserve" type="number" min="0" step="1" value="2" required></div><button class="primary">Calculer la commande</button></form>
 <div class="stage-head"><h3>Ventes hebdomadaires</h3></div><div class="sale-bars" id="sales" aria-label="Ventes observées sur huit semaines"></div>
 <p id="oresult" class="answer" aria-live="polite"></p><div class="scroll" id="otable"></div><p id="omethod"></p>
 <p class="hint">À essayer : gardez le stock à 10 et passez à deux semaines. Quel arrondi déclenche un colis de plus ?</p>
-<p class="resources"><a href="data/ventes.csv" download>Données CSV</a><a href="notebooks/TP3_Commande_Etudiant.ipynb" download>Carnet étudiant</a><a href="notebooks/TP3_Commande_Corrige.ipynb" download>Carnet corrigé</a></p>
+<p class="resources"><a href="data/ventes.csv" download>Tableau de données (CSV)</a><a href="notebooks/TP3_Commande_Etudiant.ipynb" download>Carnet étudiant</a><a href="notebooks/TP3_Commande_Corrige.ipynb" download>Carnet corrigé</a></p>
 </section>
 </main><footer><div>Kim Phuc Tran · ENSAIT – Université de Lille</div><div>Données pédagogiques fictives</div></footer>
 </body></html>

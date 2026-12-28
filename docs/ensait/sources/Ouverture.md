@@ -2,11 +2,24 @@
 
 Vous concevez une manchette de sport en maille, destinée à une petite série. Avant de choisir le fil, les mesures et la date de livraison, trois personnes vous posent trois questions différentes. La responsable matière veut savoir si le tricot conserve la largeur prévue. La responsable du prototype instrumenté demande si une mesure absente vient d’un mauvais contact. L’équipe approvisionnement veut savoir combien de pièces elle peut promettre vendredi. Dans les trois cas, une réponse utile commence par une règle que quelqu’un d’autre peut suivre et vérifier.
 
-Ce cours d’**algorithmique** s’adresse aux élèves ingénieurs textile de première année, en formation initiale E1 et en apprentissage A1. On commence avec un crayon. Savoir programmer, manipuler des formules ou connaître les textiles connectés à l’avance ne fait pas partie des prérequis. Un « lot » est une quantité de matière suivie sous une référence. La « laize » est la largeur d’une étoffe. Les nombres et les seuils employés dans les exercices sont des données de travail fictives.
+Ce cours d’**algorithmique** s’adresse aux **étudiants de première année de l’ENSAIT**. On commence avec un crayon. Savoir programmer, manipuler des formules ou connaître les textiles connectés à l’avance ne fait pas partie des prérequis. Un « lot » est une quantité de matière suivie sous une référence. La « laize » est la largeur d’une étoffe. Les nombres et les seuils employés dans les exercices sont des données de travail fictives.
 
 Une même habitude traverse les huit séances. Formulez la décision en une phrase, choisissez une entrée et son unité, anticipez le résultat à la main, puis cherchez un cas qui pourrait faire échouer votre règle. Écrivez ensuite un pseudo-code lisible par vos camarades. Python est la langue choisie ici pour exécuter et tester les instructions. C’est la méthode de conception que vous pourrez emporter dans un autre langage ou dans un autre atelier.
 
+Les **cours magistraux (CM)** servent à découvrir et à tracer une méthode. Le **travail dirigé (TD)** est une séance guidée sur papier. Les **travaux pratiques (TP)** se déroulent sur ordinateur. Quatre CM d’une heure donnent 4 h, le TD dure 2 h d’affilée et les trois TP de trois heures donnent 9 h. Au total, 4 + 2 + 9 = 15 heures. Dans « TP2 », le chiffre indique le deuxième TP.
+
 Pour retrouver la démarche dans le livre de Kim Phuc Tran, lisez d’abord les sections 3.6 et 4.1. La première demande de dire ce que la procédure doit garantir. La seconde montre à quelle condition on peut écarter la moitié d’une recherche. Dans le TD, ces deux idées servent successivement à choisir un rouleau bien identifié puis à chercher une longueur dans un index trié. La référence bibliographique complète figure en fin de polycopié.
+
+## Lire une règle d’atelier sur le papier et à l’écran
+
+| Sur la feuille | À lire ainsi | Dans la commande de coupe |
+|---|---|---|
+| 3,00 m = 300 cm | m signifie mètre, cm centimètre. Chaque mètre contient 100 cm. | 3,00 est un seul nombre. En Python, la même valeur décimale s’écrit `3.00`. |
+| Longueur ≥ 300 cm | Longueur supérieure **ou égale** à 300 cm. | Une pièce de 300 cm passe le test. En Python, on écrit `longueur >= 300`. |
+| Meilleur ← R03 | Retenir désormais la référence R03. La flèche va de la valeur vers la mémoire nommée « meilleur ». | Dans `meilleur = "R03"`, les guillemets entourent un texte. `meilleur == "R03"` vérifie ensuite qu’on a gardé ce texte. |
+| 1/4 = 25 % | Une pièce sur quatre, soit vingt-cinq sur cent. | Si un seul des quatre défauts confirmés a été contrôlé à temps, la proportion vaut 25 %. |
+
+Dans les tableaux à remplir, « … » vous invite à prévoir une réponse. Dans une fiche de mesure, « absente » signale au contraire que la mesure manque. Pour déchiffrer un signe pendant un exercice, consultez le glossaire dans les repères de fin de cours ou la [fiche des symboles](https://kimphuctran.github.io/algorithmic-thinking/ensait/supports/Fiche_des_symboles.pdf).
 
 ## Trois façons de lire ce polycopié
 
@@ -59,6 +72,6 @@ print(total)
 
 Cachez la dernière ligne. Après 150, le compteur reste à 0. Après 320, il passe à 1. Après 290, il reste à 1. Le programme affiche donc **1 pièce assez longue**. Si vous attendiez 760 cm, vous avez calculé la somme des longueurs : c'est une autre question. Refaites le calcul avec une liste vide, puis avec une pièce de 300 cm.
 
-**E1 et A1.** Les objectifs, les séances et le barème sont communs. En formation initiale, une première trace peut partir du stock fictif du polycopié. En alternance, on peut décrire le même geste dans l'organisation de son atelier avec des références et des valeurs fictives. Pour comparer les résultats en classe, les deux promotions exécutent d'abord les jeux d'essai fournis.
+Pour comparer vos traces en classe, commencez avec les mêmes jeux d’essai. Vous pouvez ensuite transposer un exemple à une matière, à un prototype ou à un atelier que vous connaissez, en choisissant des valeurs fictives.
 
 Pour un projet de textile de santé, passez du CM3 au dossier **Du fil sensible à une décision vérifiable**. Vous y trouverez un fil de mesure du glucose sudoral, une électrode tricotée et un audit d’inspection de mailles issu de la démarche TEX-KNOW. Les ateliers se manipulent dans le navigateur, y compris dans le dossier hors ligne.
