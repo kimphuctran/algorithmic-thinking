@@ -1,9 +1,21 @@
 <!doctype html>
-<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#f6f3eb"><title>Atelier de conception · Algorithmique · ENSAIT</title><link rel="stylesheet" href="conception.css"><script defer src="conception.js"></script></head>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#f6f3eb"><title>Atelier de conception · Algorithmique · ENSAIT</title><link rel="stylesheet" href="conception.css"><script defer src="conception.js"></script>
+<style>
+.lab-brief{box-sizing:border-box;min-width:0;max-width:100%;margin:1rem 0;padding:.75rem 1rem;border-inline-start:4px solid #177269;border-radius:0 .45rem .45rem 0;background:#edf7f4;color:#163d3b;font:normal .95rem/1.48 system-ui,sans-serif;text-align:start;overflow-wrap:anywhere;letter-spacing:normal;text-transform:none;grid-column:1/-1}
+.lab-brief .lab-step+.lab-step{margin-top:.28rem}
+.lab-brief .lab-label{font-weight:700;color:#125b53;margin-inline-end:.42em}
+.lab-brief[hidden],html:not(:lang(en)) .lab-brief [lang=en],html:not(:lang(fr)) .lab-brief [lang=fr],html:not(:lang(nl)) .lab-brief [lang=nl],html:not(:lang(vi)) .lab-brief [lang=vi]{display:none}
+@media(max-width:540px){.lab-brief{padding:.65rem .75rem;margin:.75rem 0}}
+</style>
+</head>
 <body><a class="skip" href="#principal">Aller à l’expérience</a>
 <header><nav aria-label="Navigation du cours"><a href="../index.html"><strong>ENSAIT</strong> <span> / Algorithmique</span></a><a href="index.html">Laboratoire des TP</a></nav></header>
 <main id="principal"><div class="hero"><p class="eyebrow">Cours magistral · Première année · Essai matière</p><h1>Quel jersey faut-il contrôler&nbsp;?</h1><p>Le jersey change de longueur au lavage. L’atelier mesure rapidement le retrait de chaque lot, puis décide quels lots envoyer à un contrôle. Comparez la règle de l’équipe avec un seuil choisi à partir d’essais antérieurs.</p></div>
 <noscript><p>Activez JavaScript dans votre navigateur pour faire varier les paramètres de l’atelier.</p></noscript>
+
+<div class="lab-brief">
+<div lang="fr"><div class="lab-step"><span class="lab-label">Objectif</span>Choisir les lots de jersey à contrôler avec une capacité limitée.</div><div class="lab-step"><span class="lab-label">À essayer</span>Fixez un seuil sur les six lots, puis testez les deux règles sur les cinq nouveaux lots. Augmentez le coût d’un défaut manqué.</div><div class="lab-step"><span class="lab-label">Enjeu</span>La règle qui minimise le nombre d’erreurs peut coûter plus cher ou dépasser la capacité de contrôle.</div></div>
+</div>
 <section aria-labelledby="regle"><h2 id="regle">Lire le résultat d’un essai</h2><p><var>x</var> est le retrait rapide, exprimé en pourcentage (%). Si une bande de 100 centimètres (cm) ne mesure plus que 97 cm, son retrait est (100 − 97) / 100 × 100 = 3 %. L’essai de référence, indépendant de cette mesure rapide, donne la réponse connue&nbsp;: <strong>1</strong> pour un défaut et <strong>0</strong> pour un lot conforme. Les données de cet atelier sont fictives.</p><div class="rule"><b>Règle métier</b><span>Signaler si <var>x</var> ≥ 4 %. Le signe ≥ se lit « supérieur ou égal à ». Un lot signalé doit être contrôlé.</span></div></section>
 <section aria-labelledby="apprendre"><p class="eyebrow">Apprentissage · 6 lots</p><h2 id="apprendre">Essayer un seuil, puis le choisir</h2><p>Identifiants T01 à T06&nbsp;: un T repère un lot du tableau d’apprentissage. Choisissez un seuil entier de 1 à 7 %. Prévoyez les lots qui seront signalés, puis cherchez un seuil qui donne le moins d’erreurs.</p><div class="control"><label for="seuil">Seuil à essayer</label><select id="seuil"><option value="1">1 %</option><option value="2">2 %</option><option value="3">3 %</option><option value="4" selected>4 %</option><option value="5">5 %</option><option value="6">6 %</option><option value="7">7 %</option></select></div>
 <div class="table-wrap" tabindex="0" role="region" aria-label="Lots d’apprentissage"><table><caption>Un contrôle est proposé dès que le retrait atteint le seuil choisi.</caption><thead><tr><th>Lot</th><th>Retrait <var>x</var></th><th>Référence</th><th>Décision</th><th>Comparaison</th></tr></thead><tbody id="train-lots"></tbody></table></div><p id="train-score" class="result" aria-live="polite"></p>

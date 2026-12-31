@@ -8,6 +8,14 @@
   <meta name="description" content="Cours d’algorithmique de Kim Phuc Tran pour les étudiants de première année de l’ENSAIT. Logique, conception sur papier et mise en œuvre en Python.">
   <link rel="stylesheet" href="cours.css">
   <script src="armure.js" defer></script>
+
+<style>
+.lab-brief{box-sizing:border-box;min-width:0;max-width:100%;margin:1rem 0;padding:.75rem 1rem;border-inline-start:4px solid #177269;border-radius:0 .45rem .45rem 0;background:#edf7f4;color:#163d3b;font:normal .95rem/1.48 system-ui,sans-serif;text-align:start;overflow-wrap:anywhere;letter-spacing:normal;text-transform:none;grid-column:1/-1}
+.lab-brief .lab-step+.lab-step{margin-top:.28rem}
+.lab-brief .lab-label{font-weight:700;color:#125b53;margin-inline-end:.42em}
+.lab-brief[hidden],html:not(:lang(en)) .lab-brief [lang=en],html:not(:lang(fr)) .lab-brief [lang=fr],html:not(:lang(nl)) .lab-brief [lang=nl],html:not(:lang(vi)) .lab-brief [lang=vi]{display:none}
+@media(max-width:540px){.lab-brief{padding:.65rem .75rem;margin:.75rem 0}}
+</style>
 </head>
 <body>
   <a class="skip" href="#supports">Accéder aux supports</a>
@@ -28,7 +36,11 @@
       <figure class="swatch">
         <figcaption class="sample-head"><span>Échantillon d’armure</span><strong id="armure-name">Sergé 2/2</strong></figcaption>
         <div class="swatch-bed" aria-hidden="true"><div class="weave" id="weave"></div></div>
-        <div class="sample-foot">
+        
+<div class="lab-brief">
+<div lang="fr"><div class="lab-step"><span class="lab-label">Objectif</span>Décrire une armure par une règle répétée.</div><div class="lab-step"><span class="lab-label">À essayer</span>Passez du sergé à la toile. Suivez un fil sur deux rangs et prédisez le troisième.</div><div class="lab-step"><span class="lab-label">Enjeu</span>La répétition et le décalage suffisent à programmer le motif sans décrire chaque croisement.</div></div>
+</div>
+<div class="sample-foot">
           <div class="mode" aria-label="Armure à afficher" role="group"><button type="button" data-weave="serge" aria-pressed="true">Sergé</button><button type="button" data-weave="toile" aria-pressed="false">Toile</button></div>
           <p id="armure-detail" aria-live="polite">La chaîne passe sur deux fils de trame, puis sous deux. Le motif se décale d’un fil à chaque rang.</p>
         </div>

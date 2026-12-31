@@ -27,7 +27,14 @@
       </div>
     </div>
     <p class="audit-lead">Work out the answer using the sample records. Then uncover a classmate’s fictional proposal and try to find a counterexample.</p>
-    <div class="audit-sheet">
+    
+<div class="lab-brief">
+<div lang="en"><div class="lab-step"><span class="lab-label">Goal</span>Find the first point where a proposal violates a rule.</div><div class="lab-step"><span class="lab-label">Try it</span>Write a prediction before revealing the proposal. Test one boundary case.</div><div class="lab-step"><span class="lab-label">Why it matters</span>A single counterexample can justify pausing a decision and asking for review.</div></div>
+<div lang="fr"><div class="lab-step"><span class="lab-label">Objectif</span>Repérer la première étape où une proposition enfreint une règle.</div><div class="lab-step"><span class="lab-label">À essayer</span>Écrivez votre prédiction avant de dévoiler la proposition. Testez un cas limite.</div><div class="lab-step"><span class="lab-label">Enjeu</span>Un seul contre-exemple peut justifier de suspendre la décision pour réexamen.</div></div>
+<div lang="nl"><div class="lab-step"><span class="lab-label">Doel</span>Zoek de eerste stap waarop een voorstel een regel schendt.</div><div class="lab-step"><span class="lab-label">Probeer het</span>Noteer je voorspelling vóór je het voorstel bekijkt. Test één grensgeval.</div><div class="lab-step"><span class="lab-label">Waarom dit telt</span>Eén tegenvoorbeeld kan volstaan om de beslissing uit te stellen en een beoordeling te vragen.</div></div>
+<div lang="vi"><div class="lab-step"><span class="lab-label">Mục tiêu</span>Tìm bước đầu tiên khiến đề xuất vi phạm quy tắc.</div><div class="lab-step"><span class="lab-label">Thử làm</span>Ghi dự đoán trước khi mở đề xuất. Kiểm tra một trường hợp biên.</div><div class="lab-step"><span class="lab-label">Ý nghĩa</span>Một phản ví dụ có thể là căn cứ để tạm dừng quyết định và yêu cầu xem xét lại.</div></div>
+</div>
+<div class="audit-sheet">
       <div class="audit-problem">
         <p class="audit-eyebrow" id="audit-count"></p>
         <h3 id="audit-title" aria-live="polite"></h3>

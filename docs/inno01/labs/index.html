@@ -5,7 +5,15 @@
   <meta name="theme-color" content="#153d3b">
   <title>Practice studio · INNO01 Textile and Fashion Innovation</title>
   <link rel="stylesheet" href="studio.css">
-  <script defer src="models.js"></script><script defer src="briefs.js"></script><script defer src="studio.js"></script>
+  <script defer src="models.js"></script><script defer src="briefs.js"></script><script defer src="studio.js?v=lab-guide-1"></script>
+
+<style>
+.lab-brief{box-sizing:border-box;min-width:0;max-width:100%;margin:1rem 0;padding:.75rem 1rem;border-inline-start:4px solid #177269;border-radius:0 .45rem .45rem 0;background:#edf7f4;color:#163d3b;font:normal .95rem/1.48 system-ui,sans-serif;text-align:start;overflow-wrap:anywhere;letter-spacing:normal;text-transform:none;grid-column:1/-1}
+.lab-brief .lab-step+.lab-step{margin-top:.28rem}
+.lab-brief .lab-label{font-weight:700;color:#125b53;margin-inline-end:.42em}
+.lab-brief[hidden],html:not(:lang(en)) .lab-brief [lang=en],html:not(:lang(fr)) .lab-brief [lang=fr],html:not(:lang(nl)) .lab-brief [lang=nl],html:not(:lang(vi)) .lab-brief [lang=vi]{display:none}
+@media(max-width:540px){.lab-brief{padding:.65rem .75rem;margin:.75rem 0}}
+</style>
 </head>
 <body>
   <a class="skip" href="#workspace" id="skip">Skip to experiment</a>
@@ -18,7 +26,35 @@
     <nav id="nav" aria-label="Experiments"></nav>
     <article id="workspace" tabindex="-1">
       <header class="labheader"><div><p class="kicker" id="lab-kicker"></p><h2 id="lab-title"></h2></div><p id="scenario"></p></header>
-      <div class="labgrid">
+      
+<div class="lab-brief" data-topic="product">
+<div lang="en"><div class="lab-step"><span class="lab-label">Goal</span>Evaluate whether a vest meets both cost and material recovery targets.</div><div class="lab-step"><span class="lab-label">Try it</span>Hold cutting efficiency fixed and compare two revisions. Then increase efficiency for one revision.</div><div class="lab-step"><span class="lab-label">Why it matters</span>Better nesting can reduce scrap while leaving the material composition unchanged.</div></div>
+<div lang="fr"><div class="lab-step"><span class="lab-label">Objectif</span>Vérifier si un gilet respecte les objectifs de coût et de valorisation matière.</div><div class="lab-step"><span class="lab-label">À essayer</span>À efficacité de placement constante, comparez deux versions. Améliorez ensuite le placement pour une seule version.</div><div class="lab-step"><span class="lab-label">Enjeu</span>Un meilleur placement réduit les chutes sans modifier la composition du gilet.</div></div>
+<div lang="nl"><div class="lab-step"><span class="lab-label">Doel</span>Toets of een vest aan de kosten- en recyclingdoelen voldoet.</div><div class="lab-step"><span class="lab-label">Probeer het</span>Vergelijk twee versies bij dezelfde markerbenutting. Verhoog daarna de benutting voor één versie.</div><div class="lab-step"><span class="lab-label">Waarom dit telt</span>Een betere indeling kan het snijverlies beperken zonder de samenstelling van het vest te veranderen.</div></div>
+<div lang="vi"><div class="lab-step"><span class="lab-label">Mục tiêu</span>Đánh giá đồng thời chi phí và khả năng thu hồi vật liệu của áo gile.</div><div class="lab-step"><span class="lab-label">Thử làm</span>So sánh hai phiên bản với cùng hiệu suất giác sơ đồ. Sau đó tăng hiệu suất cho một phiên bản.</div><div class="lab-step"><span class="lab-label">Ý nghĩa</span>Giác sơ đồ hiệu quả hơn có thể giảm phế liệu mà thành phần vật liệu của áo vẫn giữ nguyên.</div></div>
+</div>
+
+<div class="lab-brief" data-topic="signal" hidden>
+<div lang="en"><div class="lab-step"><span class="lab-label">Goal</span>Estimate fabric strain while retaining rapid changes.</div><div class="lab-step"><span class="lab-label">Try it</span>Compare windows of 3 and 7 samples near 32 s. Check error and coverage.</div><div class="lab-step"><span class="lab-label">Why it matters</span>A smoother trace can lag behind a real movement.</div></div>
+<div lang="fr"><div class="lab-step"><span class="lab-label">Objectif</span>Estimer l’allongement en préservant les variations rapides.</div><div class="lab-step"><span class="lab-label">À essayer</span>Comparez les fenêtres de 3 et 7 mesures vers 32 s. Relevez l’erreur et la couverture.</div><div class="lab-step"><span class="lab-label">Enjeu</span>Une courbe plus lisse peut masquer le début d’un mouvement.</div></div>
+<div lang="nl"><div class="lab-step"><span class="lab-label">Doel</span>Schat de rek zonder snelle veranderingen te missen.</div><div class="lab-step"><span class="lab-label">Probeer het</span>Vergelijk vensters van 3 en 7 metingen rond 32 s. Controleer de fout en de dekking.</div><div class="lab-step"><span class="lab-label">Waarom dit telt</span>Een gladdere curve kan achterlopen op de beweging.</div></div>
+<div lang="vi"><div class="lab-step"><span class="lab-label">Mục tiêu</span>Ước lượng độ giãn mà vẫn theo kịp biến đổi nhanh.</div><div class="lab-step"><span class="lab-label">Thử làm</span>So sánh cửa sổ 3 và 7 mẫu quanh giây thứ 32. Đọc sai số và độ phủ.</div><div class="lab-step"><span class="lab-label">Ý nghĩa</span>Đường cong mượt hơn có thể phản ánh chuyển động chậm hơn thực tế.</div></div>
+</div>
+
+<div class="lab-brief" data-topic="inspection" hidden>
+<div lang="en"><div class="lab-step"><span class="lab-label">Goal</span>Select a threshold within the inspection team’s capacity.</div><div class="lab-step"><span class="lab-label">Try it</span>Lower the threshold from 0.70 to 0.60 and count missed defects and flagged swatches.</div><div class="lab-step"><span class="lab-label">Why it matters</span>Catching more defects can increase the manual workload beyond capacity.</div></div>
+<div lang="fr"><div class="lab-step"><span class="lab-label">Objectif</span>Choisir un seuil compatible avec la capacité du contrôle manuel.</div><div class="lab-step"><span class="lab-label">À essayer</span>Abaissez le seuil de 0,70 à 0,60. Comptez les défauts manqués et les échantillons signalés.</div><div class="lab-step"><span class="lab-label">Enjeu</span>Repérer plus de défauts peut dépasser la capacité de l’équipe.</div></div>
+<div lang="nl"><div class="lab-step"><span class="lab-label">Doel</span>Kies een drempel die past bij de inspectiecapaciteit.</div><div class="lab-step"><span class="lab-label">Probeer het</span>Verlaag de drempel van 0,70 naar 0,60. Tel gemiste defecten en gemarkeerde stalen.</div><div class="lab-step"><span class="lab-label">Waarom dit telt</span>Meer defecten vinden kan het inspectieteam overbelasten.</div></div>
+<div lang="vi"><div class="lab-step"><span class="lab-label">Mục tiêu</span>Chọn ngưỡng phù hợp với năng lực kiểm tra thủ công.</div><div class="lab-step"><span class="lab-label">Thử làm</span>Hạ ngưỡng từ 0,70 xuống 0,60. Đếm lỗi bỏ sót và số mẫu cần kiểm tra.</div><div class="lab-step"><span class="lab-label">Ý nghĩa</span>Phát hiện thêm lỗi có thể khiến khối lượng kiểm tra vượt năng lực của nhóm.</div></div>
+</div>
+
+<div class="lab-brief" data-topic="forecast" hidden>
+<div lang="en"><div class="lab-step"><span class="lab-label">Goal</span>Choose a weekly order under unequal shortage and excess costs.</div><div class="lab-step"><span class="lab-label">Try it</span>Keep the forecast method fixed and increase the buffer. Compare validation cost before opening the test weeks.</div><div class="lab-step"><span class="lab-label">Why it matters</span>The forecast stays the same while the cost of the order changes.</div></div>
+<div lang="fr"><div class="lab-step"><span class="lab-label">Objectif</span>Fixer la commande hebdomadaire quand rupture et excédent ont des coûts différents.</div><div class="lab-step"><span class="lab-label">À essayer</span>Gardez la méthode et augmentez la réserve. Comparez le coût en validation avant d’ouvrir les semaines de test.</div><div class="lab-step"><span class="lab-label">Enjeu</span>La prévision reste identique alors que le coût de la commande change.</div></div>
+<div lang="nl"><div class="lab-step"><span class="lab-label">Doel</span>Bepaal de weekbestelling bij ongelijke kosten van tekorten en overschotten.</div><div class="lab-step"><span class="lab-label">Probeer het</span>Houd de methode vast en vergroot de buffer. Vergelijk de validatiekosten vóór je de testweken bekijkt.</div><div class="lab-step"><span class="lab-label">Waarom dit telt</span>De voorspelling blijft gelijk terwijl de kosten van de bestelling veranderen.</div></div>
+<div lang="vi"><div class="lab-step"><span class="lab-label">Mục tiêu</span>Chọn lượng đặt hằng tuần khi chi phí thiếu và dư hàng khác nhau.</div><div class="lab-step"><span class="lab-label">Thử làm</span>Giữ nguyên phương pháp dự báo và tăng lượng dự phòng. So sánh chi phí trên tập xác thực trước khi mở các tuần kiểm tra.</div><div class="lab-step"><span class="lab-label">Ý nghĩa</span>Dự báo giữ nguyên nhưng chi phí phát sinh từ quyết định đặt hàng thay đổi.</div></div>
+</div>
+<div class="labgrid">
         <aside class="controlblock"><h3 id="settings-title"></h3><div id="controls"></div><button id="reset" class="reset" type="button"></button></aside>
         <section class="display" aria-labelledby="chart-title"><div class="charthead"><h3 id="chart-title"></h3><span id="chart-meta"></span></div><div id="figure"></div><div id="metrics"></div></section>
       </div>

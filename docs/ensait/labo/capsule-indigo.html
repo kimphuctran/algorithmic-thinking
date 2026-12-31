@@ -1,18 +1,38 @@
 <!doctype html>
 <html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Capsule Indigo · TD d’algorithmique · ENSAIT</title><link rel="stylesheet" href="capsule-indigo.css"><script defer src="capsule-indigo.js"></script></head>
+<title>Capsule Indigo · TD d’algorithmique · ENSAIT</title><link rel="stylesheet" href="capsule-indigo.css"><script defer src="capsule-indigo.js"></script>
+<style>
+.lab-brief{box-sizing:border-box;min-width:0;max-width:100%;margin:1rem 0;padding:.75rem 1rem;border-inline-start:4px solid #177269;border-radius:0 .45rem .45rem 0;background:#edf7f4;color:#163d3b;font:normal .95rem/1.48 system-ui,sans-serif;text-align:start;overflow-wrap:anywhere;letter-spacing:normal;text-transform:none;grid-column:1/-1}
+.lab-brief .lab-step+.lab-step{margin-top:.28rem}
+.lab-brief .lab-label{font-weight:700;color:#125b53;margin-inline-end:.42em}
+.lab-brief[hidden],html:not(:lang(en)) .lab-brief [lang=en],html:not(:lang(fr)) .lab-brief [lang=fr],html:not(:lang(nl)) .lab-brief [lang=nl],html:not(:lang(vi)) .lab-brief [lang=vi]{display:none}
+@media(max-width:540px){.lab-brief{padding:.65rem .75rem;margin:.75rem 0}}
+</style>
+</head>
 <body><header><nav><a href="../index.html">ENSAIT <span>/ Algorithmique</span></a><a href="../supports/TD_ENSAIT_Premiere_annee.pdf">Énoncé du TD ↗</a></nav></header>
 <main><div class="intro"><p class="rubrique">Travaux dirigés (TD) · 2 heures · Première année de l’ENSAIT</p><h1>Capsule Indigo</h1><p>Le bon de coupe est prêt. Quels rouleaux pouvez-vous réserver, quels colis ouvrir avant le départ et quelle consigne imprimer ? Notez votre décision sur papier, puis vérifiez-la ici.</p></div>
 <nav class="stations" aria-label="Choisir le poste"><a href="#coupe">Bon de coupe</a><a href="#quai">Quai à 14 h</a><a href="#fiche">Étiquette J8</a></nav>
+
+<div class="lab-brief">
+<div lang="fr"><div class="lab-step"><span class="lab-label">Objectif</span>Choisir une longueur continue sans gaspiller de matière.</div><div class="lab-step"><span class="lab-label">À essayer</span>Modifiez le statut du rouleau et vérifiez votre réservation à besoin constant.</div><div class="lab-step"><span class="lab-label">Enjeu</span>Le rouleau le plus court ne convient que si le contrôle l’autorise et si la coupe tient en une pièce.</div></div>
+</div>
 <section id="coupe"><div class="chapeau"><p class="rubrique">Magasin · choix de matière</p><h2>Quel rouleau réserver ?</h2><p>R04 est l’identifiant d’un rouleau. « OK » signifie que le contrôle l’a admis. Il faut une longueur continue d’indigo. Parmi les rouleaux admis, choisissez le plus court qui suffit. À longueur égale, retenez la première référence par ordre alphabétique.</p></div>
 <div class="outils"><label>Longueur demandée en centimètres (cm)<select id="besoin"><option>290</option><option selected>300</option><option>315</option><option>320</option><option>321</option></select></label><label>Statut de R02<select id="statut"><option value="attente">En attente</option><option value="OK">Admis</option></select></label><label>Ma réservation<select id="choix"><option value="">Choisir…</option><option>R04</option><option>R02</option><option>R06</option><option>R03</option><option>R07</option><option value="aucun">Aucun rouleau</option></select></label></div>
 <table><caption>Stock libre avant la coupe</caption><thead><tr><th>Réf.</th><th>Teinte</th><th>Libre (cm)</th><th>Contrôle</th><th>Meilleur à ce stade</th></tr></thead><tbody id="stock"></tbody></table>
 <button type="button" id="voir-coupe">Vérifier ma réservation</button><div class="retour" id="retour-coupe" aria-live="polite"></div></section>
+
+<div class="lab-brief">
+<div lang="fr"><div class="lab-step"><span class="lab-label">Objectif</span>Justifier une priorité avec les seules informations disponibles à 14 h.</div><div class="lab-step"><span class="lab-label">À essayer</span>Fixez le nombre de places, figez votre choix et ouvrez ensuite l’audit.</div><div class="lab-step"><span class="lab-label">Enjeu</span>Le résultat après le départ sert à évaluer la règle. Il était inconnu au moment du choix.</div></div>
+</div>
 <section id="quai"><div class="chapeau"><p class="rubrique">Expédition · contrôle des colis</p><h2>Qui passe avant le camion ?</h2><p>À 14 heures, les scores sont disponibles. C1 désigne le premier colis du tableau. Un score de 0,60 suffit pour entrer dans la file. Les scores égaux suivent l’ordre des fiches. Le quai annonce combien de places il reste. Après l’audit, 1/4 se lit « un cas sur quatre », soit 25 %.</p></div>
 <div class="outils"><label>Places disponibles<select id="places"><option>0</option><option>1</option><option selected>2</option><option>3</option><option>4</option></select></label></div>
 <fieldset id="colis"><legend>Cochez les colis que vous ouvririez</legend></fieldset>
 <button type="button" id="voir-file">Figer ma décision à 14 h</button><button type="button" id="voir-audit" class="second" disabled>Ouvrir l’audit après le départ</button><div class="retour" id="retour-file" aria-live="polite"></div>
 <div class="audit" id="audit" hidden><h3>Résultat du contrôle indépendant</h3><div id="bilan"></div><p>Essayez une place de plus. Avant de rouvrir l’audit, entourez la fraction que vous pensez voir changer.</p></div></section>
+
+<div class="lab-brief">
+<div lang="fr"><div class="lab-step"><span class="lab-label">Objectif</span>Vérifier la preuve disponible pour chaque mention d’entretien.</div><div class="lab-step"><span class="lab-label">À essayer</span>Gardez la température choisie et changez de dossier. Vérifiez les deux champs.</div><div class="lab-step"><span class="lab-label">Enjeu</span>Un champ documenté ne suffit pas à valider toute l’étiquette.</div></div>
+</div>
 <section id="fiche"><div class="chapeau"><p class="rubrique">Fiche produit · source en vigueur</p><h2>Que peut-on imprimer sur J8 ?</h2><p>J8 identifie la jupe, R8 la robe. Une révision est une version de la fiche. Le service prépare l’étiquette de la jupe J8, coloris Nuit, révision 2. Les températures se lisent en degrés Celsius (°C). Comparez l’article, la révision et le champ demandé. Le nom commercial Nuit apparaît aussi sur une robe.</p></div>
 <div class="outils"><label>Documents disponibles<select id="dossier"><option value="complet">Les trois fiches</option><option value="courante">J8 révision 2 seule</option><option value="inverse">J8 révision 2 puis 1</option><option value="ancienne">J8 révision 1 seule</option><option value="autre">Robe R8 seule</option></select></label><label>Ma consigne de lavage<select id="temperature"><option value="">Choisir…</option><option value="30">Publier 30 °C</option><option value="40">Publier 40 °C</option><option value="attendre">Attendre la fiche</option></select></label></div>
 <table><caption>Pièces du dossier accessibles au moment de décider</caption><thead><tr><th>Article</th><th>Révision</th><th>Lavage</th><th>Séchage</th></tr></thead><tbody id="documents"></tbody></table>

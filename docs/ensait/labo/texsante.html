@@ -4,6 +4,14 @@
   <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Banc de textiles de santé · Algorithmique · ENSAIT</title>
   <link rel="stylesheet" href="texsante.css"><script defer src="texsante.js"></script>
+
+<style>
+.lab-brief{box-sizing:border-box;min-width:0;max-width:100%;margin:1rem 0;padding:.75rem 1rem;border-inline-start:4px solid #177269;border-radius:0 .45rem .45rem 0;background:#edf7f4;color:#163d3b;font:normal .95rem/1.48 system-ui,sans-serif;text-align:start;overflow-wrap:anywhere;letter-spacing:normal;text-transform:none;grid-column:1/-1}
+.lab-brief .lab-step+.lab-step{margin-top:.28rem}
+.lab-brief .lab-label{font-weight:700;color:#125b53;margin-inline-end:.42em}
+.lab-brief[hidden],html:not(:lang(en)) .lab-brief [lang=en],html:not(:lang(fr)) .lab-brief [lang=fr],html:not(:lang(nl)) .lab-brief [lang=nl],html:not(:lang(vi)) .lab-brief [lang=vi]{display:none}
+@media(max-width:540px){.lab-brief{padding:.65rem .75rem;margin:.75rem 0}}
+</style>
 </head>
 <body>
 <a class="skip" href="#experience">Aller à l’expérience</a>
@@ -18,7 +26,11 @@
 <div id="experience">
 <section id="glucose" role="tabpanel" aria-labelledby="tg">
   <div class="introduction"><h2>Un fil sensible au glucose</h2><p>Sur ce banc, le fil reçoit de la sueur artificielle. G01 à G05 identifient les essais du fil sensible au glucose. Les nombres fictifs sont des indices optiques sans unité. La règle décide de la qualité d’enregistrement de l’essai.</p></div>
-  <div class="workstation">
+  
+<div class="lab-brief">
+<div lang="fr"><div class="lab-step"><span class="lab-label">Objectif</span>Distinguer un zéro mesuré d’une lecture absente sur le banc.</div><div class="lab-step"><span class="lab-label">À essayer</span>Comparez G04 et G05, puis changez uniquement l’état du témoin. Relevez le premier test qui bloque la lecture.</div><div class="lab-step"><span class="lab-label">Enjeu</span>Remplacer une absence par zéro fausserait la série. La trace indique quelle vérification refaire.</div></div>
+</div>
+<div class="workstation">
     <form class="settings" id="gform">
       <div class="cardhead"><h3>Fiche d’essai</h3><span class="variant" id="gvariant"></span></div>
       <label for="gcase">Essai du polycopié</label><select id="gcase">
@@ -37,7 +49,11 @@
 </section>
 <section id="electrodes" role="tabpanel" aria-labelledby="te" hidden>
   <div class="introduction"><h2>Des électrodes sur un mannequin</h2><p>Un générateur applique un signal d’essai de 10 unités à un vêtement à électrodes tricotées. ECG signifie électrocardiogramme. Les codes ECG-01 à ECG-04 identifient quatre fenêtres d’essai du montage. La consigne 10 ± 2 se lit « 10, plus ou moins 2 » et admet toute valeur de 8 à 12 inclus. On examine la qualité de l’acquisition.</p></div>
-  <div class="workstation">
+  
+<div class="lab-brief">
+<div lang="fr"><div class="lab-step"><span class="lab-label">Objectif</span>Vérifier la qualité du contact avant de comparer un signal à ses limites.</div><div class="lab-step"><span class="lab-label">À essayer</span>Gardez la même valeur et passez de « Établi » à « Perdu ». Comparez les deux décisions.</div><div class="lab-step"><span class="lab-label">Enjeu</span>Une valeur dans la tolérance reste inexploitable si le contact est perdu. Le banc teste le montage sur mannequin.</div></div>
+</div>
+<div class="workstation">
     <form class="settings" id="eform"><div class="cardhead"><h3>Fenêtre d’essai</h3><span class="variant" id="evariant"></span></div>
       <label for="ecase">Fenêtre du polycopié</label><select id="ecase"><option value="ECG-01">ECG-01 · lecture à la borne</option>
       <option value="ECG-02">ECG-02 · contact perdu</option><option value="ECG-03">ECG-03 · lecture absente</option><option value="ECG-04">ECG-04 · écart élevé</option></select>
@@ -52,7 +68,11 @@
 </section>
 <section id="textiles" role="tabpanel" aria-labelledby="tt" hidden>
   <div class="introduction"><h2>Quelles mailles réexaminer&nbsp;?</h2><p>Dans TEX-KNOW, une carte comme T2 désigne un échantillon textile. Sur six cartes pédagogiques, une personne a vérifié la bonne spécification. Comptez les accords de la procédure A, puis passez à B. L’atelier peut rouvrir deux fiches aujourd’hui.</p></div>
-  <div class="controls"><div><label for="procedure">Procédure à examiner</label><select id="procedure"><option value="A">A · avant changement</option><option value="B">B · après changement</option></select></div>
+  
+<div class="lab-brief">
+<div lang="fr"><div class="lab-step"><span class="lab-label">Objectif</span>Repérer les erreurs introduites par un changement de procédure.</div><div class="lab-step"><span class="lab-label">À essayer</span>Passez de A à B. Rouvrez deux cartes et notez ce qui a changé sur chacune.</div><div class="lab-step"><span class="lab-label">Enjeu</span>Un score total peut masquer une erreur nouvelle compensée par une correction sur une autre maille.</div></div>
+</div>
+<div class="controls"><div><label for="procedure">Procédure à examiner</label><select id="procedure"><option value="A">A · avant changement</option><option value="B">B · après changement</option></select></div>
   <button type="button" class="reset" id="treset">Recommencer les six cartes</button></div>
   <div class="scoreline"><div><span>Fiches correctes</span><strong id="tscore" aria-live="polite"></strong></div><p id="tmeaning"></p></div>
   <fieldset class="cards"><legend>Choisissez jusqu’à deux cartes à rouvrir</legend><div class="cardgrid" id="tgrid"></div></fieldset>

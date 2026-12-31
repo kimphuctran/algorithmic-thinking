@@ -18,7 +18,14 @@
       <div class="eyebrow"><span class="rule"></span>Automotive &amp; avionics · Capstone</div>
       <h2>Two plants, one chip tester</h2>
       <p class="brief">A sensor plant and an aircraft display plant share a test lab. Shift handover is at minute 18. Which lots earn the most priority points before then? Allow two minutes of setup for each distinct test program.</p>
-      <div class="decision">
+      
+<div class="lab-brief">
+<div lang="en"><div class="lab-step"><span class="lab-label">Goal</span>Schedule valuable lots before handover.</div><div class="lab-step"><span class="lab-label">Try it</span>Start at minute 6. Compare A + B with B + C, including setup time.</div><div class="lab-step"><span class="lab-label">Why it matters</span>Lots sharing a program need only one setup. Check both the deadline and the points.</div></div>
+<div lang="fr"><div class="lab-step"><span class="lab-label">Objectif</span>Planifier les lots prioritaires avant la relève.</div><div class="lab-step"><span class="lab-label">À essayer</span>Commencez à la minute 6. Comparez A + B et B + C en comptant les réglages.</div><div class="lab-step"><span class="lab-label">Enjeu</span>Deux lots du même programme partagent un réglage. Vérifiez à la fois le délai et les points.</div></div>
+<div lang="nl"><div class="lab-step"><span class="lab-label">Doel</span>Plan waardevolle partijen vóór de ploegwissel.</div><div class="lab-step"><span class="lab-label">Probeer het</span>Begin op minuut 6. Vergelijk A + B en B + C inclusief insteltijd.</div><div class="lab-step"><span class="lab-label">Waarom dit telt</span>Partijen met hetzelfde programma vragen maar één instelling. Controleer zowel de eindtijd als de punten.</div></div>
+<div lang="vi"><div class="lab-step"><span class="lab-label">Mục tiêu</span>Xếp lịch các lô ưu tiên trước khi giao ca.</div><div class="lab-step"><span class="lab-label">Thử làm</span>Bắt đầu ở phút thứ 6. So sánh A + B với B + C, kể cả thời gian chuẩn bị.</div><div class="lab-step"><span class="lab-label">Ý nghĩa</span>Các lô dùng chung chương trình chỉ cần chuẩn bị một lần. Hãy kiểm tra cả hạn hoàn thành và số điểm.</div></div>
+</div>
+<div class="decision">
         <div class="requests">
           <div class="cutoff" role="group" aria-label="Choose a test scenario">
             <button data-at="6">Start at minute 6</button>

@@ -186,6 +186,7 @@
     txt("feedback",success?ok:message);el("feedback").dataset.success=String(success);
   }
   function render(){
+    document.querySelectorAll(".lab-brief[data-topic]").forEach(node => { node.hidden = node.dataset.topic !== lab; });
     document.documentElement.lang=locale;el("locale").value=locale;
     document.title=brief("title")+" · INNO01";
     txt("brand-course",l("Textile & Fashion Innovation","Innovation textile et mode","Innovatie in textiel en mode","Đổi mới trong dệt may và thời trang"));
