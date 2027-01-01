@@ -23,6 +23,16 @@ Zes chips komen tegelijk in het testlab aan. Bij de drie stations wachten respec
 
 [Kies een station](https://kimphuctran.github.io/algorithmic-thinking/?lang=nl&lab=queue#experiments) en werk vervolgens de wachtrijen na elke toewijzing bij. Dit experiment verplaatst het kantineprobleem uit de hoofdstukken 1 en 12 naar een chipfabriek. De lus blijft gelijk. De informatie voor de volgende beslissing verandert.
 
+## Kan de kortste rij de langste worden?
+
+Zes chips komen binnen voor een test. Bij de drie teststations wachten al 4, 2 en 2 chips. Waar zou je de eerste chip naartoe sturen?
+
+[![Met de oorspronkelijke aantallen wachten de zes chips samen 27 minuten. Na elke toewijzing opnieuw tellen brengt de totale wachttijd terug tot 18 minuten.](teaching-figures/queue-refresh.nl.svg)](https://kimphuctran.github.io/HCLM-CAN-WE-TRUST-THE-NEXT-AI-UPDATE/figures/?lang=nl#queue-refresh)
+
+Probeer beide regels. Tel de wachttijden op en kijk hoeveel tijd je wint door na elke toewijzing opnieuw te tellen.
+
+[Bekijk de figuur](https://kimphuctran.github.io/HCLM-CAN-WE-TRUST-THE-NEXT-AI-UPDATE/figures/?lang=nl#queue-refresh) · [Probeer de oefening](https://kimphuctran.github.io/algorithmic-thinking/?lang=nl&lab=queue#experiments)
+
 ## Twee fabrieken, één chiptester
 
 Een fabriek voor autosensoren en een fabriek voor vliegtuigschermen hebben voor de ploegwissel dezelfde tester nodig. Van één partij is het dossier onvolledig. Over een minuut komt er misschien nog een verzoek. Laat je de machine intussen stilstaan?

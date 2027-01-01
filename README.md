@@ -23,6 +23,16 @@ Six chips reach a shared test lab together. Three stations have four, two and tw
 
 [Choose a station](https://kimphuctran.github.io/algorithmic-thinking/?lab=queue#experiments), then switch to an update after every assignment. This experiment takes the cafeteria problem from Chapters 1 and 12 into a semiconductor plant. The loop stays the same. What changes is the information available to the next decision.
 
+## Can the shortest queue get crowded?
+
+Six chips arrive for testing. The three stations already have 4, 2 and 2 chips waiting. Where would you send the first one?
+
+[![The six chips wait a total of 27 minutes using the original counts and 18 minutes when the counts are updated after each assignment.](teaching-figures/queue-refresh.svg)](https://kimphuctran.github.io/HCLM-CAN-WE-TRUST-THE-NEXT-AI-UPDATE/figures/?lang=en#queue-refresh)
+
+Try both rules. Add up the waiting times to see what changes when each decision uses a fresh count.
+
+[View the figure](https://kimphuctran.github.io/HCLM-CAN-WE-TRUST-THE-NEXT-AI-UPDATE/figures/?lang=en#queue-refresh) · [Try the exercise](https://kimphuctran.github.io/algorithmic-thinking/?lang=en&lab=queue#experiments)
+
 ## Two plants, one chip tester
 
 An automotive sensor plant and an aircraft display plant need the same tester before shift handover. One lot has an incomplete record. A late request may arrive in a minute. Would you keep the machine idle while you wait?

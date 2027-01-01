@@ -23,6 +23,16 @@ Sáu chip đến phòng kiểm thử cùng lúc. Ba trạm lần lượt có b�
 
 [Chọn một trạm](https://kimphuctran.github.io/algorithmic-thinking/?lang=vi&lab=queue#experiments), sau đó chuyển sang cập nhật hàng đợi sau mỗi lần phân công. Thí nghiệm đưa bài toán căng tin ở chương 1 và 12 vào nhà máy bán dẫn. Vòng lặp giữ nguyên, còn thông tin cho quyết định kế tiếp thay đổi.
 
+## Hàng ngắn nhất có thể thành hàng dài nhất không?
+
+Sáu chip vừa đến để kiểm thử. Ba trạm đang có lần lượt 4, 2 và 2 chip chờ. Bạn sẽ chuyển chip đầu tiên đến trạm nào?
+
+[![Tổng thời gian chờ của sáu chip là 27 phút nếu dùng số liệu ban đầu và 18 phút nếu cập nhật sau mỗi lần phân công.](teaching-figures/queue-refresh.vi.svg)](https://kimphuctran.github.io/HCLM-CAN-WE-TRUST-THE-NEXT-AI-UPDATE/figures/?lang=vi#queue-refresh)
+
+Thử cả hai cách phân công rồi cộng thời gian chờ của sáu chip. Cập nhật độ dài từng hàng sau mỗi lần phân công giúp tiết kiệm bao nhiêu phút?
+
+[Xem hình](https://kimphuctran.github.io/HCLM-CAN-WE-TRUST-THE-NEXT-AI-UPDATE/figures/?lang=vi#queue-refresh) · [Thử làm bài](https://kimphuctran.github.io/algorithmic-thinking/?lang=vi&lab=queue#experiments)
+
 ## Hai nhà máy, một máy kiểm thử chip
 
 Nhà máy cảm biến ô tô và nhà máy màn hình máy bay đều cần dùng cùng một máy kiểm thử trước khi bàn giao ca. Một lô còn thiếu hồ sơ. Có thể một phút nữa sẽ có thêm yêu cầu. Bạn có để máy chờ không?

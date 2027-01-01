@@ -23,6 +23,16 @@ Six puces arrivent simultanément au laboratoire. Les trois stations ont respect
 
 [Choisissez une station](https://kimphuctran.github.io/algorithmic-thinking/?lang=fr&lab=queue#experiments), puis actualisez les files après chaque affectation. Cette expérience transpose le problème de la cafétéria des chapitres 1 et 12 à une usine de semi-conducteurs. La boucle reste identique, mais la décision suivante dispose d’une information différente.
 
+## La file la plus courte peut-elle devenir la plus longue ?
+
+Six puces arrivent au banc d’essai. Les trois postes ont déjà 4, 2 et 2 puces en attente. Où enverriez-vous la première ?
+
+[![Les six puces cumulent 27 minutes d’attente avec les effectifs initiaux et 18 minutes si les files sont actualisées après chaque affectation.](teaching-figures/queue-refresh.fr.svg)](https://kimphuctran.github.io/HCLM-CAN-WE-TRUST-THE-NEXT-AI-UPDATE/figures/?lang=fr#queue-refresh)
+
+Essayez les deux règles. Additionnez les temps d’attente pour mesurer l’effet d’un comptage à jour.
+
+[Voir la figure](https://kimphuctran.github.io/HCLM-CAN-WE-TRUST-THE-NEXT-AI-UPDATE/figures/?lang=fr#queue-refresh) · [Faire l’exercice](https://kimphuctran.github.io/algorithmic-thinking/?lang=fr&lab=queue#experiments)
+
 ## Deux usines, un seul testeur de puces
 
 Une usine de capteurs automobiles et une usine d’écrans pour avions ont besoin du même testeur avant la relève. Le dossier d’un lot est incomplet. Une autre demande pourrait arriver dans une minute. Laisseriez-vous la machine à l’arrêt en attendant ?
