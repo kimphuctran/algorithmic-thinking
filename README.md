@@ -112,6 +112,11 @@ The last command checks the Python sources, runs the test suites, executes each 
 
 All examples use synthetic data. The generative AI exercises run with fixed examples and small probability tables. Chat is optional. No model download, GPU or API key is needed. See the [original student notes](README_STUDENT.txt) for additional commands.
 
+## Project history
+
+My teaching during 2016–2023 helped shape the idea of starting with a practical decision and asking students to work out the rule behind it. In 2026–2027 I developed and shared these exercises so students can test their rules on problems such as assigning chips to busy test stations.  
+— Kim Phuc Tran
+
 ## Citation and permissions
 
 Tran, K. P. (2026). *Algorithmic Thinking in the Age of Generative AI: From Real-World Problems to Responsible Computational Solutions*. Revised teaching manuscript, December 2026.
