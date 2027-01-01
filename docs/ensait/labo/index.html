@@ -27,7 +27,7 @@
 <div class="section-title"><h2>Retrouver une référence</h2><p>Une référence, comme 147, identifie un article. Un indice indique la position de sa fiche, en partant de 0. Une fiche consultée compte pour une lecture. Prédisez le nombre de lectures avant de lancer les deux recherches.</p></div>
 
 <div class="lab-brief">
-<div lang="fr"><div class="lab-step"><span class="lab-label">Objectif</span>Comparer deux façons de retrouver un article.</div><div class="lab-step"><span class="lab-label">À essayer</span>Cherchez 147, puis une référence absente. Comptez les comparaisons dans chaque trace.</div><div class="lab-step"><span class="lab-label">Enjeu</span>Pour éliminer la moitié du nuancier en une étape, il faut que les références soient triées.</div></div>
+<div lang="fr"><div class="lab-step"><span class="lab-label">But</span>Comparer deux façons de retrouver un article.</div><div class="lab-step"><span class="lab-label">Objectif pratique</span>Cherchez 147, puis une référence absente. Comptez les comparaisons dans chaque trace.</div><div class="lab-step"><span class="lab-label">Enjeu</span>Pour éliminer la moitié du nuancier en une étape, il faut que les références soient triées.</div></div>
 </div>
 <form id="searchform" class="controls"><div><label for="cible">Référence recherchée</label><input id="cible" type="number" step="1" value="147" required></div><button class="primary">Rechercher</button></form>
 <h3>Le nuancier de l’atelier</h3><div id="catalogue" class="swatches"></div>
@@ -39,7 +39,7 @@
 <div class="section-title"><h2>Rapprocher des procédés</h2><p>Une lettre de A à F identifie un lot. L/kg signifie litres d’eau par kilogramme de textile, et kg/100 kg indique les kilogrammes de polyester vierge pour 100 kg de textile. Choisissez deux lots de départ. Le calcul met chaque indicateur entre 0 et 1, répartit les lots, puis déplace chaque centre vers la moyenne de son groupe.</p></div>
 
 <div class="lab-brief">
-<div lang="fr"><div class="lab-step"><span class="lab-label">Objectif</span>Expliquer comment se forment des groupes de procédés.</div><div class="lab-step"><span class="lab-label">À essayer</span>Changez un seul centre de départ et suivez le lot A tour après tour.</div><div class="lab-step"><span class="lab-label">Enjeu</span>Un lot qui change de groupe invite à vérifier la sensibilité du classement au choix initial.</div></div>
+<div lang="fr"><div class="lab-step"><span class="lab-label">But</span>Expliquer comment se forment des groupes de procédés.</div><div class="lab-step"><span class="lab-label">Objectif pratique</span>Changez un seul centre de départ et suivez le lot A tour après tour.</div><div class="lab-step"><span class="lab-label">Enjeu</span>Un lot qui change de groupe invite à vérifier la sensibilité du classement au choix initial.</div></div>
 </div>
 <form id="clusterform" class="controls"><div><label for="seed1">Centre de départ 1</label><select id="seed1"></select></div><div><label for="seed2">Centre de départ 2</label><select id="seed2"></select></div><button class="primary">Former les groupes</button></form>
 <p id="cerror" class="error" role="alert"></p>
@@ -53,7 +53,7 @@
 <div class="section-title"><h2>Préparer le réassort</h2><p>S5 désigne la semaine 5. MAE signifie « erreur absolue moyenne » : des écarts de −2 et +4 pièces donnent (2 + 4) / 2 = 3 pièces. Comparez les deux prévisions sur les semaines 5 à 8. Appliquez la meilleure à la semaine 9, puis calculez le nombre de colis nécessaires.</p></div>
 
 <div class="lab-brief">
-<div lang="fr"><div class="lab-step"><span class="lab-label">Objectif</span>Passer d’une prévision à une quantité à commander.</div><div class="lab-step"><span class="lab-label">À essayer</span>Comparez les fenêtres de deux et quatre semaines à stock et réserve constants. Relevez la MAE et la commande.</div><div class="lab-step"><span class="lab-label">Enjeu</span>Deux prévisions différentes peuvent conduire à la même commande après arrondi au colis.</div></div>
+<div lang="fr"><div class="lab-step"><span class="lab-label">But</span>Passer d’une prévision à une quantité à commander.</div><div class="lab-step"><span class="lab-label">Objectif pratique</span>Comparez les fenêtres de deux et quatre semaines à stock et réserve constants. Relevez la MAE et la commande.</div><div class="lab-step"><span class="lab-label">Enjeu</span>Deux prévisions différentes peuvent conduire à la même commande après arrondi au colis.</div></div>
 </div>
 <form id="orderform" class="controls"><div><label for="win">Fenêtre de la moyenne</label><select id="win"><option value="2">2 semaines</option><option value="3" selected>3 semaines</option><option value="4">4 semaines</option></select></div><div><label for="stock">Stock (pièces)</label><input id="stock" type="number" min="0" step="1" value="10" required></div><div><label for="reserve">Réserve (pièces)</label><input id="reserve" type="number" min="0" step="1" value="2" required></div><button class="primary">Calculer la commande</button></form>
 <div class="stage-head"><h3>Ventes hebdomadaires</h3></div><div class="sale-bars" id="sales" aria-label="Ventes observées sur huit semaines"></div>
